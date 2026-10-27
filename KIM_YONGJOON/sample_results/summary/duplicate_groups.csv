@@ -1,0 +1,5 @@
+﻿table,kind,groups,rows
+gateway,conflicting_payload,1432,2864
+gateway,identical_payload,564,1128
+motion,conflicting_payload,1506,3012
+motion,identical_payload,494,988

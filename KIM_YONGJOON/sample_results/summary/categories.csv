@@ -1,0 +1,130 @@
+﻿table,column,value,count
+gateway,c07,ml,76046
+gateway,c07,<NA>,54589
+gateway,c07,%,25577
+gateway,c07,rpm,25419
+gateway,c09,GOOD,118832
+gateway,c09,FAIR,33511
+gateway,c09,POOR,13524
+gateway,c09,<NA>,10827
+gateway,c09,INVALID,4937
+gateway,c10,<NA>,176095
+gateway,c10,배터리 교체,1428
+gateway,c10,센서 재부착,1394
+gateway,c10,일시적 신호 끊김,1385
+gateway,c10,환자 이동,1329
+motion,자세,SUPINE,46893
+motion,자세,LEFT_LATERAL,28263
+motion,자세,RIGHT_LATERAL,25343
+motion,자세,3,9730
+motion,자세,2,9652
+motion,자세,5,9585
+motion,자세,4,9529
+motion,자세,6,9514
+motion,자세,1,9484
+motion,자세,<NA>,9057
+motion,자세,PRONE,8286
+motion,자세,SITTING,5688
+motion,자세,UPRIGHT,494
+motion,자세,STANDING,482
+motion,재실,1,126789
+motion,재실,0,46127
+motion,재실,<NA>,9084
+motion,이탈,0,159262
+motion,이탈,1,13627
+motion,이탈,<NA>,9111
+motion,비고,<NA>,182000
+equipment,구분,세정,654
+equipment,구분,건조,635
+equipment,구분,정지,543
+equipment,구분,가동,456
+equipment,구분,오류,271
+equipment,상태,정상,1571
+equipment,상태,고장,513
+equipment,상태,주의,475
+equipment,오류코드,<NA>,2288
+equipment,오류코드,E-101,96
+equipment,오류코드,E-204,94
+equipment,오류코드,E-311,81
+equipment,메모,<NA>,2288
+equipment,메모,확인중,78
+equipment,메모,케이블 교체,67
+equipment,메모,전원 리셋함,65
+equipment,메모,센서 청소 필요,61
+patients,성별,F,363
+patients,성별,M,355
+patients,성별,여,92
+patients,성별,남,91
+patients,성별,U,28
+patients,성별,2,25
+patients,성별,<NA>,24
+patients,성별,1,22
+patients,병동,<NA>,140
+patients,병동,내과병동,130
+patients,병동,일반병동,113
+patients,병동,3W,112
+patients,병동,A동 3층,111
+patients,병동,요양병동,72
+patients,병동,LTC,69
+patients,병동,B동,65
+patients,병동,4층 ICU,52
+patients,병동,중환자실,51
+patients,병동,ICU,46
+patients,병동,외래,24
+patients,병동,재가,15
+patients,상태,재원,901
+patients,상태,퇴원,66
+patients,상태,전동,33
+patients,비고,<NA>,1000
+devices,장비종류,LiDAR(침대),264
+devices,장비종류,레이다(생체),262
+devices,장비종류,배설센서,241
+devices,장비종류,게이트웨이,233
+devices,펌웨어,<NA>,546
+devices,펌웨어,1.4.0,127
+devices,펌웨어,1.2.3,118
+devices,펌웨어,2.0.1,111
+devices,펌웨어,2.1.0,98
+devices,비고,<NA>,961
+devices,비고,교체예정,14
+devices,비고,펌웨어 업데이트 필요,14
+devices,비고,구버전,11
+nursing,구분,이탈확인,131
+nursing,구분,환자확인,119
+nursing,구분,알림확인,109
+nursing,내용,환자확인,101
+nursing,내용,재확인 필요,56
+nursing,내용,환자 확인,52
+nursing,내용,확인,51
+nursing,내용,환자 확인함,50
+nursing,내용,환자확인요망,49
+risk,항목,배설,1000
+risk,항목,욕창,1000
+risk,항목,낙상/이탈,1000
+risk,항목,호흡,1000
+risk,항목,수면,1000
+risk,등급,보통,1917
+risk,등급,낮음,1712
+risk,등급,높음,812
+risk,등급,심각,559
+risk,비고,<NA>,4737
+risk,비고,검토중,96
+risk,비고,기존 규칙으로 산출,89
+risk,비고,수동 보정,78
+history,항목,배설,1000
+history,항목,욕창,1000
+history,항목,낙상/이탈,1000
+history,항목,호흡,1000
+history,항목,수면,1000
+history,판정,0,3929
+history,판정,1,1071
+history,판정출처,관리자판정,2522
+history,판정출처,시나리오,2478
+history,검토상태,확정,4052
+history,검토상태,대기,709
+history,검토상태,반려,239
+integrated,최고위험,욕창,214
+integrated,최고위험,수면,201
+integrated,최고위험,낙상/이탈,200
+integrated,최고위험,호흡,198
+integrated,최고위험,배설,187

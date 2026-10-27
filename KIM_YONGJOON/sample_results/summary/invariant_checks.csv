@@ -1,0 +1,18 @@
+﻿check,passed,detail
+gateway_rows_preserved,True,181631
+motion_rows_preserved,True,182000
+equipment_rows_preserved,True,2559
+patients_rows_preserved,True,1000
+devices_rows_preserved,True,1000
+nursing_rows_preserved,True,359
+risk_rows_preserved,True,5000
+history_rows_preserved,True,5000
+integrated_rows_preserved,True,1000
+observed_motion_values_unchanged,True,167030
+each_imputation_audited,True,997
+imputed_context_present_no_exit,True,997
+join_no_row_multiplication,True,181631
+motion_join_no_future,True,179613
+motion_join_tolerance,True,seconds
+ambiguous_motion_key_blocked,True,latest duplicate key
+all_gateway_numeric_preserved_in_default,True,"c05,c06,c08"

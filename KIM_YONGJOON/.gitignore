@@ -1,0 +1,24 @@
+# 원본 및 개인별 상세 결과
+data/
+results_private/
+sensor_eda_run/
+review_private*/
+local_review/
+audit/
+cleaned/
+experiments/
+raw_*
+*.csv.gz
+*.xlsx
+*.xls
+*.zip
+*.pkl
+*_executed*.ipynb
+*executed_*.ipynb
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+.DS_Store

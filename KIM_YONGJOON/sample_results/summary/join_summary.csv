@@ -1,0 +1,11 @@
+﻿metric,value
+gateway_total,181631
+gateway_valid_join_keys,181631
+snapshot_pair_found,181631
+motion_matches_backward_60s,179613
+motion_matches_exact,179613
+motion_ambiguous_latest_key_blocked,2018
+equipment_context_matches_24h,22686
+motion_duplicate_patient_time_rows_excluded_as_right,4000
+registry_device_ids_with_multiple_patients,14
+registry_duplicate_patient_device_rows,0

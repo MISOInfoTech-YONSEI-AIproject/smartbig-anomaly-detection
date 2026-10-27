@@ -1,0 +1,9 @@
+﻿metric,value
+motion_rows_before_snapshot_admission,27118
+patients_with_motion_before_snapshot_admission,149
+gateway_c04_equals_c11,181631
+history_zero_duration_rows,5000
+gateway_duplicate_key_rows,3992
+gateway_payload_duplicate_extra_rows,564
+motion_duplicate_key_rows,4000
+motion_payload_duplicate_extra_rows,494

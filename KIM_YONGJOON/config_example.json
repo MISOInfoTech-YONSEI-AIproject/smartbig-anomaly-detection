@@ -1,0 +1,9 @@
+{
+  "timezone": "Asia/Seoul",
+  "slash_date_order": "month_first",
+  "interpolation_max_span_seconds": 120,
+  "join_tolerance_seconds": 60,
+  "equipment_context_max_age_hours": 24,
+  "iqr_multiplier": 3.0,
+  "min_group_observations": 20
+}

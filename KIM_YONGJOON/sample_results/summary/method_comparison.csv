@@ -1,0 +1,9 @@
+﻿table,method,input_rows,output_rows,excluded_rows,changed_measurement_rows,retention_rate,numeric_missing_rate,all_column_missing_rate,outlier_candidate_rows_before,outlier_candidate_rows_retained,applicability,note
+gateway,preserve_flags,181631,181631,0,0,1.0,0.08223265852194835,0.14330703459211258,4910,4910,comparison,
+gateway,dropna_all_columns,181631,3344,178287,0,0.0184109540772225,0.0,0.0,4910,119,comparison,
+gateway,complete_required_only,181631,166695,14936,0,0.9177673414780516,0.0,0.12088926700642709,4910,4910,comparison,
+gateway,offline_short_gap,181631,181631,0,0,1.0,0.08223265852194835,0.14330703459211258,4910,4910,motion_only_experiment,no_interpolation_unconfirmed_gateway_schema
+motion,preserve_flags,182000,182000,0,0,1.0,0.04112637362637363,0.13688766788766787,700,700,comparison,
+motion,dropna_all_columns,182000,0,182000,0,0.0,,,700,0,comparison,
+motion,complete_required_only,182000,167030,14970,0,0.9177472527472528,0.0,0.12773354088087968,700,694,comparison,
+motion,offline_short_gap,182000,182000,0,997,1.0,0.038387362637362636,0.13627899877899877,700,700,motion_only_experiment,

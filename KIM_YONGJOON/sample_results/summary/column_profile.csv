@@ -1,0 +1,70 @@
+﻿table,column,rows,raw_dtype,parsed_dtype,raw_blank_count,missing_count,missing_rate,distinct_nonmissing
+gateway,c01,181631,string,string,0,0,0.0,181631
+gateway,c02,181631,string,string,0,0,0.0,1000
+gateway,c03,181631,string,string,0,0,0.0,985
+gateway,c04,181631,string,"datetime64[ns, Asia/Seoul]",0,0,0.0,10248
+gateway,c05,181631,string,Float64,14936,14936,0.08223265852194835,822
+gateway,c06,181631,string,Float64,14936,14936,0.08223265852194835,62636
+gateway,c07,181631,string,string,12182,54589,0.3005489151081038,3
+gateway,c08,181631,string,Float64,14936,14936,0.08223265852194835,331
+gateway,c09,181631,string,string,2482,10827,0.05960986835947608,4
+gateway,c10,181631,string,string,38612,176095,0.9695206214798134,4
+gateway,c11,181631,string,"datetime64[ns, Asia/Seoul]",0,0,0.0,10248
+motion,NO,182000,string,string,0,0,0.0,182000
+motion,환자번호,182000,string,string,0,0,0.0,1000
+motion,측정일시,182000,string,"datetime64[ns, Asia/Seoul]",0,0,0.0,10248
+motion,움직임지수,182000,string,Float64,14970,14970,0.08225274725274725,7496
+motion,자세,182000,string,string,2053,9057,0.049763736263736265,13
+motion,재실,182000,string,string,2059,9084,0.04991208791208791,2
+motion,부동시간,182000,string,Float64,0,0,0.0,180
+motion,이탈,182000,string,string,2057,9111,0.05006043956043956,2
+motion,비고,182000,string,string,182000,182000,1.0,0
+equipment,일자,2559,string,"datetime64[ns, Asia/Seoul]",0,0,0.0,2238
+equipment,설비,2559,string,string,0,0,0.0,985
+equipment,구분,2559,string,string,0,0,0.0,5
+equipment,상태,2559,string,string,0,0,0.0,3
+equipment,오류코드,2559,string,string,490,2288,0.8940992575224697,3
+equipment,담당,2559,string,string,0,0,0.0,3
+equipment,메모,2559,string,string,543,2288,0.8940992575224697,4
+equipment,환자번호,2559,string,string,0,0,0.0,1000
+patients,No,1000,string,string,0,0,0.0,1000
+patients,환자번호,1000,string,string,0,0,0.0,1000
+patients,등록번호,1000,string,string,0,0,0.0,999
+patients,나이,1000,string,Float64,0,0,0.0,60
+patients,성별,1000,string,string,24,24,0.024,7
+patients,병동,1000,string,string,53,140,0.14,12
+patients,입원일,1000,string,"datetime64[ns, Asia/Seoul]",0,0,0.0,168
+patients,상태,1000,string,string,0,0,0.0,3
+patients,비고,1000,string,string,1000,1000,1.0,0
+devices,No,1000,string,string,0,0,0.0,1000
+devices,장비번호,1000,string,string,0,0,0.0,985
+devices,환자번호,1000,string,string,0,0,0.0,1000
+devices,장비종류,1000,string,string,0,0,0.0,4
+devices,펌웨어,1000,string,string,114,546,0.546,4
+devices,설치일,1000,string,"datetime64[ns, Asia/Seoul]",0,0,0.0,335
+devices,비고,1000,string,string,236,961,0.961,3
+nursing,No,359,string,string,0,0,0.0,359
+nursing,환자번호,359,string,string,0,0,0.0,359
+nursing,일시,359,string,"datetime64[ns, Asia/Seoul]",0,0,0.0,352
+nursing,구분,359,string,string,0,0,0.0,3
+nursing,작성자,359,string,string,0,0,0.0,298
+nursing,내용,359,string,string,0,0,0.0,6
+risk,환자번호,5000,string,string,0,0,0.0,1000
+risk,평가일시,5000,string,"datetime64[ns, Asia/Seoul]",0,0,0.0,30
+risk,항목,5000,string,string,0,0,0.0,5
+risk,점수,5000,string,Float64,0,0,0.0,931
+risk,등급,5000,string,string,0,0,0.0,4
+risk,담당,5000,string,string,0,0,0.0,5
+risk,비고,5000,string,string,1044,4737,0.9474,3
+history,환자번호,5000,string,string,0,0,0.0,1000
+history,시작,5000,string,"datetime64[ns, Asia/Seoul]",0,0,0.0,30
+history,종료,5000,string,"datetime64[ns, Asia/Seoul]",0,0,0.0,30
+history,항목,5000,string,string,0,0,0.0,5
+history,판정,5000,string,string,0,0,0.0,2
+history,판정출처,5000,string,string,0,0,0.0,2
+history,검토상태,5000,string,string,0,0,0.0,3
+integrated,환자번호,1000,string,string,0,0,0.0,1000
+integrated,평가일시,1000,string,"datetime64[ns, Asia/Seoul]",0,0,0.0,30
+integrated,통합점수,1000,string,Float64,0,0,0.0,526
+integrated,우선순위,1000,string,Float64,0,0,0.0,632
+integrated,최고위험,1000,string,string,0,0,0.0,5

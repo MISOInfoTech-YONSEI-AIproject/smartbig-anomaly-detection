@@ -1,0 +1,10 @@
+﻿table,rows,columns,normalization_changed_rows,flagged_rows
+gateway,181631,11,181631,61639
+motion,182000,9,182000,80746
+equipment,2559,8,2559,414
+patients,1000,9,1000,64
+devices,1000,7,1000,60
+nursing,359,6,359,53
+risk,5000,7,5000,315
+history,5000,7,5000,588
+integrated,1000,5,1000,66

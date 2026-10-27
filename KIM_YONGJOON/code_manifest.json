@@ -1,0 +1,8 @@
+{
+  "02_sensor_eda_review_v2.ipynb": "2e6ebc3157fd47337e143aaec5859a153085a95937926cfe6656ed5b91a41ce0",
+  "plots.py": "fc744810e3e222c8b1b3729ff1ee7e5de8e01c5052537344d583fd3717152ae7",
+  "preprocess.py": "c00ef8feeb33a93e1b51363319406ebe26eae84b8effc0fde1e8e6f58a94bb39",
+  "quality_review.py": "b761deb7cda515feddd0fc5fa86a52d8b32576f23cbc4e6b0497f32cd1af38fe",
+  "run_analysis.py": "f6b0b14888c36177c281a986f0d949babcd5becee960a4104a5fe77be02beea6",
+  "tests/test_pipeline.py": "b14397ee0d3850a9cd1c1d279733114aeaf4694ac2d0bf1a29ae8283df607007"
+}
