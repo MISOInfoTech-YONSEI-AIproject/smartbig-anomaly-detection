@@ -21,5 +21,14 @@
     "contract_tests": 6
   },
   "model_training": false,
-  "clinical_semantics_confirmed": false
+  "clinical_semantics_confirmed": false,
+  "kst_and_time_split": {
+    "local_full_run_verified": true,
+    "new_tests": 10,
+    "total_code_tests": 24,
+    "timezone": "Asia/Seoul",
+    "scaling_fitted": false,
+    "model_trained": false,
+    "new_colab_verified": false
+  }
 }

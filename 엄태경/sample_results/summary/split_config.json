@@ -1,0 +1,21 @@
+{
+  "timezone": "Asia/Seoul",
+  "unstated_timezone": "assumed_KST_by_user_request",
+  "official_timezone_definition_confirmed": false,
+  "date_order_assumption_resolved": false,
+  "train_fraction_of_unique_timestamps": 0.6,
+  "validation_fraction_of_unique_timestamps": 0.2,
+  "test_fraction_of_unique_timestamps": 0.2,
+  "boundary_embargo_seconds_each_side": 180,
+  "validation_start_kst": "2026-06-05T06:30:00+09:00",
+  "test_start_kst": "2026-06-06T16:40:00+09:00",
+  "eligible_unique_timestamps": 10248,
+  "ambiguous_dates_excluded_from_learning": true,
+  "duplicate_patient_time_excluded_from_learning": true,
+  "imputed_values_used": false,
+  "scaling_fitted": false,
+  "features_generated": false,
+  "model_trained": false,
+  "labels_attached": false,
+  "purpose": "chronological_observation_split_not_clinical_model_evaluation"
+}

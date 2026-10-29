@@ -1,0 +1,19 @@
+{
+  "status": "saved_outputs_independently_checked",
+  "checks": {
+    "gateway_values_zero_nan_preserved": true,
+    "gateway_wallclock_not_shifted": true,
+    "gateway_saved_partitions_disjoint_and_accounted": true,
+    "motion_values_zero_nan_preserved": true,
+    "motion_wallclock_not_shifted": true,
+    "motion_saved_partitions_disjoint_and_accounted": true,
+    "sensors_share_same_time_partition": true,
+    "all_kst_outputs_have_explicit_timezones": true,
+    "previous_method_comparison_unchanged": true,
+    "raw_files_match_full_run_manifest": true
+  },
+  "checks_passed": 10,
+  "code_tests_passed": 24,
+  "model_training_performed": false,
+  "colab_new_stage_verified": false
+}

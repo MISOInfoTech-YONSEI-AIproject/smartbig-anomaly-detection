@@ -1,0 +1,7 @@
+﻿table,reason,rows
+gateway,ambiguous_date_or_two_digit_year,30210
+gateway,duplicate_patient_time,3329
+gateway,boundary_embargo,158
+motion,ambiguous_date_or_two_digit_year,30111
+motion,duplicate_patient_time,3348
+motion,boundary_embargo,160
