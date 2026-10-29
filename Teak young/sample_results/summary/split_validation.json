@@ -1,0 +1,16 @@
+{
+  "status": "local_kst_split_verified",
+  "same_timestamp_single_split": true,
+  "same_patient_timestamp_single_split": true,
+  "strict_time_order": true,
+  "row_accounting": true,
+  "retained_raw_values_and_zero_unchanged": true,
+  "source_parquets_unchanged": true,
+  "duplicate_and_conflict_rows_audited": true,
+  "primary_input_motion_only": true,
+  "outlier_flag_fitted_on_train_only": true,
+  "no_missing_value_fill": true,
+  "all_parsed_times_have_kst_and_utc": true,
+  "model_evaluation_performed": false,
+  "new_colab_end_to_end_verified": false
+}

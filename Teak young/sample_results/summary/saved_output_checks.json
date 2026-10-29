@@ -1,0 +1,19 @@
+{
+  "status": "cleaned_inputs_independently_verified",
+  "checks": {
+    "gateway_rows_audited_dates_screened_retained_values_preserved": true,
+    "gateway_canonical_rows_partitioned_and_accounted": true,
+    "motion_rows_audited_dates_screened_retained_values_preserved": true,
+    "motion_canonical_rows_partitioned_and_accounted": true,
+    "train_schema_zero_missing_causal_history_gap_boundaries": true,
+    "validation_schema_zero_missing_causal_history_gap_boundaries": true,
+    "test_schema_zero_missing_causal_history_gap_boundaries": true,
+    "input_splits_disjoint_strictly_time_ordered": true,
+    "train_only_statistical_flag_no_clipping": true,
+    "previous_comparison_unchanged": true
+  },
+  "checks_passed": 10,
+  "unit_tests_passed": 36,
+  "model_trained": false,
+  "new_colab_verified": false
+}

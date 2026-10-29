@@ -1,0 +1,26 @@
+# 개인 원본·상세 실행 결과·비밀정보
+/data/
+/results/
+/results_private/
+/results_comparison/
+/comparison/private/
+*.parquet
+*.xlsx
+*.xls
+*.zip
+*.npz
+*.npy
+.env
+.env.*
+!.env.example
+*connection*.json
+*credentials*.json
+**/import_manifest.json
+**/source_manifest.json
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+**/kst/
+**/learning/private/

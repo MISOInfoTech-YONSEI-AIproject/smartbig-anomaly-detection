@@ -1,0 +1,16 @@
+{
+  "risk_assessment_rows": 5000,
+  "judgment_rows": 5000,
+  "judgment_candidate_available": 5000,
+  "judgment_source_counts": {
+    "관리자판정": 2522,
+    "시나리오": 2478
+  },
+  "review_status_counts": {
+    "확정": 4052,
+    "대기": 709,
+    "반려": 239
+  },
+  "time_interval_reversed": 0,
+  "clinical_ground_truth_confirmed": false
+}

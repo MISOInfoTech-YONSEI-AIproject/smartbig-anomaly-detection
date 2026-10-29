@@ -1,0 +1,10 @@
+table,method,status,input_rows,output_rows,retention_pct,deleted_rows,complete_sensor_rows,complete_row_change_vs_preserve,filled_cells,remaining_unavailable_cells,unavailable_cell_pct
+gateway,linear_short_gap,not_applied_unknown_measurement_and_units,181631,181631,100.0,0,166695,0,0,44808,8.223265852194835
+gateway,preserve,compared,181631,181631,100.0,0,166695,0,0,44808,8.223265852194835
+gateway,delete_all_raw_blanks,compared,181631,120743,66.47708816226306,60888,120743,-45952,0,0,0.0
+gateway,delete_required_unavailable,compared,181631,166695,91.77673414780516,14936,166695,0,0,0,0.0
+motion,preserve,compared,182000,182000,100.0,0,167030,0,0,14970,4.112637362637363
+motion,delete_all_raw_blanks,compared,182000,0,0.0,182000,0,-167030,0,0,
+motion,delete_required_unavailable,compared,182000,167030,91.77472527472528,14970,167030,0,0,0,0.0
+motion,linear_short_gap,compared,182000,182000,100.0,0,167101,71,71,14899,4.093131868131868
+motion,past_hold_short_gap,compared,182000,182000,100.0,0,167590,560,560,14410,3.958791208791209
