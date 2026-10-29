@@ -10,7 +10,7 @@
 |분석 검사|행·원문·수치·0 보존 등 38개|통과|
 |값과 해석 구분 검사|가정·미확인 항목 등의 표시 39개|통과|
 |삭제·보간 비교|실측값·0 유지, 실제 빈칸만 대체, 같은 지점에서 복원 평가|로컬 확인|
-|코드 검사|DB 입력 형식 6개, 보간 경계 8개, 시간대·시간순 분리 10개|24개 통과|
+|코드 검사|DB 입력 형식 6개, 보간 경계 8개, 시간대·시간순 분리 10개, 입력 정제 12개|36개 통과|
 |한국 시간·분리|원본부터 전체 재실행, 시각·환자/시각 분할 겹침과 원문·수치 보존|로컬 확인|
 |정리한 새 노트북|문법·실행 파일 경로·설명 확인|Colab 전체 실행은 아직 미확인|
 
@@ -37,3 +37,5 @@ python -m unittest discover -s tests -v
 [전체 안내](../README.md) · [입력 형식 검사](../tests/test_clarity.py) · [비교 경계 검사](../tests/test_comparison.py)
 
 한국 시간 관측표는 `results_private/kst/`, 분리된 관측표와 인덱스는 `results_private/learning/private/`, 집계·설명은 `learning/summary/`·`learning/docs/`에 있습니다. [추가 단계 검사 기록](../sample_results/summary/split_validation.json)을 확인할 수 있습니다.
+
+같은 원본에서 기본 분석과 정제 단계를 실행했고, 날짜 보류 순서를 보완한 뒤 정제 단계를 다시 실행했습니다. 저장한 입력 네 열과 원본 값을 대조하고 결측·0 유지, 환자·분할 안의 과거 이력만 사용하는지, 시간 공백의 구간 분리, 학습 전용 IQR 표시, 중복·충돌의 행별 처리 대사를 별도로 확인했습니다. [검사 기록](../sample_results/summary/saved_output_checks.json)과 [정제 집계](../sample_results/summary/cleaning_counts.csv)에 결과가 있습니다. 학습용 NaN은 의도적으로 남겨 두었으며 아무 모델에 바로 넣을 수 있다는 뜻은 아닙니다.

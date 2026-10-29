@@ -1,46 +1,24 @@
-# 한국 시간 적용과 학습·검증·평가 데이터 분리
+# 한국 시간과 시간순 데이터 분리
 
-시간대 없는 시각을 한국 시간(Asia/Seoul, UTC+9)으로 해석했습니다. 시각에 9시간을 더한 것이 아니라 기존 시계 표시에 시간대를 붙인 것입니다. KST가 명시된 행과 이번 요청으로 KST를 가정한 행을 구분했습니다. 공식 시간대·측정/수신 시각의 의미와 모호한 날짜 형식은 아직 기업 확인이 필요합니다.
+시간대가 없는 시각도 한국 시간(Asia/Seoul, UTC+9)으로 해석했습니다. 시계 값에 9시간을 더한 것이 아니라 시간대를 붙였습니다. 원문의 KST 표기와 이번 가정은 구분했으며 공식 시간대·시각 역할은 아직 기업 확인이 필요합니다. 원문은 cleaned/, 한국 시간 표는 kst/에 남깁니다.
 
-## 만들어진 결과
+먼저 키 오류·모호한 날짜를 보관하고, 나머지 기록의 중복을 비교했습니다. 사용할 값이 같으면 한 건을 남기고 다르면 그룹을 격리한 뒤 시간순으로 분리했습니다. [실제 입력 정제 기준](cleaning_report.md)을 먼저 확인하세요. 모션이 주 입력이며 게이트웨이 관측표는 참고용입니다.
 
-기존 원문 보존 표는 cleaned/에 남기고 한국 시간 표는 kst/에 만들었습니다. timestamp_kst가 이후 분할에 쓰는 시각이며 timestamp_utc도 함께 저장했습니다. 기존 time_local_candidate는 변환 전 기록 추적용입니다. 판정 종료 시각도 ended_at_kst로 저장했습니다. 원본별 시각 감사 기록이 있으면 게이트웨이 c11 등 보조 시간 열도 kst/time_fields_audit.parquet에서 같은 규칙으로 변환합니다.
+고유 시각을 정렬해 앞 60%·다음 20%·마지막 20%로 나눴습니다. 검증 경계는 2026-06-05T06:30:00+09:00, 평가 경계는 2026-06-06T16:40:00+09:00입니다. 행 수·환자 수의 비율과는 다릅니다. 같은 시각은 환자·센서가 달라도 한 구간에만 넣습니다.
 
-학습·검증·평가는 사용 가능한 두 센서의 고유 관측 시각을 정렬해 앞 60%, 다음 20%, 마지막 20%로 나눴습니다. 행 수나 환자 수의 비율이 정확히 같다는 뜻은 아닙니다. 검증 시작 경계는 2026-06-05T06:30:00+09:00, 평가 시작 경계는 2026-06-06T16:40:00+09:00입니다. 같은 시각의 기록은 센서와 환자가 달라도 같은 구간에 배정했습니다.
+|센서|학습|검증|평가|
+|---|---:|---:|---:|
+|gateway|88,589|31,298|28,992|
+|motion|89,177|31,571|29,185|
 
-## 섞이지 않도록 한 처리
+키 오류·모호한 날짜·충돌·동일값 초과 중복은 정제 단계에서 별도로 기록합니다. 그 뒤 경계 앞뒤 3분을 분할에서 제외합니다. `cleaning_counts.csv`와 `split_exclusions.csv`는 서로 다른 단계의 수치이므로 원래 행 수에서 같은 항목을 두 번 빼지 않습니다. 경계 여유 시간은 향후 입력 창·예측 지평에 맞춰 다시 정해야 합니다.
 
-환자·시간을 읽을 수 없는 행, 모호한 월/일 순서·두 자리 연도 가정이 있는 행, 같은 환자·시각이 중복되는 그룹은 학습용 표에서 제외하고 사유를 남겼습니다. 원본 보존 표에서는 삭제하지 않았습니다. 두 경계의 앞뒤 180초도 제외했습니다. 이 여유 시간은 초기 비교 조건이며 앞으로 입력 창이나 예측 지평을 정하면 다시 정해야 합니다.
+이번 결과에서 train/test 공통 환자는 두 센서 모두 0명입니다. train/validation은 17명, validation/test는 게이트웨이 15명·모션 16명이 겹칩니다. 순수 환자 그룹 분할이나 동일 환자의 미래 예측 평가라고 확정하지 않습니다. 시간순 관측 분리와 입력 생성까지이며 실제 위험 라벨·모델 학습·성능 평가는 없습니다.
 
-보간 비교 사본은 사용하지 않았습니다. 원래 관측과 결측을 유지했으며 스케일링·결측 대체·모델 학습을 수행하지 않았습니다. 이후 대체값·스케일러·탐지 임계값을 정할 때는 train만 사용하고 validation/test에서는 다시 계산하면 안 됩니다.
+![시간순 관측 수](../sample_results/figures/16_temporal_split.png)
 
-## 결과를 읽을 때 주의할 점
+[분할 수치](../sample_results/summary/split_counts.csv) · [정제 집계](../sample_results/summary/cleaning_counts.csv) · [분할 제외](../sample_results/summary/split_exclusions.csv) · [환자 겹침](../sample_results/summary/patient_overlap.csv) · [설정](../sample_results/summary/split_config.json)
 
-학습용 관측표를 나눈 것이며 모델 학습·성능 평가까지 완료한 것은 아닙니다. 실제 위험 사건의 정답을 붙이지 않았습니다. 같은 환자가 여러 분할에 나타날 수 있고 반대로 일부 분할은 다른 환자들로 구성될 수 있습니다. 신규 환자 평가나 환자별 미래 예측 성능을 보장하지 않으므로 patient_overlap.csv와 시간 범위를 확인해야 합니다. 누락 수치도 그대로 남아 있어 알고리즘에 넣기 전에 train 기준 처리 방법이 필요합니다.
+전체 실행은 `python run_analysis.py --data-dir data/raw --output-dir results_private`입니다. 기존 원문 보존 표에 새 단계만 적용하려면 `python prepare_learning.py --data-dir results_private/cleaned --output-dir results_private`를 사용합니다. `--train-fraction`, `--validation-fraction`, `--embargo-seconds`로 설정을 바꿀 수 있습니다. `--eda-only`는 원래 기본 EDA만 실행합니다.
 
-learning/private/의 표와 분할 인덱스는 식별자·상세 기록이 있어 GitHub에 올리지 않습니다. 공유 가능한 결과는 summary/의 집계표와 상태, figures/의 행 수 그래프입니다. 이번 추가 단계는 로컬에서 검증했으며 새 노트북의 Colab 전체 실행은 아직 확인하지 않았습니다.
-
-## 이번 실행의 행 수
-
-|센서|학습|검증|평가|분할에서 제외|
-|---|---:|---:|---:|---:|
-|게이트웨이|88,038|31,089|28,807|33,697|
-|모션|88,250|31,251|28,880|33,619|
-
-제외는 원본 삭제가 아닙니다. 모션은 모호한 날짜·두 자리 연도 30,111행, 같은 환자·시각 중복 3,348행, 경계 160행입니다. 사유는 우선순위에 따라 한 행당 하나만 집계했습니다. 숫자로 읽을 수 없는 값은 분할 표에도 그대로 남아 있습니다.
-
-이번 실행에서는 두 센서 모두 학습과 평가에 공통 환자가 0명입니다. 학습·검증에는 각 17명, 검증·평가에는 게이트웨이 15명·모션 16명이 겹칩니다. 순수 환자 그룹 분할이나 동일 환자의 미래 예측용 분할로 해석하지 않습니다.
-
-![시간순 분리 결과](../sample_results/figures/16_temporal_split.png)
-
-[분할 수치](../sample_results/summary/split_counts.csv) · [제외 이유](../sample_results/summary/split_exclusions.csv) · [시간대 적용 수](../sample_results/summary/timezone_counts.csv) · [환자 겹침](../sample_results/summary/patient_overlap.csv) · [분할 설정](../sample_results/summary/split_config.json) · [검증 기록](../sample_results/summary/split_validation.json)
-
-## 다시 실행하기
-
-전체 실행은 `python run_analysis.py --data-dir data/raw --output-dir results_private`입니다. 기존 원문 보존 표에 새 단계만 적용할 때는 아래 명령을 사용합니다.
-
-```bash
-python prepare_learning.py --data-dir results_private/cleaned --output-dir results_private
-```
-
-`--train-fraction`, `--validation-fraction`, `--embargo-seconds`로 비율과 경계 시간을 바꿀 수 있습니다. `run_analysis.py --eda-only`는 이전 기본 EDA 단계만 실행하므로 한국 시간·분할 결과까지 필요하면 옵션 없이 실행합니다.
+상세 표·분할 인덱스·입력 행렬은 learning/private/에 생성하며 공유하지 않습니다. 새 구성의 Colab 전체 실행은 미확인입니다.

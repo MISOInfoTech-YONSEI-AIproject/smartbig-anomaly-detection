@@ -27,3 +27,5 @@
 [데이터 명세서](data_dictionary.md) · [적용한 가정](assumption_register.csv) · [분석 결과](analysis_report.md)
 
 현재 적용 규칙과 학습·검증·평가 분리는 [한국 시간과 데이터 분리](time_split_report.md)를 따릅니다.
+
+현재 주 입력과 정제 기준은 [움직임 중심 정제 결과](cleaning_report.md)에 있습니다. 게이트웨이·부동시간·재실·이탈·자세는 주 입력에서 제외했습니다.

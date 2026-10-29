@@ -99,3 +99,5 @@
 `timestamp_kst`는 한국 시간(+09:00), `timestamp_utc`는 같은 순간의 UTC입니다. 원문은 그대로 남습니다. `timezone_policy`는 원문 KST 표기와 이번 요청으로 적용한 가정을 구분합니다. 판정 종료는 `ended_at_kst`이며 `split`은 train/validation/test/excluded, `split_exclusion_reason`은 제외 이유입니다. 원본 69개 항목의 의미가 공식 확인됐다는 뜻은 아닙니다.
 
 후속 단계에서 한국 시간 적용과 학습·검증·평가 분리를 수행했습니다. [적용한 규칙과 결과](time_split_report.md)를 함께 확인하세요. 스케일링·모델 학습·위험 감지 성능 평가는 아직 수행하지 않았습니다.
+
+학습용 숫자 입력은 `motion_index`, `motion_missing`, `seconds_since_last_observation`, `observation_history_available` 네 열입니다. 식별자·시각·연속 구간·검토 표시는 별도 추적 파일에 둡니다. [열의 뜻과 결측 처리](cleaning_report.md)를 확인하세요.

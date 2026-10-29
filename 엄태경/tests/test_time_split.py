@@ -76,7 +76,10 @@ class TimeSplitTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parent) as tmp:
             p=Path(tmp);inp=p/'input';inp.mkdir()
             d=observations();d.loc[5,'motion_index']=np.nan
-            for name in ['gateway','motion']:d.to_parquet(inp/f'{name}.parquet',index=False)
+            for name in ['gateway','motion']:
+                part=d.copy()
+                if name=='gateway':part['device_id_candidate']='FAKE_DEVICE'
+                part.to_parquet(inp/f'{name}.parquet',index=False)
             counts,config=m.prepare_learning(inp,p/'output',embargo_seconds=60)
             out=pd.read_parquet(p/'output/learning/private/motion_split_observations.parquet')
             self.assertTrue(out.motion_index.equals(d.motion_index))

@@ -8,6 +8,7 @@ import pandas as pd
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+from clean_inputs import resolve_records,save_motion_inputs,sensor_keys
 
 TIMEZONE = 'Asia/Seoul'
 SPLITS = ['train', 'validation', 'test']
@@ -49,7 +50,7 @@ def eligibility(frame):
     ambiguous = (frame.time_date_order_status.eq('ambiguous_candidate_MDY')
                  | frame.time_two_digit_year_assumption.fillna(True))
     reason.loc[reason.eq('') & ambiguous] = 'ambiguous_date_or_two_digit_year'
-    duplicate = frame.duplicated(['patient_id_candidate', 'timestamp_kst'], keep=False)
+    duplicate = frame.duplicated(sensor_keys(frame), keep=False)
     reason.loc[reason.eq('') & duplicate] = 'duplicate_patient_time'
     return reason
 
@@ -102,7 +103,7 @@ def verify_split(frames):
     assert intervals['validation'][1] < intervals['test'][0]
     for d in frames.values():
         assigned = d.loc[d.split.isin(SPLITS)]
-        assert not assigned.duplicated(['patient_id_candidate', 'timestamp_kst']).any()
+        assert not assigned.duplicated(sensor_keys(assigned)).any()
         assert d.row_key.is_unique
     return intervals
 
@@ -141,10 +142,16 @@ def prepare_learning(data_dir, output_dir, train_fraction=.6, validation_fractio
             'KST_explicit_in_source', 'KST_assumed_by_user_request')
         time_audit.loc[time_audit.timestamp_kst.isna(),'timezone_policy'] = 'time_unparsed'
         time_audit.to_parquet(out/'kst/time_fields_audit.parquet',index=False)
-    timestamps = pd.concat([d.loc[eligibility(d).eq(''), 'timestamp_kst']
-                            for name,d in localized.items() if name in ['gateway','motion']])
+    canonical={};cleaning_counts=[]
+    for name in ['gateway','motion']:
+        canonical[name],audit,metrics=resolve_records(localized[name],name)
+        audit.to_csv(out/'learning/private'/f'{name}_cleaning_audit.csv',index=False,encoding='utf-8-sig')
+        canonical[name].to_parquet(out/'learning/private'/f'{name}_canonical_observations.parquet',index=False)
+        cleaning_counts.append(metrics)
+    pd.DataFrame(cleaning_counts).to_csv(out/'learning/summary/cleaning_counts.csv',index=False,encoding='utf-8-sig')
+    timestamps = pd.concat([d.loc[eligibility(d).eq(''), 'timestamp_kst'] for d in canonical.values()])
     val_start, test_start, unique_count = choose_boundaries(timestamps, train_fraction, validation_fraction)
-    frames = {name:assign_split(localized[name],val_start,test_start,embargo_seconds)
+    frames = {name:assign_split(canonical[name],val_start,test_start,embargo_seconds)
               for name in ['gateway','motion']}
     intervals = verify_split(frames)
     counts, exclusions = [], []
@@ -164,7 +171,7 @@ def prepare_learning(data_dir, output_dir, train_fraction=.6, validation_fractio
             exclusions.append({'table':name,'reason':reason,'rows':int(count)})
         assert sum(x['rows'] for x in counts if x['table']==name)+int(d.split.eq('excluded').sum())==len(d)
         # 원래 수치와 NaN까지 그대로 유지하는지 원본 행 키로 재확인.
-        original = localized[name].set_index('row_key')
+        original = canonical[name].set_index('row_key')
         restored = d.set_index('row_key')
         assert original[numeric].equals(restored[numeric])
     pd.DataFrame(counts).to_csv(out/'learning/summary/split_counts.csv',index=False,encoding='utf-8-sig')
@@ -176,18 +183,25 @@ def prepare_learning(data_dir, output_dir, train_fraction=.6, validation_fractio
         for a,b in [('train','validation'),('train','test'),('validation','test')]:
             overlaps.append({'table':name,'split_a':a,'split_b':b,'shared_patients':len(sets[a]&sets[b])})
     pd.DataFrame(overlaps).to_csv(out/'learning/summary/patient_overlap.csv',index=False,encoding='utf-8-sig')
+    input_counts,input_policy=save_motion_inputs(frames['motion'],out)
     config = {'timezone':TIMEZONE,'unstated_timezone':'assumed_KST_by_user_request',
               'official_timezone_definition_confirmed':False,'date_order_assumption_resolved':False,
               'train_fraction_of_unique_timestamps':train_fraction,'validation_fraction_of_unique_timestamps':validation_fraction,
               'test_fraction_of_unique_timestamps':round(1-train_fraction-validation_fraction,10),
               'boundary_embargo_seconds_each_side':embargo_seconds,'validation_start_kst':val_start.isoformat(),
               'test_start_kst':test_start.isoformat(),'eligible_unique_timestamps':unique_count,
-              'ambiguous_dates_excluded_from_learning':True,'duplicate_patient_time_excluded_from_learning':True,
-              'imputed_values_used':False,'scaling_fitted':False,'features_generated':False,'model_trained':False,
-              'labels_attached':False,'purpose':'chronological_observation_split_not_clinical_model_evaluation'}
+              'ambiguous_dates_excluded_from_learning':True,
+              'duplicate_policy':'same_selected_values_keep_one_conflicting_group_quarantine',
+              'gateway_is_primary_model_input':False,'primary_model_input':'motion_index_and_missing_history',
+              'imputed_values_used':False,'scaling_fitted':False,'features_generated':True,
+              'generated_feature_scope':'missing_and_past_observation_indicators_only',
+              'window_statistics_generated':False,'model_trained':False,
+              'labels_attached':False,'purpose':'clean_motion_input_and_chronological_split_not_clinical_evaluation'}
     validation = {'status':'local_kst_split_verified','same_timestamp_single_split':True,
                   'same_patient_timestamp_single_split':True,'strict_time_order':True,'row_accounting':True,
-                  'raw_values_and_zero_unchanged':True,'source_parquets_unchanged':True,
+                  'retained_raw_values_and_zero_unchanged':True,'source_parquets_unchanged':True,
+                  'duplicate_and_conflict_rows_audited':True,'primary_input_motion_only':True,
+                  'outlier_flag_fitted_on_train_only':True,'no_missing_value_fill':True,
                   'all_parsed_times_have_kst_and_utc':True,'model_evaluation_performed':False,
                   'new_colab_end_to_end_verified':False}
     for p in inputs:assert hashlib.sha256(p.read_bytes()).hexdigest()==hashes[p.name]
@@ -211,9 +225,9 @@ def prepare_learning(data_dir, output_dir, train_fraction=.6, validation_fractio
 
 ## 섞이지 않도록 한 처리
 
-환자·시간을 읽을 수 없는 행, 모호한 월/일 순서·두 자리 연도 가정이 있는 행, 같은 환자·시각이 중복되는 그룹은 학습용 표에서 제외하고 사유를 남겼습니다. 원본 보존 표에서는 삭제하지 않았습니다. 두 경계의 앞뒤 {embargo_seconds}초도 제외했습니다. 이 여유 시간은 초기 비교 조건이며 앞으로 입력 창이나 예측 지평을 정하면 다시 정해야 합니다.
+중복은 사용할 값이 같으면 한 건을 남기고 초과 행을 제외했으며, 값이 다르면 해당 센서 키의 그룹을 격리했습니다. 모션 키는 환자·시각, 게이트웨이 키는 환자·장비·시각입니다. 게이트웨이는 비교 수치와 단위처럼 보이는 표기도 함께 비교하지만 주 모델 입력으로 쓰지 않습니다. 날짜의 월/일 순서·두 자리 연도가 모호하거나 키가 잘못된 행, 경계 앞뒤 {embargo_seconds}초도 학습용에서 제외했습니다. 원본 보존 표에는 모든 기록을 남기고 제외 사유를 따로 저장했습니다.
 
-보간 비교 사본은 사용하지 않았습니다. 원래 관측과 결측을 유지했으며 스케일링·결측 대체·모델 학습을 수행하지 않았습니다. 이후 대체값·스케일러·탐지 임계값을 정할 때는 train만 사용하고 validation/test에서는 다시 계산하면 안 됩니다.
+보간 비교 사본은 사용하지 않았습니다. 주 입력은 움직임지수와 결측 여부, 마지막 관측 이후 경과 시간, 현재까지 관측 이력 유무의 네 열입니다. 실제 값과 결측은 유지했으며 무한대처럼 숫자로 사용할 수 없는 값만 입력 사본에서 결측으로 표시합니다. 시간 공백은 연속 구간을 나누고, 과거 이력은 같은 환자·분할 안에서만 계산합니다. 통계적으로 튀는 값은 train에서 계산한 IQR 경계로 표시하지만 절삭하지 않습니다. 구간별 통계 특징·스케일링·결측 대체·모델 학습은 수행하지 않았습니다.
 
 ## 결과를 읽을 때 주의할 점
 

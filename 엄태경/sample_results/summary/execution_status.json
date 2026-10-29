@@ -25,10 +25,27 @@
   "kst_and_time_split": {
     "local_full_run_verified": true,
     "new_tests": 10,
-    "total_code_tests": 24,
+    "total_code_tests": 36,
     "timezone": "Asia/Seoul",
     "scaling_fitted": false,
     "model_trained": false,
     "new_colab_verified": false
+  },
+  "selected_cleaning": {
+    "local_run_verified": true,
+    "tests_added": 12,
+    "primary_input_columns": [
+      "motion_index",
+      "motion_missing",
+      "seconds_since_last_observation",
+      "observation_history_available"
+    ],
+    "same_values_keep_one": true,
+    "conflicts_quarantined": true,
+    "missing_preserved": true,
+    "values_clipped": false,
+    "outlier_flag_train_only": true,
+    "new_colab_verified": false,
+    "model_trained": false
   }
 }

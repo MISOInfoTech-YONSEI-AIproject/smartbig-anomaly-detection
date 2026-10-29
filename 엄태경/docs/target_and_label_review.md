@@ -25,3 +25,5 @@
 [집계 결과](../sample_results/summary/week2_target_label_review.json) · [전처리 기준](preprocessing_plan.md) · [데이터 명세서](data_dictionary.md)
 
 후속 단계에서 한국 시간 적용과 학습·검증·평가 분리를 수행했습니다. [적용한 규칙과 결과](time_split_report.md)를 함께 확인하세요. 스케일링·모델 학습·위험 감지 성능 평가는 아직 수행하지 않았습니다.
+
+현재 주 입력과 정제 기준은 [움직임 중심 정제 결과](cleaning_report.md)에 있습니다. 게이트웨이·부동시간·재실·이탈·자세는 주 입력에서 제외했습니다.

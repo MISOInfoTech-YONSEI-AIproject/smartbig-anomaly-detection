@@ -1,4 +1,4 @@
-"""원본 EDA, 한국 시간 적용, 시간순 분리와 전처리 비교를 실행한다."""
+"""원본 분석, 움직임 중심 정제·한국 시간·시간순 분리와 처리 방법 비교를 실행한다."""
 from pathlib import Path
 import argparse,os,runpy
 from compare_methods import run_comparison
