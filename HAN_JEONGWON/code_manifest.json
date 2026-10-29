@@ -15,9 +15,24 @@
     "sha256": "ebb7eea4c0877300caefaf6e9122843514051a520498a0ddcff30a51ce90ade0"
   },
   {
+    "path": "docs/pipeline_guide.md",
+    "bytes": 9109,
+    "sha256": "e407378a7fc62e4adb344a63acd8d28462f81fbb9807280cc94ef2704d37733b"
+  },
+  {
     "path": "docs/preprocessing_decisions.md",
     "bytes": 3076,
     "sha256": "b3fb85008f386c4f79dc342453b7e797426a85f04c3b46499db15acd5a341d09"
+  },
+  {
+    "path": "docs/team_comparison.md",
+    "bytes": 8912,
+    "sha256": "128e16b8e48366a25bec2d90bcffa2dfcfc04ea2ee070bd1b43c1e1885c0f3c9"
+  },
+  {
+    "path": "figures/preprocessing_row_comparison.png",
+    "bytes": 44687,
+    "sha256": "b74671385a67b56c310ada3f0ebbe3ed0d0b87cb0d5872eac4185cbd3d2316d4"
   },
   {
     "path": "ml/preprocessor.json",
@@ -51,13 +66,18 @@
   },
   {
     "path": "README.md",
-    "bytes": 10453,
-    "sha256": "dcd87109f8831acb93b7692ae073d9b129bd0e85b9e40668b5ea214b6588e716"
+    "bytes": 4541,
+    "sha256": "8b7d20dc48f248f0f7fd489f54ba86917d013410577cc5986d77d038c2be5ed4"
   },
   {
     "path": "requirements.txt",
     "bytes": 45,
     "sha256": "ae25404fa22b550d50d2cacf47bfeb0d4efc51ad182aef18eede2e184fea7d21"
+  },
+  {
+    "path": "sample_results/summary/preprocessing_comparison.csv",
+    "bytes": 292,
+    "sha256": "9a8c506e78dc133d7043a24a7a37e60c5575ceac39b7d550a4600576204a6d30"
   },
   {
     "path": "verify_outputs.py",
