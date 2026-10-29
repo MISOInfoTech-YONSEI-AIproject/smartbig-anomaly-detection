@@ -1,0 +1,12 @@
+{
+  "timezone": "Asia/Seoul",
+  "snapshot_date": "2026-06-13",
+  "window_minutes": 15,
+  "minimum_motion_observations": 10,
+  "minimum_motion_coverage": 0.6666666666666666,
+  "train_fraction": 0.6,
+  "validation_fraction": 0.2,
+  "gateway_schema_confirmed": false,
+  "allow_pre_admission_training": false,
+  "notes": "교육용 전처리 설정. 임상 위험도 임계값이 아님. 예상 수집주기 60초는 실제 관측 간격에 기반한 가정."
+}

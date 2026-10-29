@@ -1,0 +1,327 @@
+﻿table,column,dtype,rows,missing_rows,distinct_values
+clean/patients,patient_id,string,1000,0,1000
+clean/patients,age_raw,str,1000,0,159
+clean/patients,sex_raw,str,1000,0,8
+clean/patients,ward_raw,string,1000,140,12
+clean/patients,admitted_at_raw,str,1000,0,273
+clean/patients,patient_status,str,1000,0,3
+clean/patients,source_row,int64,1000,0,1000
+clean/patients,age_years,Int64,1000,0,60
+clean/patients,sex,str,1000,99,2
+clean/patients,sex_code_unmapped,bool,1000,0,2
+clean/patients,admitted_at,"datetime64[ns, Asia/Seoul]",1000,0,168
+clean/patients,admission_after_snapshot,bool,1000,0,2
+clean/patients,snapshot_date,str,1000,0,1
+clean/patient_devices,device_id,string,1000,0,985
+clean/patient_devices,patient_id,string,1000,0,1000
+clean/patient_devices,device_type,string,1000,0,4
+clean/patient_devices,firmware,string,1000,546,4
+clean/patient_devices,installed_at_raw,str,1000,0,808
+clean/patient_devices,note,string,1000,961,3
+clean/patient_devices,source_row,int64,1000,0,1000
+clean/patient_devices,installed_at,"datetime64[ns, Asia/Seoul]",1000,0,335
+clean/patient_devices,device_id_shared,bool,1000,0,2
+clean/patient_devices,snapshot_date,str,1000,0,1
+clean/nursing_events,patient_id,str,359,0,359
+clean/nursing_events,event_time_raw,str,359,0,359
+clean/nursing_events,event_type,str,359,0,3
+clean/nursing_events,note,string,359,0,6
+clean/nursing_events,source_row,int64,359,0,359
+clean/nursing_events,event_time,"datetime64[ns, Asia/Seoul]",359,0,352
+clean/gateway_events,source_sequence,str,178203,0,178203
+clean/gateway_events,patient_id,string,178203,0,1000
+clean/gateway_events,device_id,string,178203,0,985
+clean/gateway_events,event_time_raw,str,178203,0,57907
+clean/gateway_events,value_1_raw,str,178203,0,905
+clean/gateway_events,value_2_raw,str,178203,0,67674
+clean/gateway_events,reported_unit_raw,str,178203,0,14
+clean/gateway_events,value_3_raw,str,178203,0,366
+clean/gateway_events,signal_quality_raw,str,178203,0,36
+clean/gateway_events,note_raw,str,178203,0,13
+clean/gateway_events,secondary_time_raw,str,178203,0,57839
+clean/gateway_events,source_row,int64,178203,0,178203
+clean/gateway_events,event_time,"datetime64[ns, Asia/Seoul]",178203,0,10248
+clean/gateway_events,secondary_time,"datetime64[ns, Asia/Seoul]",178203,0,10248
+clean/gateway_events,secondary_minus_event_seconds,float64,178203,0,1
+clean/gateway_events,value_1,float64,178203,14709,822
+clean/gateway_events,value_1_parse_failed,bool,178203,0,1
+clean/gateway_events,value_1_missing,bool,178203,0,2
+clean/gateway_events,value_2,float64,178203,14709,62382
+clean/gateway_events,value_2_parse_failed,bool,178203,0,1
+clean/gateway_events,value_2_missing,bool,178203,0,2
+clean/gateway_events,value_3,float64,178203,14709,331
+clean/gateway_events,value_3_parse_failed,bool,178203,0,1
+clean/gateway_events,value_3_missing,bool,178203,0,2
+clean/gateway_events,reported_unit,str,178203,53507,3
+clean/gateway_events,signal_quality,string,178203,10587,4
+clean/gateway_events,note,string,178203,172782,4
+clean/gateway_events,schema_confirmed,bool,178203,0,1
+clean/gateway_events,installed_at,"datetime64[ns, Asia/Seoul]",178203,0,335
+clean/gateway_events,device_id_shared,bool,178203,0,2
+clean/gateway_events,patient_device_matched,bool,178203,0,1
+clean/gateway_events,before_installation,bool,178203,0,1
+clean/gateway_events,admitted_at,"datetime64[ns, Asia/Seoul]",178203,0,168
+clean/gateway_events,before_admission,bool,178203,0,2
+clean/motion_events,source_sequence,str,178494,0,178494
+clean/motion_events,patient_id,string,178494,0,1000
+clean/motion_events,event_time_raw,str,178494,0,57950
+clean/motion_events,movement_raw,str,178494,0,7487
+clean/motion_events,posture_raw,str,178494,0,45
+clean/motion_events,presence_raw,str,178494,0,25
+clean/motion_events,immobility_raw,str,178494,0,180
+clean/motion_events,exit_raw,str,178494,0,25
+clean/motion_events,note_raw,str,178494,0,1
+clean/motion_events,source_row,int64,178494,0,178494
+clean/motion_events,event_time,"datetime64[ns, Asia/Seoul]",178494,0,10248
+clean/motion_events,movement_index,float64,178494,14711,7485
+clean/motion_events,immobility_raw_value,float64,178494,0,180
+clean/motion_events,movement_invalid_negative,bool,178494,0,1
+clean/motion_events,immobility_invalid_negative,bool,178494,0,1
+clean/motion_events,movement_parse_failed,bool,178494,0,1
+clean/motion_events,immobility_parse_failed,bool,178494,0,1
+clean/motion_events,posture,str,178494,66088,5
+clean/motion_events,posture_token,str,178494,8885,13
+clean/motion_events,posture_unmapped,bool,178494,0,2
+clean/motion_events,presence,Int64,178494,8889,2
+clean/motion_events,exit_flag,Int64,178494,8904,2
+clean/motion_events,presence_unmapped,bool,178494,0,1
+clean/motion_events,exit_unmapped,bool,178494,0,1
+clean/motion_events,admitted_at,"datetime64[ns, Asia/Seoul]",178494,0,168
+clean/motion_events,before_admission,bool,178494,0,2
+clean/motion_events,patient_matched,bool,178494,0,1
+clean/equipment_events,event_time_raw,str,2559,0,2500
+clean/equipment_events,device_id,string,2559,0,985
+clean/equipment_events,operation,str,2559,0,5
+clean/equipment_events,status,str,2559,0,3
+clean/equipment_events,error_code,string,2559,2288,3
+clean/equipment_events,note,string,2559,2288,4
+clean/equipment_events,patient_id,string,2559,0,1000
+clean/equipment_events,source_row,int64,2559,0,2559
+clean/equipment_events,event_time,"datetime64[ns, Asia/Seoul]",2559,0,2238
+clean/equipment_events,same_time_multiple_events,bool,2559,0,2
+clean/equipment_events,patient_device_matched,bool,2559,0,1
+clean/legacy_risk_reference,patient_id,str,5000,0,1000
+clean/legacy_risk_reference,assessed_at_raw,str,5000,0,180
+clean/legacy_risk_reference,risk_type_raw,str,5000,0,5
+clean/legacy_risk_reference,legacy_score_raw,str,5000,0,1020
+clean/legacy_risk_reference,legacy_grade,str,5000,0,4
+clean/legacy_risk_reference,note,string,5000,4737,3
+clean/legacy_risk_reference,source_row,int64,5000,0,5000
+clean/legacy_risk_reference,assessed_at,"datetime64[ns, Asia/Seoul]",5000,0,30
+clean/legacy_risk_reference,risk_type,str,5000,0,5
+clean/legacy_risk_reference,legacy_score,float64,5000,0,931
+clean/legacy_risk_reference,after_snapshot,bool,5000,0,2
+clean/label_history,patient_id,str,5000,0,1000
+clean/label_history,label_start_raw,str,5000,0,180
+clean/label_history,label_end_raw,str,5000,0,180
+clean/label_history,risk_type_raw,str,5000,0,5
+clean/label_history,label_raw,str,5000,0,6
+clean/label_history,label_source,str,5000,0,2
+clean/label_history,review_status,str,5000,0,3
+clean/label_history,source_row,int64,5000,0,5000
+clean/label_history,label_start,"datetime64[ns, Asia/Seoul]",5000,0,30
+clean/label_history,label_end,"datetime64[ns, Asia/Seoul]",5000,0,30
+clean/label_history,risk_type,str,5000,0,5
+clean/label_history,label,Int64,5000,0,2
+clean/label_history,point_label,bool,5000,0,1
+clean/label_history,after_snapshot,bool,5000,0,2
+clean/label_history,confirmed_manager_label,bool,5000,0,2
+clean/label_history,label_interval_valid,bool,5000,0,1
+clean/legacy_priority_reference,patient_id,str,1000,0,1000
+clean/legacy_priority_reference,assessed_at_raw,str,1000,0,179
+clean/legacy_priority_reference,legacy_total_score_raw,str,1000,0,573
+clean/legacy_priority_reference,legacy_priority_raw,str,1000,0,632
+clean/legacy_priority_reference,highest_risk_raw,str,1000,0,5
+clean/legacy_priority_reference,source_row,int64,1000,0,1000
+clean/legacy_priority_reference,assessed_at,"datetime64[ns, Asia/Seoul]",1000,0,30
+clean/legacy_priority_reference,legacy_total_score,float64,1000,0,526
+clean/legacy_priority_reference,legacy_priority,float64,1000,0,632
+clean/legacy_priority_reference,after_snapshot,bool,1000,0,2
+features/patient_sensor_1min,patient_id,string,180000,0,1000
+features/patient_sensor_1min,event_time,"datetime64[ns, Asia/Seoul]",180000,0,10248
+features/patient_sensor_1min,motion_conflict,bool,180000,0,2
+features/patient_sensor_1min,gateway_conflict,bool,180000,0,2
+features/patient_sensor_1min,source_row_motion,float64,180000,1506,178494
+features/patient_sensor_1min,movement_index,float64,180000,16217,7485
+features/patient_sensor_1min,immobility_raw_value,float64,180000,1506,180
+features/patient_sensor_1min,posture,str,180000,67594,5
+features/patient_sensor_1min,presence,Int64,180000,10395,2
+features/patient_sensor_1min,exit_flag,Int64,180000,10410,2
+features/patient_sensor_1min,posture_unmapped,object,180000,1506,2
+features/patient_sensor_1min,movement_invalid_negative,object,180000,1506,1
+features/patient_sensor_1min,before_admission,bool,180000,0,2
+features/patient_sensor_1min,device_id,string,180000,1797,985
+features/patient_sensor_1min,source_row_gateway,float64,180000,1797,178203
+features/patient_sensor_1min,value_1,float64,180000,16506,822
+features/patient_sensor_1min,value_2,float64,180000,16506,62382
+features/patient_sensor_1min,value_3,float64,180000,16506,331
+features/patient_sensor_1min,reported_unit,str,180000,55304,3
+features/patient_sensor_1min,signal_quality,string,180000,12384,4
+features/patient_sensor_1min,secondary_time,"datetime64[ns, Asia/Seoul]",180000,1797,10248
+features/patient_sensor_1min,before_installation,object,180000,1797,1
+features/patient_sensor_1min,patient_device_matched,object,180000,1797,1
+features/patient_sensor_1min,motion_observed,bool,180000,0,2
+features/patient_sensor_1min,gateway_observed,bool,180000,0,2
+features/patient_sensor_1min,previous_interval_seconds,float64,180000,1000,1
+features/patient_sensor_1min,gap_over_60s,bool,180000,0,1
+features/patient_sensor_1min,gateway_missing,bool,180000,0,2
+features/patient_sensor_1min,movement_missing,bool,180000,0,2
+features/patient_sensor_1min,value_1_missing,bool,180000,0,2
+features/patient_sensor_1min,value_2_missing,bool,180000,0,2
+features/patient_sensor_1min,value_3_missing,bool,180000,0,2
+features/patient_features_15min,patient_id,string,12909,0,1000
+features/patient_features_15min,window_start,"datetime64[ns, Asia/Seoul]",12909,0,684
+features/patient_features_15min,observed_minutes,int64,12909,0,15
+features/patient_features_15min,motion_count,int64,12909,0,15
+features/patient_features_15min,gateway_count,int64,12909,0,16
+features/patient_features_15min,motion_conflict_count,int64,12909,0,3
+features/patient_features_15min,gateway_conflict_count,int64,12909,0,3
+features/patient_features_15min,movement_count,int64,12909,0,16
+features/patient_features_15min,movement_mean,float64,12909,14,12425
+features/patient_features_15min,movement_std,float64,12909,152,12750
+features/patient_features_15min,movement_min,float64,12909,14,964
+features/patient_features_15min,movement_max,float64,12909,14,5174
+features/patient_features_15min,movement_zero_ratio,float64,12909,14,50
+features/patient_features_15min,movement_abs_change_mean,float64,12909,96,12263
+features/patient_features_15min,presence_ratio,float64,12909,9,68
+features/patient_features_15min,presence_count,int64,12909,0,16
+features/patient_features_15min,exit_ratio,float64,12909,7,38
+features/patient_features_15min,exit_count,int64,12909,0,16
+features/patient_features_15min,immobility_mean_raw_unit,float64,12909,0,1517
+features/patient_features_15min,immobility_max_raw_unit,float64,12909,0,180
+features/patient_features_15min,posture_unmapped_ratio,float64,12909,0,68
+features/patient_features_15min,poor_signal_ratio,float64,12909,34,35
+features/patient_features_15min,gateway_value_1_mean,float64,12909,36,7743
+features/patient_features_15min,gateway_value_1_std,float64,12909,177,12230
+features/patient_features_15min,gateway_value_3_mean,float64,12909,36,4846
+features/patient_features_15min,gateway_value_3_std,float64,12909,177,9684
+features/patient_features_15min,before_admission,bool,12909,0,2
+features/patient_features_15min,before_installation,object,12909,23,1
+features/patient_features_15min,last_observed_time,"datetime64[ns, Asia/Seoul]",12909,0,1554
+features/patient_features_15min,gateway_value_2_reported_ml_mean,float64,12909,262,12567
+features/patient_features_15min,gateway_value_2_reported_ml_std,float64,12909,662,12239
+features/patient_features_15min,gateway_value_2_reported_ml_count,float64,12909,219,13
+features/patient_features_15min,gateway_value_2_reported_rpm_mean,float64,12909,2203,10334
+features/patient_features_15min,gateway_value_2_reported_rpm_std,float64,12909,5924,6780
+features/patient_features_15min,gateway_value_2_reported_rpm_count,float64,12909,1890,9
+features/patient_features_15min,gateway_value_2_reported_percent_mean,float64,12909,2237,10295
+features/patient_features_15min,gateway_value_2_reported_percent_std,float64,12909,5880,6860
+features/patient_features_15min,gateway_value_2_reported_percent_count,float64,12909,1917,9
+features/patient_features_15min,window_end,"datetime64[ns, Asia/Seoul]",12909,0,684
+features/patient_features_15min,available_at,"datetime64[ns, Asia/Seoul]",12909,0,684
+features/patient_features_15min,expected_samples_assumed,int64,12909,0,1
+features/patient_features_15min,motion_coverage,float64,12909,0,15
+features/patient_features_15min,gateway_coverage,float64,12909,0,16
+features/patient_features_15min,movement_missing_ratio,float64,12909,0,16
+features/patient_features_15min,partial_window,bool,12909,0,2
+features/patient_features_15min,latest_secondary_time,"datetime64[ns, Asia/Seoul]",12909,23,1632
+features/patient_features_15min,secondary_after_window,bool,12909,0,1
+features/patient_features_15min,availability_confirmed,bool,12909,0,1
+features/patient_features_15min,training_eligible,bool,12909,0,2
+features/patient_features_15min,window_id,string,12909,0,12909
+ml/motion_features_unscaled,window_id,string,9846,0,9846
+ml/motion_features_unscaled,patient_id,string,9846,0,851
+ml/motion_features_unscaled,window_start,"datetime64[ns, Asia/Seoul]",9846,0,681
+ml/motion_features_unscaled,window_end,"datetime64[ns, Asia/Seoul]",9846,0,681
+ml/motion_features_unscaled,split,str,9846,0,3
+ml/motion_features_unscaled,movement_mean,float64,9846,0,9606
+ml/motion_features_unscaled,movement_std,float64,9846,0,9845
+ml/motion_features_unscaled,movement_min,float64,9846,0,528
+ml/motion_features_unscaled,movement_max,float64,9846,0,4545
+ml/motion_features_unscaled,movement_zero_ratio,float64,9846,0,41
+ml/motion_features_unscaled,movement_abs_change_mean,float64,9846,0,9524
+ml/motion_features_unscaled,presence_ratio,float64,9846,0,65
+ml/motion_features_unscaled,exit_ratio,float64,9846,0,32
+ml/train_scaled,window_id,string,5849,0,5849
+ml/train_scaled,patient_id,string,5849,0,511
+ml/train_scaled,window_start,"datetime64[ns, Asia/Seoul]",5849,0,410
+ml/train_scaled,window_end,"datetime64[ns, Asia/Seoul]",5849,0,410
+ml/train_scaled,movement_mean,float64,5849,0,5747
+ml/train_scaled,movement_mean__missing,int64,5849,0,1
+ml/train_scaled,movement_std,float64,5849,0,5849
+ml/train_scaled,movement_std__missing,int64,5849,0,1
+ml/train_scaled,movement_min,float64,5849,0,358
+ml/train_scaled,movement_min__missing,int64,5849,0,1
+ml/train_scaled,movement_max,float64,5849,0,3411
+ml/train_scaled,movement_max__missing,int64,5849,0,1
+ml/train_scaled,movement_zero_ratio,float64,5849,0,40
+ml/train_scaled,movement_zero_ratio__missing,int64,5849,0,1
+ml/train_scaled,movement_abs_change_mean,float64,5849,0,5733
+ml/train_scaled,movement_abs_change_mean__missing,int64,5849,0,1
+ml/train_scaled,presence_ratio,float64,5849,0,61
+ml/train_scaled,presence_ratio__missing,int64,5849,0,1
+ml/train_scaled,exit_ratio,float64,5849,0,30
+ml/train_scaled,exit_ratio__missing,int64,5849,0,1
+ml/validation_scaled,window_id,string,2165,0,2165
+ml/validation_scaled,patient_id,string,2165,0,197
+ml/validation_scaled,window_start,"datetime64[ns, Asia/Seoul]",2165,0,136
+ml/validation_scaled,window_end,"datetime64[ns, Asia/Seoul]",2165,0,136
+ml/validation_scaled,movement_mean,float64,2165,0,2154
+ml/validation_scaled,movement_mean__missing,int64,2165,0,1
+ml/validation_scaled,movement_std,float64,2165,0,2165
+ml/validation_scaled,movement_std__missing,int64,2165,0,1
+ml/validation_scaled,movement_min,float64,2165,0,129
+ml/validation_scaled,movement_min__missing,int64,2165,0,1
+ml/validation_scaled,movement_max,float64,2165,0,1639
+ml/validation_scaled,movement_max__missing,int64,2165,0,1
+ml/validation_scaled,movement_zero_ratio,float64,2165,0,38
+ml/validation_scaled,movement_zero_ratio__missing,int64,2165,0,1
+ml/validation_scaled,movement_abs_change_mean,float64,2165,0,2153
+ml/validation_scaled,movement_abs_change_mean__missing,int64,2165,0,1
+ml/validation_scaled,presence_ratio,float64,2165,0,59
+ml/validation_scaled,presence_ratio__missing,int64,2165,0,1
+ml/validation_scaled,exit_ratio,float64,2165,0,26
+ml/validation_scaled,exit_ratio__missing,int64,2165,0,1
+ml/test_scaled,window_id,string,1832,0,1832
+ml/test_scaled,patient_id,string,1832,0,164
+ml/test_scaled,window_start,"datetime64[ns, Asia/Seoul]",1832,0,135
+ml/test_scaled,window_end,"datetime64[ns, Asia/Seoul]",1832,0,135
+ml/test_scaled,movement_mean,float64,1832,0,1826
+ml/test_scaled,movement_mean__missing,int64,1832,0,1
+ml/test_scaled,movement_std,float64,1832,0,1831
+ml/test_scaled,movement_std__missing,int64,1832,0,1
+ml/test_scaled,movement_min,float64,1832,0,107
+ml/test_scaled,movement_min__missing,int64,1832,0,1
+ml/test_scaled,movement_max,float64,1832,0,1396
+ml/test_scaled,movement_max__missing,int64,1832,0,1
+ml/test_scaled,movement_zero_ratio,float64,1832,0,36
+ml/test_scaled,movement_zero_ratio__missing,int64,1832,0,1
+ml/test_scaled,movement_abs_change_mean,float64,1832,0,1826
+ml/test_scaled,movement_abs_change_mean__missing,int64,1832,0,1
+ml/test_scaled,presence_ratio,float64,1832,0,52
+ml/test_scaled,presence_ratio__missing,int64,1832,0,1
+ml/test_scaled,exit_ratio,float64,1832,0,23
+ml/test_scaled,exit_ratio__missing,int64,1832,0,1
+ml/split_manifest,window_id,string,12909,0,12909
+ml/split_manifest,patient_id,string,12909,0,1000
+ml/split_manifest,window_start,"datetime64[ns, Asia/Seoul]",12909,0,684
+ml/split_manifest,window_end,"datetime64[ns, Asia/Seoul]",12909,0,684
+ml/split_manifest,split,str,12909,0,3
+ml/split_manifest,training_eligible,bool,12909,0,2
+ml/split_manifest,purged_boundary,bool,12909,0,2
+quality/label_alignment_audit,patient_id,object,5000,0,1000
+quality/label_alignment_audit,label_start_raw,str,5000,0,180
+quality/label_alignment_audit,label_end_raw,str,5000,0,180
+quality/label_alignment_audit,risk_type_raw,str,5000,0,5
+quality/label_alignment_audit,label_raw,str,5000,0,6
+quality/label_alignment_audit,label_source,str,5000,0,2
+quality/label_alignment_audit,review_status,str,5000,0,3
+quality/label_alignment_audit,source_row,int64,5000,0,5000
+quality/label_alignment_audit,label_start,"datetime64[ns, Asia/Seoul]",5000,0,30
+quality/label_alignment_audit,label_end,"datetime64[ns, Asia/Seoul]",5000,0,30
+quality/label_alignment_audit,risk_type,str,5000,0,5
+quality/label_alignment_audit,label,Int64,5000,0,2
+quality/label_alignment_audit,point_label,bool,5000,0,1
+quality/label_alignment_audit,after_snapshot,bool,5000,0,2
+quality/label_alignment_audit,confirmed_manager_label,bool,5000,0,2
+quality/label_alignment_audit,label_interval_valid,bool,5000,0,1
+quality/label_alignment_audit,window_end,"datetime64[ns, Asia/Seoul]",5000,4980,3
+quality/label_alignment_audit,window_id,string,5000,4980,4
+quality/label_alignment_audit,training_eligible,object,5000,4980,1
+quality/label_alignment_audit,eligible_supervised_pair,bool,5000,0,2
+quality/label_alignment_audit,alignment_status,str,5000,0,3
+quality/row_audit,table,str,6966,0,6
+quality/row_audit,source_row,int64,6966,0,5316
+quality/row_audit,reason,str,6966,0,7
+quality/row_audit,retained,bool,6966,0,2
+quality/row_audit,raw_record,str,6966,0,6960

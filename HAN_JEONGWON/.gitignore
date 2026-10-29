@@ -1,0 +1,20 @@
+# Inputs and patient-level generated outputs
+data/
+results_private/
+clean/
+features/
+quality/row_audit.csv
+quality/label_alignment_audit.csv
+quality/multiple_devices_same_patient_time.csv
+ml/*_scaled.csv
+ml/motion_features_unscaled.csv
+ml/split_manifest.csv
+raw_*
+*.zip
+*.xlsx
+*.xls
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*

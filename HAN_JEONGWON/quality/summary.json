@@ -1,0 +1,137 @@
+{
+  "input_files": {
+    "equipment": {
+      "file": "raw_equipment_log_2026q2.csv",
+      "sha256": "646473d4b7a01b7853fc12e4465c0b24d9d7d80735f67e8cba0dcb38adf50832",
+      "bytes": 182968
+    },
+    "gateway": {
+      "file": "raw_gateway_log_20260601_20260613.csv",
+      "sha256": "98b29418b2805cdaed798f691655f6cdf356ea80c0264cd1005edcd8fef20fcd",
+      "bytes": 17076670
+    },
+    "motion": {
+      "file": "raw_motion_20260613.csv",
+      "sha256": "c474bed7c08a34f04f3ab1629b5474c7589ecb28b866699328ab12ddf06273fb",
+      "bytes": 10328114
+    },
+    "master": {
+      "file": "raw_patient_device_list_20260613.xlsx",
+      "sha256": "3da10440e04693c16d39d47cc63a1c621a2801bd2daa82c1df0f0e3f65e1e8a3",
+      "bytes": 117874
+    },
+    "legacy": {
+      "file": "raw_legacy_risk_assessment.xlsx",
+      "sha256": "c7db535e3501b14c0a17641e83cad23646761c2b450ecea9f7e4a9c14494ada1",
+      "bytes": 373836
+    }
+  },
+  "processing_counts": {
+    "환자목록": {
+      "parsed_rows": 1000
+    },
+    "장비목록": {
+      "parsed_rows": 1000
+    },
+    "간호기록": {
+      "parsed_rows": 359
+    },
+    "gateway": {
+      "parsed_rows": 181631,
+      "invalid_key_rows": 0,
+      "equivalent_duplicates": 564,
+      "conflicting_rows": 2864,
+      "conflicting_keys": 1432,
+      "clean_rows": 178203
+    },
+    "motion": {
+      "parsed_rows": 182000,
+      "invalid_key_rows": 0,
+      "equivalent_duplicates": 494,
+      "conflicting_rows": 3012,
+      "conflicting_keys": 1506,
+      "clean_rows": 178494
+    },
+    "equipment": {
+      "parsed_rows": 2559,
+      "invalid_key_rows": 0,
+      "clean_rows": 2559,
+      "same_time_review_rows": 20
+    },
+    "위험평가": {
+      "parsed_rows": 5000
+    },
+    "판정이력": {
+      "parsed_rows": 5000
+    },
+    "통합평가": {
+      "parsed_rows": 1000
+    }
+  },
+  "patients": 1000,
+  "patient_device_pairs": 1000,
+  "distinct_device_ids": 985,
+  "shared_device_ids": 14,
+  "shared_device_patient_rows": 29,
+  "patient_time_rows": 180000,
+  "gateway_matched_minutes": 176709,
+  "gateway_absent_minutes": 1797,
+  "sensor_time_start": "2026-06-01 00:02:00+09:00",
+  "sensor_time_end": "2026-06-08 02:49:00+09:00",
+  "motion_before_admission_rows": 26585,
+  "motion_before_admission_patients": 149,
+  "admissions_after_snapshot": 97,
+  "gateway_before_installation_rows": 0,
+  "gateway_secondary_time_different_rows": 0,
+  "posture_unmapped_rows": 57203,
+  "gateway_unit_missing_rows": 53507,
+  "motion_missing_movement_rows": 14711,
+  "feature_windows": 12909,
+  "eligible_windows": 9846,
+  "exact_label_window_matches": 20,
+  "eligible_supervised_pairs": 9,
+  "point_labels": 5000,
+  "labels_after_snapshot": 2950,
+  "split_ranges": {
+    "train": {
+      "rows": 5849,
+      "patients": 511,
+      "start": "2026-06-01 00:00:00+09:00",
+      "end": "2026-06-05 06:30:00+09:00"
+    },
+    "validation": {
+      "rows": 2165,
+      "patients": 197,
+      "start": "2026-06-05 06:45:00+09:00",
+      "end": "2026-06-06 16:45:00+09:00"
+    },
+    "test": {
+      "rows": 1832,
+      "patients": 164,
+      "start": "2026-06-06 17:00:00+09:00",
+      "end": "2026-06-08 02:45:00+09:00"
+    }
+  },
+  "checks": {
+    "patient_master_unique": true,
+    "patient_device_pair_unique": true,
+    "minute_patient_time_unique": true,
+    "window_patient_start_unique": true,
+    "no_future_event_in_feature": true,
+    "coverage_le_one": true,
+    "no_legacy_fields_in_model": true,
+    "no_gateway_fields_in_default_model": true,
+    "no_boundary_window_in_model": true,
+    "original_hashes_unchanged": true,
+    "train_before_validation": true,
+    "validation_before_test": true,
+    "train_finite": true,
+    "validation_finite": true,
+    "test_finite": true
+  },
+  "versions": {
+    "python": "3.12.14",
+    "pandas": "3.0.1",
+    "numpy": "2.3.5"
+  }
+}

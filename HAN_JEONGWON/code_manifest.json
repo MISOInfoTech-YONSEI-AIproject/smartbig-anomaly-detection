@@ -1,0 +1,67 @@
+[
+  {
+    "path": ".gitignore",
+    "bytes": 341,
+    "sha256": "555295949250158299e98c28359b7f876b3890d0f428e8887d582286afd3025b"
+  },
+  {
+    "path": "config.json",
+    "bytes": 458,
+    "sha256": "de04a0bc0eb5b87bf7bb0af58d78bddd3935ced4c7cd96cd1c99d44166033dd1"
+  },
+  {
+    "path": "data_dictionary.md",
+    "bytes": 8710,
+    "sha256": "ebb7eea4c0877300caefaf6e9122843514051a520498a0ddcff30a51ce90ade0"
+  },
+  {
+    "path": "docs/preprocessing_decisions.md",
+    "bytes": 3076,
+    "sha256": "b3fb85008f386c4f79dc342453b7e797426a85f04c3b46499db15acd5a341d09"
+  },
+  {
+    "path": "ml/preprocessor.json",
+    "bytes": 1575,
+    "sha256": "c2a5a0493aef5390b6377f0678deee62b8551845bcacadeba7587df607ceae73"
+  },
+  {
+    "path": "preprocess.py",
+    "bytes": 28344,
+    "sha256": "ec37015388226e187446422a34f730d0c50ffe6b315c6268bf9c7bd4941b081f"
+  },
+  {
+    "path": "quality/column_profile.csv",
+    "bytes": 19812,
+    "sha256": "56da61d147669a359f76d28238849a07538123ecd99ba03250829f5bfeae8259"
+  },
+  {
+    "path": "quality/independent_validation.json",
+    "bytes": 2970,
+    "sha256": "c6375aefff05aa9e5131f893c71fcc35e970a65204701dea01d7307bf6fee9e8"
+  },
+  {
+    "path": "quality/summary.json",
+    "bytes": 3961,
+    "sha256": "bb6ab0a066c23738f84726fe0fc5057e15cdc439d55a8c9e8bc6be3cb5e02705"
+  },
+  {
+    "path": "quality_report.md",
+    "bytes": 3829,
+    "sha256": "881cae84b441ac8cecab86fdb512590099747a4be47a08d36af30337c07aca5a"
+  },
+  {
+    "path": "README.md",
+    "bytes": 10453,
+    "sha256": "dcd87109f8831acb93b7692ae073d9b129bd0e85b9e40668b5ea214b6588e716"
+  },
+  {
+    "path": "requirements.txt",
+    "bytes": 45,
+    "sha256": "ae25404fa22b550d50d2cacf47bfeb0d4efc51ad182aef18eede2e184fea7d21"
+  },
+  {
+    "path": "verify_outputs.py",
+    "bytes": 4371,
+    "sha256": "5fa5e2f3751b42c717be7ac225f6a2763a164cff19d2aaee1304b19d8a35a3b6"
+  }
+]

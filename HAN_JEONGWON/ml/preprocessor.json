@@ -1,0 +1,48 @@
+{
+  "method": "train-median imputation; (x-train_median)/train_IQR",
+  "features": [
+    "movement_mean",
+    "movement_std",
+    "movement_min",
+    "movement_max",
+    "movement_zero_ratio",
+    "movement_abs_change_mean",
+    "presence_ratio",
+    "exit_ratio"
+  ],
+  "excluded_all_null_features": [],
+  "median": {
+    "movement_mean": 0.16693571428571427,
+    "movement_std": 0.14157002204865668,
+    "movement_min": 0.0,
+    "movement_max": 0.4512,
+    "movement_zero_ratio": 0.16666666666666666,
+    "movement_abs_change_mean": 0.15607333333333334,
+    "presence_ratio": 0.9230769230769231,
+    "exit_ratio": 0.07142857142857142
+  },
+  "center": {
+    "movement_mean": 0.16693571428571427,
+    "movement_std": 0.14157002204865668,
+    "movement_min": 0.0,
+    "movement_max": 0.4512,
+    "movement_zero_ratio": 0.16666666666666666,
+    "movement_abs_change_mean": 0.15607333333333334,
+    "presence_ratio": 0.9230769230769231,
+    "exit_ratio": 0.07142857142857142
+  },
+  "scale": {
+    "movement_mean": 0.13570666666666667,
+    "movement_std": 0.08284759714195992,
+    "movement_min": 1.0,
+    "movement_max": 0.2752,
+    "movement_zero_ratio": 0.16666666666666666,
+    "movement_abs_change_mean": 0.10317051282051283,
+    "presence_ratio": 0.23076923076923073,
+    "exit_ratio": 0.13333333333333333
+  },
+  "train_fit_rows": 5849,
+  "validation_start": "2026-06-05T06:30:00+09:00",
+  "test_start": "2026-06-06T16:45:00+09:00",
+  "scope": "motion-only exploratory unsupervised dataset; no claim of normal-only training"
+}
