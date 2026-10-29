@@ -38,3 +38,5 @@ python database/import_data.py --data-dir results_private/cleaned --manifest res
 Colab에서는 입력 자료 검사만 수행했습니다. Colab의 localhost는 개인 컴퓨터가 아니므로 로컬 DB에 연결한 것으로 해석하면 안 됩니다. 앞선 로컬 DB 실습과 이번 Colab 실행은 구분하며 접속 정보와 실제 개별 기록은 공유하지 않습니다.
 
 [전체 실행 방법](../README.md) · [검사 내용](../docs/validation.md) · [입력 코드](import_data.py)
+
+현재의 한국 시간·분할 표는 [별도 단계](../docs/time_split_report.md)에서 생성합니다. 기존 DB 예제는 초기 원문 보존 표를 입력으로 하며 새 `timestamp_kst` 열을 DB에 입력·조회한 실습까지 수행한 것은 아닙니다.
