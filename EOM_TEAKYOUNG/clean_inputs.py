@@ -1,4 +1,4 @@
-"""동일값 중복 정리·충돌 격리와 움직임 중심 입력. 값 대체·절삭·스케일링 없음."""
+"""동일값 중복 정리·충돌 격리와 움직임 중심 입력. 값 대체·절삭·scaling 없음."""
 from pathlib import Path
 import json
 import numpy as np
@@ -17,7 +17,7 @@ def resolve_records(frame, sensor):
     """선택 수치가 같은 중복은 하나만 사용. 서로 다른 값은 시각 그룹 전체 격리."""
     d = frame.sort_values(['source_row', 'row_key'], kind='stable').copy()
     if sensor=='gateway' and 'device_id_candidate' not in d:
-        raise ValueError('게이트웨이 중복 판단에는 장비번호가 필요합니다.')
+        raise ValueError('gateway 중복 판단에는 장비번호가 필요합니다.')
     keys = sensor_keys(d)
     valid = d.patient_id_candidate.notna() & d.timestamp_kst.notna()
     valid &= ~d.patient_id_candidate_format_mismatch.fillna(True)

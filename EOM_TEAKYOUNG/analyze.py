@@ -44,7 +44,7 @@ PATIENT={'gateway':'c02','motion':'c02','equipment_events':'c08','patients':'c02
 TIME={'gateway':'c04','motion':'c03','equipment_events':'c01','patients':'c07','devices':'c06','nursing_events':'c03','risk_assessments':'c02','judgment_history':'c02','integrated_assessments':'c02'}
 # %% 파일 구조 복원과 원본 항목 보존
 specs=[]
-gateway_headers=[f'c{i:02}: 원본 헤더 없음' for i in range(1,12)]
+gateway_headers=[f'c{i:02}: 원본 header 없음' for i in range(1,12)]
 rows=[];lines=[]
 with (SOURCE_DIR/FILES['gateway']).open(encoding='utf-8-sig',newline='') as f:
  reader=csv.reader(f,delimiter=';')
@@ -52,7 +52,7 @@ with (SOURCE_DIR/FILES['gateway']).open(encoding='utf-8-sig',newline='') as f:
   line=reader.line_num
   if len(row)==11 and row[0].strip().isdigit():rows.append(row);lines.append(line)
   else:NONDATA.append({'file':FILES['gateway'],'sheet':'','source_row':line,'reason':'incomplete_data' if len(row)>1 else 'blank_or_note','raw':json.dumps(row,ensure_ascii=False)})
-specs.append(('gateway',FILES['gateway'],'',gateway_headers,pd.DataFrame(rows),lines,'세미콜론; 헤더 없음; 위치 기반 잠정 명세'))
+specs.append(('gateway',FILES['gateway'],'',gateway_headers,pd.DataFrame(rows),lines,'세미콜론; header 없음; 위치 기반 잠정 명세'))
 for name,key,sep in [('motion','motion','\t'),('equipment_events','equipment',',')]:
  d=pd.read_csv(SOURCE_DIR/FILES[key],sep=sep,dtype=str,keep_default_na=False)
  ids=pd.Series(np.arange(2,len(d)+2),index=d.index)
@@ -68,7 +68,7 @@ for key,header,sheets in [('master',3,{'환자목록':'patients','장비목록':
   # 제목과 안내문도 감사 기록에 보관합니다.
   top=pd.read_excel(SOURCE_DIR/FILES[key],sheet_name=sheet,header=None,nrows=header,dtype=str,keep_default_na=False)
   for i in top.index:NONDATA.append({'file':FILES[key],'sheet':sheet,'source_row':int(i+1),'reason':'title_or_notice','raw':json.dumps(top.loc[i].tolist(),ensure_ascii=False)})
-  specs.append((name,FILES[key],sheet,list(d.columns),d.loc[valid].reset_index(drop=True),ids[valid].tolist(),f'Excel {header+1}행 헤더'))
+  specs.append((name,FILES[key],sheet,list(d.columns),d.loc[valid].reset_index(drop=True),ids[valid].tolist(),f'Excel {header+1}행 header'))
 for name,file,sheet,headers,raw,source_rows,layout in specs:
  raw=raw.fillna('').astype(str);raw.columns=[f'raw_c{i:02}' for i in range(1,len(headers)+1)]
  d=raw.copy();d.insert(0,'source_row',source_rows);d.insert(0,'source_sheet',sheet);d.insert(0,'source_file',file)
@@ -124,15 +124,15 @@ for name,file,sheet,headers,raw,source_rows,layout in specs:
  summary={'table':name,'file':file,'sheet':sheet,'rows':len(d),'raw_columns':len(headers),'format':layout,'raw_exact_duplicate_rows':int(d.raw_exact_duplicate.sum()),'duplicate_key_groups':duplicate_groups,'candidate_difference_groups':conflict_groups,'candidate_difference_rows':int(d.candidate_value_disagreement.sum()),'raw_blank_free_rows':int(pd.DataFrame({c:normalized(raw[c]) for c in raw}).notna().all(axis=1).sum()),'candidate_key_parseable_rows':int((~d.patient_id_candidate_format_mismatch&d.time_local_candidate.notna()).sum())}
  SUMMARY.append(summary);TABLES[name]=d
  for i,header in enumerate(headers,1):
-  pos=f'c{i:02}';sqltype='LONGTEXT';meaning=str(header);unit='미확인 또는 해당 없음';status='원본 헤더 확인'
-  if name=='gateway':status='헤더 없음: 위치로 부여한 잠정 항목';unit='기업 명세 확인 필요'
+  pos=f'c{i:02}';sqltype='LONGTEXT';meaning=str(header);unit='미확인 또는 해당 없음';status='원본 header 확인'
+  if name=='gateway':status='header 없음: 위치로 부여한 잠정 항목';unit='기업 명세 확인 필요'
   if pos in NUMERIC.get(name,{}):unit='측정 단위 미확인' if name in ['gateway','motion'] else '점수/순위: 정의 확인 필요'
   if pos==TIME[name]:unit='원문 KST 표기 관측; 정규화는 Asia/Seoul 가정'
   if name=='gateway' and pos in ['c05','c08']:meaning+='; 사용자: 심박·호흡 관련 데이터임을 확인, 개별 열 매핑은 미확정'
   s=raw[f'raw_{pos}'];cleaned=normalized(s)
   item={'table':name,'file':file,'sheet':sheet,'position':pos,'raw_header':str(header),'stored_raw_column':f'raw_{pos}','meaning':meaning,'raw_type':'문자열 원문','derived_column':NUMERIC.get(name,{}).get(pos,'patient_id_candidate' if pos==PATIENT[name] else 'time_local_candidate' if pos==TIME[name] else ''),'unit':unit,'confirmation':status,'rows':len(s),'blank_or_token_missing':int(cleaned.isna().sum()),'zero_literal_count':int(cleaned.isin(['0','0.0','0.0000']).sum())}
   item['observed_header']=str(header) if name!='gateway' else ''
-  item['observed_fact']='원본에 헤더 존재' if name!='gateway' else f'{len(headers)}개 위치 필드; 헤더 없음'
+  item['observed_fact']='원본에 header 존재' if name!='gateway' else f'{len(headers)}개 위치 필드; header 없음'
   item['candidate_meaning']={('gateway','c05'):'심박수 가능성; 사용자 설명은 데이터 전체 주제만 확인',('gateway','c06'):'측정량 미확정',('gateway','c07'):'단위처럼 보이는 표기; 대응 수치 미확정',('gateway','c08'):'호흡수 가능성; 개별 열 매핑 미확정'}.get((name,pos),'원본 항목명 또는 위치에 근거한 해석')
   item['official_meaning_status']='pending_enterprise_confirmation'
   item['official_unit_status']='pending_or_not_applicable'
@@ -172,29 +172,29 @@ for ax,names in [(axs[0],['gateway','motion']),(axs[1],[x for x in inv.table if 
  p=inv.set_index('table').loc[names];ax.barh(p.index,p.rows,color='#3974a8');ax.set_xlabel('데이터 행 수')
  for i,n in enumerate(p.rows):ax.text(n,i,f' {n:,}',va='center',fontsize=8)
  ax.set_xlim(0,p.rows.max()*1.25)
-axs[0].set_title('센서 관측');axs[1].set_title('목록·사건·기존 평가')
-savefig('01_table_sizes','파일 안에는 얼마나 많은 기록이 있나요?',f'게이트웨이 {len(G):,}행, 모션 {len(M):,}행 등 9개 표를 확인했습니다.','한 행은 환자 한 명이 아니라 한 번의 기록입니다. 센서 관측과 환자 목록의 행 수가 다른 것은 자연스럽습니다.','같은 행 수로 억지로 맞추지 않고 표의 역할과 연결 키를 따로 정의합니다.')
+axs[0].set_title('sensor 관측');axs[1].set_title('목록·사건·기존 평가')
+savefig('01_table_sizes','파일 안에는 얼마나 많은 기록이 있나요?',f'gateway {len(G):,}행, motion {len(M):,}행 등 9개 표를 확인했습니다.','한 행은 환자 한 명이 아니라 한 번의 기록입니다. sensor 관측과 환자 목록의 행 수가 다른 것은 자연스럽습니다.','같은 행 수로 억지로 맞추지 않고 표의 역할과 연결 키를 따로 정의합니다.')
 p=profiles.loc[profiles.table.isin(['gateway','motion'])].copy();p['rate']=p.numeric_unavailable/p.rows*100
-sensor_labels={'c05_numeric':'게이트웨이 c05','c06_numeric':'게이트웨이 c06','c08_numeric':'게이트웨이 c08','motion_index':'움직임지수','immobility_duration':'부동시간'}
+sensor_labels={'c05_numeric':'gateway c05','c06_numeric':'gateway c06','c08_numeric':'gateway c08','motion_index':'움직임지수','immobility_duration':'부동시간'}
 plt.figure(figsize=(11,5));plt.bar([sensor_labels.get(c,c) for c in p.column],p.rate,color='#e4a03c')
 plt.title('항목별로 값이 없거나 수치로 변환되지 않은 비율')
 plt.ylabel('값이 없거나 수치로\n변환되지 않은 비율 (%)');plt.ylim(0,max(12,p.rate.max()*1.2))
 for i,v in enumerate(p.rate):plt.text(i,v,f'{v:.2f}%',ha='center',va='bottom')
-plt.figtext(.5,.015,'빈칸과 NULL·미상 등 숫자로 바꿀 수 없는 표기를 포함합니다. 게이트웨이 항목의 뜻과 부동시간 단위는 확인이 필요합니다.',ha='center',fontsize=9)
+plt.figtext(.5,.015,'빈칸과 NULL·미상 등 숫자로 바꿀 수 없는 표기를 포함합니다. gateway 항목의 뜻과 부동시간 단위는 확인이 필요합니다.',ha='center',fontsize=9)
 plt.subplots_adjust(bottom=.18)
-savefig('02_sensor_missingness','값이 없거나 수치로 변환되지 않은 기록은 얼마나 되나요?','; '.join(f'{sensor_labels.get(r.column,r.column)} {r.rate:.2f}%' for r in p.itertuples()),'빈칸과 숫자로 바꿀 수 없는 표기를 합한 비율입니다. NULL·미상 등의 원래 의미는 확인이 필요하며 이 비율 전체를 센서 오류로 판단하지 않습니다.','값이 없는 구간과 센서의 수집 상태를 함께 확인합니다. 원본 보존 표에는 값을 임의로 채우지 않습니다.')
+savefig('02_sensor_missingness','값이 없거나 수치로 변환되지 않은 기록은 얼마나 되나요?','; '.join(f'{sensor_labels.get(r.column,r.column)} {r.rate:.2f}%' for r in p.itertuples()),'빈칸과 숫자로 바꿀 수 없는 표기를 합한 비율입니다. NULL·미상 등의 원래 의미는 확인이 필요하며 이 비율 전체를 sensor 오류로 판단하지 않습니다.','값이 없는 구간과 sensor의 수집 상태를 함께 확인합니다. 원본 보존 표에는 값을 임의로 채우지 않습니다.')
 fig,ax=plt.subplots(figsize=(9,4));x=np.arange(2);width=.25
 for j,(col,label) in enumerate([('rows','원본 보존'),('raw_blank_free_rows','원문에 빈칸이 없는 행'),('candidate_key_parseable_rows','환자·시각 해석 가능')]):
  vals=inv.set_index('table').loc[['gateway','motion'],col];ax.bar(x+(j-1)*width,vals,width,label=label)
  for pos,n in zip(x+(j-1)*width,vals):ax.text(pos,n,f'{n:,}',rotation=90,va='bottom',ha='center',fontsize=8)
-ax.set_xticks(x,['게이트웨이','모션']);ax.set_ylim(0,max(len(G),len(M))*1.3);ax.legend(fontsize=8);ax.set_ylabel('남는 데이터 행 수')
+ax.set_xticks(x,['gateway','motion']);ax.set_ylim(0,max(len(G),len(M))*1.3);ax.legend(fontsize=8);ax.set_ylabel('남는 데이터 행 수')
 a=inv.set_index('table')
-savefig('03_complete_case_loss','빈칸이 있는 행을 모두 지우면 어떻게 되나요?',f"전체 원본 항목에 빈칸이 없는 행은 게이트웨이 {int(a.loc['gateway','raw_blank_free_rows']):,}행, 모션 {int(a.loc['motion','raw_blank_free_rows']):,}행입니다.",'메모 같은 선택 항목이 비어 있다는 이유로 유효한 센서 기록까지 없어질 수 있습니다.','공통 결측 토큰을 임의 확정하거나 표 전체 dropna()를 적용하지 않습니다. 실제 분석에 필요한 항목을 정한 뒤 사용 가능 여부를 별도 표시합니다.')
+savefig('03_complete_case_loss','빈칸이 있는 행을 모두 지우면 어떻게 되나요?',f"전체 원본 항목에 빈칸이 없는 행은 gateway {int(a.loc['gateway','raw_blank_free_rows']):,}행, motion {int(a.loc['motion','raw_blank_free_rows']):,}행입니다.",'메모 같은 선택 항목이 비어 있다는 이유로 유효한 sensor 기록까지 없어질 수 있습니다.','공통 결측 토큰을 임의 확정하거나 표 전체 dropna()를 적용하지 않습니다. 실제 분석에 필요한 항목을 정한 뒤 사용 가능 여부를 별도 표시합니다.')
 fig,axs=plt.subplots(1,2,figsize=(11,4))
 for ax,col,title in [(axs[0],'duplicate_key_groups','같은 환자·시각 등의 키가 반복된 그룹 수'),(axs[1],'candidate_difference_groups','후보 해석값이 서로 다른 그룹 수')]:
- vals=inv.set_index('table').loc[['gateway','motion'],col];ax.bar(['게이트웨이','모션'],vals,color=['#3974a8','#e4a03c']);ax.set_title(title,fontsize=10);ax.set_ylabel('그룹 수')
+ vals=inv.set_index('table').loc[['gateway','motion'],col];ax.bar(['gateway','motion'],vals,color=['#3974a8','#e4a03c']);ax.set_title(title,fontsize=10);ax.set_ylabel('그룹 수')
  for i,n in enumerate(vals):ax.text(i,n,str(n),ha='center',va='bottom')
-savefig('04_duplicate_conflicts','가정된 키가 같은 기록은 측정값도 같나요?',f"게이트웨이 키 중복 {int(a.loc['gateway','duplicate_key_groups'])}그룹 / 후보값 차이 {int(a.loc['gateway','candidate_difference_groups'])}그룹. 모션 키 중복 {int(a.loc['motion','duplicate_key_groups'])}그룹 / 후보값 차이 {int(a.loc['motion','candidate_difference_groups'])}그룹.",'중복 그룹 수와 중복에 속하는 행 수는 다릅니다. 같은 시각에 다른 값이 있으면 마지막 행이 정답이라고 단정할 수 없습니다.','원본 행을 모두 유지하고 충돌 표시를 추가합니다. 기업의 재전송·수정 기록 규칙을 확인한 뒤 병합 기준을 결정합니다.')
+savefig('04_duplicate_conflicts','가정된 키가 같은 기록은 측정값도 같나요?',f"gateway 키 중복 {int(a.loc['gateway','duplicate_key_groups'])}그룹 / 후보값 차이 {int(a.loc['gateway','candidate_difference_groups'])}그룹. motion 키 중복 {int(a.loc['motion','duplicate_key_groups'])}그룹 / 후보값 차이 {int(a.loc['motion','candidate_difference_groups'])}그룹.",'중복 그룹 수와 중복에 속하는 행 수는 다릅니다. 같은 시각에 다른 값이 있으면 마지막 행이 정답이라고 단정할 수 없습니다.','원본 행을 모두 유지하고 충돌 표시를 추가합니다. 기업의 재전송·수정 기록 규칙을 확인한 뒤 병합 기준을 결정합니다.')
 SAMPLING=[];COVERAGE=[]
 for name,d in [('gateway',G),('motion',M)]:
  unique=d[['patient_id_candidate','time_local_candidate']].dropna().drop_duplicates().sort_values(['patient_id_candidate','time_local_candidate'])
@@ -209,18 +209,18 @@ fig,axs=plt.subplots(1,2,figsize=(11,4))
 for ax,name in zip(axs,['gateway','motion']):
  p=sampling.loc[sampling.table.eq(name)];ax.bar(p.interval_seconds.astype(int).astype(str),p['count'],color='#3974a8');ax.set(xlabel='연속한 고유 관측 사이 간격 (초)',ylabel='간격 개수',title=name)
  for i,n in enumerate(p['count']):ax.text(i,n,f'{n:,}',ha='center',va='bottom',fontsize=8)
-savefig('05_collection_intervals','센서는 몇 초마다 기록되나요?','고유한 환자·시각으로 간격을 계산하면 대부분 60초입니다. 같은 시각 중복은 간격 계산에서만 한 번으로 셌습니다.','관측된 간격이 60초라는 사실은 공식 장비 설정이 60초라는 확인과는 다릅니다. 중간에 건너뛴 간격도 별도로 기록합니다.','시각 해석은 날짜 순서 가정이 포함된 벽시계 후보입니다. 간격 분석은 탐색용이며 공식 주기·시각 역할·타임존 확인이 필요합니다.')
+savefig('05_collection_intervals','sensor는 몇 초마다 기록되나요?','고유한 환자·시각으로 간격을 계산하면 대부분 60초입니다. 같은 시각 중복은 간격 계산에서만 한 번으로 셌습니다.','관측된 간격이 60초라는 사실은 공식 장비 설정이 60초라는 확인과는 다릅니다. 중간에 건너뛴 간격도 별도로 기록합니다.','시각 해석은 날짜 순서 가정이 포함된 벽시계 후보입니다. 간격 분석은 탐색용이며 공식 주기·시각 역할·타임존 확인이 필요합니다.')
 gkeys=G[['patient_id_candidate','time_local_candidate']].dropna().drop_duplicates();mkeys=M[['patient_id_candidate','time_local_candidate']].dropna().drop_duplicates()
 allkeys=mkeys.merge(gkeys.assign(gateway_present=1),on=['patient_id_candidate','time_local_candidate'],how='left',validate='one_to_one')
 coverage_by_patient=allkeys.groupby('patient_id_candidate').gateway_present.count()/allkeys.groupby('patient_id_candidate').size()
-plt.figure(figsize=(9,4));plt.hist(coverage_by_patient*100,bins=np.linspace(0,100,21),color='#3974a8');plt.xlabel('모션 관측 시각 중 게이트웨이도 있는 비율 (%)');plt.ylabel('환자 수')
+plt.figure(figsize=(9,4));plt.hist(coverage_by_patient*100,bins=np.linspace(0,100,21),color='#3974a8');plt.xlabel('motion 관측 시각 중 gateway도 있는 비율 (%)');plt.ylabel('환자 수')
 low_count=int(coverage_by_patient.lt(.5).sum());matched=int(allkeys.gateway_present.notna().sum())
-savefig('06_sensor_alignment','두 센서가 같은 시간에 기록했나요?',f'고유 환자·시각 연결 {matched:,}개. 모션 시각 대비 게이트웨이 연결률이 50% 미만인 환자 {low_count}명.','연결은 정규화 후보 환자번호와 시간대 미확정 벽시계 후보가 같은지를 본 것입니다. 공식적으로 같은 순간이라고 확인한 결과가 아닙니다. 모션 파일에는 장비번호가 없어 같은 물리 장비의 관측이라고 확정할 수 없습니다.','연결 결과는 잠정 비교용입니다. 측정시각·수신시각 정의와 장비 배정 이력을 확인하기 전 모델 입력으로 확정하지 않습니다.')
+savefig('06_sensor_alignment','두 sensor가 같은 시간에 기록했나요?',f'고유 환자·시각 연결 {matched:,}개. motion 시각 대비 gateway 연결률이 50% 미만인 환자 {low_count}명.','연결은 정규화 후보 환자번호와 시간대 미확정 벽시계 후보가 같은지를 본 것입니다. 공식적으로 같은 순간이라고 확인한 결과가 아닙니다. motion 파일에는 장비번호가 없어 같은 물리 장비의 관측이라고 확정할 수 없습니다.','연결 결과는 잠정 비교용입니다. 측정시각·수신시각 정의와 장비 배정 이력을 확인하기 전 모델 입력으로 확정하지 않습니다.')
 fig,axs=plt.subplots(2,3,figsize=(12,7));sensor_profile=profiles.loc[profiles.table.isin(['gateway','motion'])]
 for ax,row in zip(axs.flat,sensor_profile.itertuples()):
  x=TABLES[row.table][row.column].dropna();ax.hist(x,bins=60,color='#3974a8');ax.set(title=row.column,xlabel='문자열에서 읽은 수치 (물리량·단위 미확정)',ylabel='기록 수');ax.axvline(0,color='#d75b43',linestyle='--',linewidth=1)
 axs.flat[-1].axis('off')
-savefig('07_sensor_distributions','센서 수치는 어떤 범위에 몰려 있나요?','다섯 수치 열의 분포를 원본 범위 그대로 그렸습니다. 0과 큰 값, 음수를 삭제하지 않았습니다.','큰 값은 실제 변화일 수도 있고 장비·단위·전송 문제일 수도 있습니다. c06에는 여러 단위 표기가 섞여 있어 분포의 임상적 해석을 보류합니다.','센서 측정 범위와 오류 코드를 확인한 뒤 오류 판정 기준을 세웁니다. 그림만으로 심박·호흡의 정상 범위를 정하지 않습니다.')
+savefig('07_sensor_distributions','sensor 수치는 어떤 범위에 몰려 있나요?','다섯 수치 열의 분포를 원본 범위 그대로 그렸습니다. 0과 큰 값, 음수를 삭제하지 않았습니다.','큰 값은 실제 변화일 수도 있고 장비·단위·전송 문제일 수도 있습니다. c06에는 여러 단위 표기가 섞여 있어 분포의 임상적 해석을 보류합니다.','sensor 측정 범위와 오류 코드를 확인한 뒤 오류 판정 기준을 세웁니다. 그림만으로 심박·호흡의 정상 범위를 정하지 않습니다.')
 quality=G.assign(any_missing=G[['c05_numeric','c06_numeric','c08_numeric']].isna().any(axis=1)).groupby(G.c09_quality_token_candidate.fillna('미표기')).agg(rows=('row_key','size'),numeric_unavailable_rate=('any_missing','mean')).reset_index()
 quality.to_csv(OUT_DIR/'summary/c09_quality_token_candidate_missingness.csv',index=False,encoding='utf-8-sig')
 plt.figure(figsize=(9,4));plt.bar(quality.c09_quality_token_candidate,quality.numeric_unavailable_rate*100,color='#e4a03c');plt.ylabel('세 수치 중 하나 이상 숫자 해석 불가인 비율 (%)');plt.xlabel('c09 원문 표기 후보')
@@ -228,17 +228,17 @@ savefig('08_quality_and_missingness','c09 표기 후보와 숫자 해석 불가�
 fig,axs=plt.subplots(1,2,figsize=(11,4))
 axs[0].bar(sensor_profile.column,sensor_profile.zero,color='#3974a8');axs[0].set_title('실제 숫자 0인 기록');axs[0].tick_params(axis='x',rotation=30)
 axs[1].bar(sensor_profile.column,sensor_profile.statistical_candidate_rows,color='#e4a03c');axs[1].set_title('IQR 범위 밖의 통계적 후보');axs[1].tick_params(axis='x',rotation=30)
-savefig('09_zero_and_statistical_candidates','0과 통계적으로 튀는 값을 어떻게 구분하나요?','0의 개수와 IQR 경계 밖 후보 개수를 따로 셌습니다. IQR 경계는 이번 EDA 전체 관측에서 계산한 탐색용 값입니다.','0은 결측 표기가 아니며, IQR 밖이라는 이유만으로 센서 오류나 환자 위험이라고 할 수 없습니다.','기본 결과는 0과 후보 값을 그대로 유지합니다. 향후 모델 실험의 경계·대체값은 데이터 분할 후 학습 집합에서 다시 계산합니다.')
+savefig('09_zero_and_statistical_candidates','0과 통계적으로 튀는 값을 어떻게 구분하나요?','0의 개수와 IQR 경계 밖 후보 개수를 따로 셌습니다. IQR 경계는 이번 EDA 전체 관측에서 계산한 탐색용 값입니다.','0은 결측 표기가 아니며, IQR 밖이라는 이유만으로 sensor 오류나 환자 위험이라고 할 수 없습니다.','기본 결과는 0과 후보 값을 그대로 유지합니다. 향후 모델 실험의 경계·대체값은 데이터 분할 후 학습 집합에서 다시 계산합니다.')
 # 같은 환자·시각에 충돌하는 값은 시계열 그림에서 점으로 따로 보여주고 선을 이어 의미를 만들지 않습니다.
 patient_counts=G.groupby('patient_id_candidate').c05_numeric.count();example=patient_counts.idxmax();low_patient=coverage_by_patient.idxmin()
 fig,axs=plt.subplots(2,2,figsize=(13,7),sharex='col')
-for j,(patient,label) in enumerate([(example,'관측이 비교적 충분한 예'),(low_patient,'게이트웨이 누락이 큰 예')]):
+for j,(patient,label) in enumerate([(example,'관측이 비교적 충분한 예'),(low_patient,'gateway 누락이 큰 예')]):
  for i,(name,col) in enumerate([('gateway','c05_numeric'),('motion','motion_index')]):
   d=TABLES[name];p=d.loc[d.patient_id_candidate.eq(patient)].sort_values('time_local_candidate')
   axs[i,j].scatter(p.time_local_candidate,p[col],s=6,alpha=.6)
   axs[i,j].set_title(label+' / '+col,fontsize=10);axs[i,j].set_ylabel('수치 (단위 확인 필요)');axs[i,j].grid(alpha=.2)
 fig.autofmt_xdate()
-savefig('10_patient_timelines','분포가 비슷해도 시간 흐름은 다를 수 있나요?','수집이 충분한 사례와 게이트웨이 연결이 부족한 사례를 골라 두 센서의 시간 흐름을 점으로 표시했습니다.','그래프의 빈 구간은 정상값이 계속됐다는 뜻이 아닙니다. 환자당 대부분 약 3시간으로 일주기·주간 변화는 검증할 수 없습니다.','시계열 공백과 갑작스러운 변화 구간을 분리해 검토합니다. 장기 공백을 직선으로 보간하거나 환자 사이를 연결하지 않습니다.')
+savefig('10_patient_timelines','분포가 비슷해도 시간 흐름은 다를 수 있나요?','수집이 충분한 사례와 gateway 연결이 부족한 사례를 골라 두 sensor의 시간 흐름을 점으로 표시했습니다.','그래프의 빈 구간은 정상값이 계속됐다는 뜻이 아닙니다. 환자당 대부분 약 3시간으로 일주기·주간 변화는 검증할 수 없습니다.','시계열 공백과 갑작스러운 변화 구간을 분리해 검토합니다. 장기 공백을 직선으로 보간하거나 환자 사이를 연결하지 않습니다.')
 (OUT_DIR/'summary/chart_explanations.json').write_text(json.dumps(CHARTS,ensure_ascii=False,indent=2),encoding='utf-8')
 for chart in CHARTS:
  print(chart['title']);print('관측:',chart['observed']);print('해석:',chart['meaning']);print('처리:',chart['decision'])
@@ -263,7 +263,7 @@ for name,d in TABLES.items():
   check(name+'_'+label+'_values_and_zero_preserved',np.allclose(original_numeric.to_numpy(dtype=float,na_value=np.nan),d[label].to_numpy(dtype=float,na_value=np.nan),equal_nan=True))
 check('source_hashes_unchanged',all(hashlib.sha256((SOURCE_DIR/x['file']).read_bytes()).hexdigest()==x['sha256'] for x in manifest))
 pd.DataFrame(checks).to_csv(OUT_DIR/'summary/analysis_validation.csv',index=False,encoding='utf-8-sig')
-# 라벨은 존재 여부·시각·출처만 점검하며 실제 사건 정답으로 승격하지 않습니다.
+# label은 존재 여부·시각·출처만 점검하며 실제 사건 정답으로 승격하지 않습니다.
 J=TABLES['judgment_history'];R=TABLES['risk_assessments']
 label_summary={'risk_assessment_rows':len(R),'judgment_rows':len(J),'judgment_candidate_available':int(J.judgment_candidate.notna().sum()),'judgment_source_counts':J.judgment_source.value_counts(dropna=False).to_dict(),'review_status_counts':J.review_status.value_counts(dropna=False).to_dict(),'time_interval_reversed':int((J.ended_at_local_candidate<J.time_local_candidate).sum()),'clinical_ground_truth_confirmed':False}
 (OUT_DIR/'summary/label_review.json').write_text(json.dumps(label_summary,ensure_ascii=False,indent=2,default=str),encoding='utf-8')
@@ -283,7 +283,7 @@ REGISTRY=[
  {'rule_id':'TIME03','type':'policy','subject':'시간대','observed':'KST 명시와 시간대 무표기 문자열이 혼재','candidate':'무표기는 시간대 미확정','applied':'무표기 행은 UTC 변환 금지; 명시 KST + 날짜 비모호 행만 별도 UTC 계산','official_status':'pending','evidence':'원문의 KST 토큰 여부를 행별 보존','impact':'time_local_candidate는 확정된 절대시각이 아님','next_action':'표별 시간대·측정/수신/평가 시각 의미 확인'},
  {'rule_id':'MISS01','type':'policy','subject':'빈칸과 미확인 토큰','observed':'빈칸·NULL·미상·- 등 존재','candidate':'기호의 업무상 의미는 항목별 미확정','applied':'범주에서는 문자열 유지; 숫자 변환 불가는 blank/marker/non_numeric로 분리','official_status':'pending','evidence':'토큰 원문과 항목별 빈도','impact':'숫자 해석 불가율은 확정 결측률과 다름','next_action':'항목별 결측·오류·미상 코드 확인'},
  {'rule_id':'BOOL01','type':'assumption','subject':'재실·이탈·판정 코드','observed':'Y/N, 1/0, 문자 코드 혼재','candidate':'기존 사전에 따른 이진 후보','applied':'occupied/departure/judgment_candidate; mapping_status 명시','official_status':'pending','evidence':'원본 표기 관측만 있음','impact':'공식 상태나 임상 정답으로 사용 금지','next_action':'표별 코드북 확인'},
- {'rule_id':'JOIN01','type':'assumption','subject':'센서 시간 연결','observed':'환자 문자열과 벽시계 후보가 일치하는 기록 존재','candidate':'같은 환자·동일 시각 관측일 가능성','applied':'EDA용 잠정 연결만 수행','official_status':'pending','evidence':'타임존·시각 역할·과거 장비 배정 미확정','impact':'연결 수는 공식 동시 관측 수가 아님','next_action':'시간 의미·배정 기간 확인'},
+ {'rule_id':'JOIN01','type':'assumption','subject':'sensor 시간 연결','observed':'환자 문자열과 벽시계 후보가 일치하는 기록 존재','candidate':'같은 환자·동일 시각 관측일 가능성','applied':'EDA용 잠정 연결만 수행','official_status':'pending','evidence':'타임존·시각 역할·과거 장비 배정 미확정','impact':'연결 수는 공식 동시 관측 수가 아님','next_action':'시간 의미·배정 기간 확인'},
  {'rule_id':'ROW01','type':'policy','subject':'분석 행 범위','observed':'제목·안내·빈 행·잘린 행 존재','candidate':'열 수·순번 구조를 갖춘 행을 분석 행으로 분리','applied':'379,549행 표 보존; 분리한 줄은 감사 기록 보관','official_status':'structural_check_only','evidence':'원본 줄·시트·분리 이유 기록','impact':'원본 파일의 모든 줄을 분석 표로 간주하지 않음','next_action':'불완전 행은 원본 추출 측에 확인'}]
 registry=pd.DataFrame(REGISTRY)
 registry.to_csv(OUT_DIR/'docs/assumption_register.csv',index=False,encoding='utf-8-sig')
@@ -337,7 +337,7 @@ intro='''# 해석 가정 확인 상태를 구분한 데이터 명세서
 원본에서 관측했다는 사실과 기업이 의미를 확인했다는 사실을 분리했습니다. 원문은 raw_cXX, 숫자 구문 해석은 c05_numeric 같은 열, 상태·연결 해석은 candidate 열에 저장합니다. 공식 항목 정의와 단위는 아직 미확정입니다.
 
 ## 구분 기준
-- 관측 사실: 파일에 실제로 있는 문자열·헤더·열 위치·숫자 구문.
+- 관측 사실: 파일에 실제로 있는 문자열·header·열 위치·숫자 구문.
 - 잠정 해석: 해당 열이 무엇을 뜻할지에 대한 후보. 채택 사실과 정답 여부는 다릅니다.
 - 적용 가정: 날짜 순서·식별자·코드 대응 등 코드에 사용한 규칙.
 - 공식 확인 상태: 기업 정의·코드북으로 확인했는지. 이번에는 공식 정의 미제공으로 pending입니다.
@@ -351,10 +351,10 @@ rows='\n'.join('| '+' | '.join(str(item.get(c,'')) for c in columns)+' |' for it
 guide='''# 어떻게 구분되게 수정했나요
 
 ## 1. c07 예시
-- 관측: 게이트웨이 7번째 위치에 ml, %, rpm과 기타 문자열이 있습니다.
+- 관측: gateway 7번째 위치에 ml, %, rpm과 기타 문자열이 있습니다.
 - 잠정 해석: 단위처럼 보이는 표기입니다. c06의 단위인지는 확인되지 않았습니다.
 - 코드: signal_b_unit 대신 c07_unit_token_unmapped로 저장합니다. 특정 수치에 붙이거나 단위 변환하지 않습니다.
-- 확인 상태: pending_enterprise_confirmation. 기업의 공식 헤더·단위 대응표가 필요합니다.
+- 확인 상태: pending_enterprise_confirmation. 기업의 공식 header·단위 대응표가 필요합니다.
 
 ## 2. 숫자 열 예시
 signal_a/b/c 대신 c05_numeric/c06_numeric/c08_numeric을 사용합니다. 이 이름은 숫자로 읽었다는 뜻일 뿐 심박·호흡·용량으로 확정한 이름이 아닙니다. 심박·호흡 가능성은 명세서 candidate_meaning에서만 설명합니다.
@@ -362,7 +362,7 @@ signal_a/b/c 대신 c05_numeric/c06_numeric/c08_numeric을 사용합니다. 이 
 숫자 해석 상태는 blank(원문 빈칸), marker_meaning_unconfirmed(NULL·미상 등 뜻 미확정 표기), numeric_syntax_parsed(숫자로 읽힘), non_numeric_text(그 외 숫자 해석 불가)로 나눕니다. 숫자 NaN 하나로 원인을 뭉개지 않습니다. 미상·- 같은 범주 토큰은 공통 정규화에서 지우지 않습니다.
 
 ## 3. 시각 예시
-공통 event_at이라는 이름 대신 time_local_candidate와 source_time_role을 함께 둡니다. 입원일·설치일·평가일시·시작·측정일시를 같은 사건으로 취급하지 않습니다. 게이트웨이 c04는 역할 미확인이라고 표시합니다.
+공통 event_at이라는 이름 대신 time_local_candidate와 source_time_role을 함께 둡니다. 입원일·설치일·평가일시·시작·측정일시를 같은 사건으로 취급하지 않습니다. gateway c04는 역할 미확인이라고 표시합니다.
 
 시간대가 없는 행을 KST라고 자동 지정하지 않습니다. time_zone_evidence가 not_stated면 UTC 열은 비워 둡니다. 원문에 KST가 있고 날짜 순서·세기 가정이 없는 행만 utc_from_explicit_time_token을 계산합니다. 이 계산도 원문 토큰에 따른 기계적 해석이지 시각의 업무 의미가 공식 확인됐다는 뜻은 아닙니다.
 
@@ -372,7 +372,7 @@ signal_a/b/c 대신 c05_numeric/c06_numeric/c08_numeric을 사용합니다. 이 
 occupied_candidate, departure_candidate, judgment_candidate는 사전에 따른 후보입니다. state_mapping_status 또는 judgment_mapping_status에 기업 미확인을 표시합니다. 후보 True를 실제 재실·이탈·임상 양성의 확정 사실이나 학습 정답으로 사용하지 않습니다.
 
 ## 5. 결과의 집계도 잠정 여부를 표시
-센서 연결과 중복 키는 후보 환자번호와 시간대 미확정 벽시계로 비교한 탐색 결과입니다. 이 값이 같다고 절대시각·물리 장비·환자 배정까지 일치한다고 보장하지 않습니다. 연결 결과를 공식 학습 쌍으로 확정하지 않습니다.
+sensor 연결과 중복 키는 후보 환자번호와 시간대 미확정 벽시계로 비교한 탐색 결과입니다. 이 값이 같다고 절대시각·물리 장비·환자 배정까지 일치한다고 보장하지 않습니다. 연결 결과를 공식 학습 쌍으로 확정하지 않습니다.
 
 ## 어디에서 확인하나요
 - assumption_register.csv/json: 적용 규칙, 상태, 근거, 영향, 다음 질문.
@@ -384,7 +384,7 @@ occupied_candidate, departure_candidate, judgment_candidate는 사전에 따른 
 pending은 분석을 안 했다는 뜻이 아니라 공식 의미를 확인할 자료가 아직 없다는 뜻입니다. 공식 확인을 받으면 근거 문서·확인일·적용 규칙 버전을 기록하고 재실행해야 합니다. 단순히 표의 status만 confirmed로 바꾸면 안 됩니다.
 '''
 (OUT_DIR/'docs/00_구분방법_설명.md').write_text(guide,encoding='utf-8')
-plan='# 2주차 전처리 설계\n\n## 범위\n학습 목표는 기업데이터 이해 및 전처리 설계입니다. 이번 주는 데이터의 문제와 처리 근거를 설명하고, 다음 주 구현에 사용할 기준·미확정 질문을 정리합니다. 모델 학습용 데이터셋을 완성했다고 주장하지 않습니다.\n\n## 이번에 수행한 최소 정리\n- 파일 구분자·헤더를 읽고 제목·안내문·불완전 행을 감사 기록으로 분리했습니다.\n- 원문과 구조를 갖춰 읽은 데이터 행 379,549개를 보존했습니다.\n- EDA를 위해 숫자·식별자·날짜의 해석 후보를 별도 열로 추가했습니다.\n- 관측 사실·해석 후보·가정·공식 확인 상태를 분리했습니다.\n- MariaDB 입력·조회 코드를 준비하고 동일 원본·규칙·코드에 대한 실제 실습 증거를 대조했습니다. 이번 분석 실행에서 DB 재입력을 한 것은 아닙니다.\n\n## 문제별 처리 기준\n| 문제 | 2주차에서 정한 기준 | 근거 | 확정 상태 |\n|---|---|---|---|\n| 헤더 없는 게이트웨이 | c01~c11 위치로 명세, 물리량을 임의 확정하지 않음 | 숫자 크기만으로 센서 의미·단위를 증명할 수 없음 | 항목 대응 기업 확인 대기 |\n| c07 단위 표기 | 특정 수치와 대응시키거나 변환하지 않음 | 여러 표기가 혼재하며 대응 정의 없음 | 단위표 확인 대기 |\n| 날짜·시간대 | 날짜 해석은 후보, 무표기 시간대 자동 UTC 변환 금지 | 시각 역할과 시간대가 미확정 | 원문·행별 상태 보존 |\n| 결측·기호·0 | 빈칸과 미상·NULL 등 토큰을 구분, 실제 0 보존 | 뜻이 다른 값을 한 결측 규칙으로 합치지 않기 위해 | 항목별 코드 확인 대기 |\n| 중복·후보값 차이 | 삭제·마지막 값 선택 없이 표시 | 재전송·수정 우선순위 미확정 | 기업 규칙 확인 대기 |\n| 음수·극단값 | 분포와 후보 통계만 제시, 절삭·대체하지 않음 | 통계적 드묾이 센서 오류·환자 위험은 아님 | 장비 규격 확인 대기 |\n| 위험 평가·판정 | 정답 후보의 유무·출처·시각만 점검 | 시나리오·규칙 점수·관리자판정은 실제 사건과 다를 수 있음 | 위험 대상·라벨 타당성 미확정 |\n\n## 이번 주 하지 않은 작업\n결측 대체·조건부 보간·보간 복원 실험, 중복 제거, 노이즈 제거, 이상치 절삭·제한, 스케일링, 모델용 피처 생성, 학습·검증 데이터셋 구축, 모델 학습·위험도 추론은 수행하지 않습니다. 해당 구현은 커리큘럼 3주차 이후 범위입니다.\n\n## 기업 확인 질문\n1. 게이트웨이 공식 헤더·측정량·단위·오류 코드가 무엇인가?\n2. 각 시각은 측정·수신·평가 중 무엇이며 시간대와 날짜 형식은 무엇인가?\n3. 자세·재실·이탈·판정의 코드북과 정의가 있는가?\n4. 같은 시각의 여러 기록은 어떻게 우선순위를 정하는가?\n5. 환자·장비 배정의 유효기간과 변경 이력을 받을 수 있는가?\n6. 이번에 판단할 위험 사건과 정답 근거·시작/종료·작성 시각은 무엇인가?\n\n## 2주차 완료 판단\n명세서·탐색 결과·입력 코드·전처리 계획을 제시하고 관측 사실, 가정, 기업 확인 대기 사항을 구분합니다. 미확정 항목을 확정했다고 쓰지 않습니다. 센서 오류 의심값을 찾은 것과 오류를 확인한 것도 구분합니다.\n'
+plan='# 2주차 전처리 설계\n\n## 범위\n학습 목표는 기업데이터 이해 및 전처리 설계입니다. 이번 주는 데이터의 문제와 처리 근거를 설명하고, 다음 주 구현에 사용할 기준·미확정 질문을 정리합니다. 모델 학습용 데이터셋을 완성했다고 주장하지 않습니다.\n\n## 이번에 수행한 최소 정리\n- 파일 구분자·header를 읽고 제목·안내문·불완전 행을 감사 기록으로 분리했습니다.\n- 원문과 구조를 갖춰 읽은 데이터 행 379,549개를 보존했습니다.\n- EDA를 위해 숫자·식별자·날짜의 해석 후보를 별도 열로 추가했습니다.\n- 관측 사실·해석 후보·가정·공식 확인 상태를 분리했습니다.\n- MariaDB 입력·조회 코드를 준비하고 동일 원본·규칙·코드에 대한 실제 실습 증거를 대조했습니다. 이번 분석 실행에서 DB 재입력을 한 것은 아닙니다.\n\n## 문제별 처리 기준\n| 문제 | 2주차에서 정한 기준 | 근거 | 확정 상태 |\n|---|---|---|---|\n| header 없는 gateway | c01~c11 위치로 명세, 물리량을 임의 확정하지 않음 | 숫자 크기만으로 sensor 의미·단위를 증명할 수 없음 | 항목 대응 기업 확인 대기 |\n| c07 단위 표기 | 특정 수치와 대응시키거나 변환하지 않음 | 여러 표기가 혼재하며 대응 정의 없음 | 단위표 확인 대기 |\n| 날짜·시간대 | 날짜 해석은 후보, 무표기 시간대 자동 UTC 변환 금지 | 시각 역할과 시간대가 미확정 | 원문·행별 상태 보존 |\n| 결측·기호·0 | 빈칸과 미상·NULL 등 토큰을 구분, 실제 0 보존 | 뜻이 다른 값을 한 결측 규칙으로 합치지 않기 위해 | 항목별 코드 확인 대기 |\n| 중복·후보값 차이 | 삭제·마지막 값 선택 없이 표시 | 재전송·수정 우선순위 미확정 | 기업 규칙 확인 대기 |\n| 음수·극단값 | 분포와 후보 통계만 제시, 절삭·대체하지 않음 | 통계적 드묾이 sensor 오류·환자 위험은 아님 | 장비 규격 확인 대기 |\n| 위험 평가·판정 | 정답 후보의 유무·출처·시각만 점검 | 시나리오·규칙 점수·관리자판정은 실제 사건과 다를 수 있음 | 위험 대상·label 타당성 미확정 |\n\n## 이번 주 하지 않은 작업\n결측 대체·조건부 보간·보간 복원 실험, 중복 제거, 노이즈 제거, 이상치 절삭·제한, scaling, 모델용 feature 생성, 학습·검증 데이터셋 구축, 모델 학습·위험도 추론은 수행하지 않습니다. 해당 구현은 커리큘럼 3주차 이후 범위입니다.\n\n## 기업 확인 질문\n1. gateway 공식 header·측정량·단위·오류 코드가 무엇인가?\n2. 각 시각은 측정·수신·평가 중 무엇이며 시간대와 날짜 형식은 무엇인가?\n3. 자세·재실·이탈·판정의 코드북과 정의가 있는가?\n4. 같은 시각의 여러 기록은 어떻게 우선순위를 정하는가?\n5. 환자·장비 배정의 유효기간과 변경 이력을 받을 수 있는가?\n6. 이번에 판단할 위험 사건과 정답 근거·시작/종료·작성 시각은 무엇인가?\n\n## 2주차 완료 판단\n명세서·탐색 결과·입력 코드·전처리 계획을 제시하고 관측 사실, 가정, 기업 확인 대기 사항을 구분합니다. 미확정 항목을 확정했다고 쓰지 않습니다. sensor 오류 의심값을 찾은 것과 오류를 확인한 것도 구분합니다.\n'
 (OUT_DIR/'docs/04_preprocessing_plan.md').write_text(plan,encoding='utf-8')
 style='body{font:16px/1.8 "Malgun Gothic",sans-serif;color:#20384d;max-width:1180px;margin:32px auto;padding:0 22px;background:#f4f7fb}section{background:white;border:1px solid #d6e1eb;border-radius:12px;padding:22px;margin:18px 0}h1,h2{color:#153f60}img{max-width:100%}table{border-collapse:collapse;width:100%;font-size:13px}td,th{border:1px solid #d6e1eb;padding:8px;overflow-wrap:anywhere}th{background:#e9f1f8}code,pre{background:#e9f1f8;padding:4px}a{color:#145d91}.notice{background:#fff4da;padding:18px;border-left:5px solid #d8a22c}'
 render=mistune.create_markdown(plugins=['table'])
@@ -454,7 +454,7 @@ category.to_csv(OUT_DIR/'summary/week2_risk_target_candidates.csv',index=False,e
 admin_confirmed=J.judgment_source.eq('관리자판정')&J.review_status.eq('확정')
 review={'existing_risk_items':category.to_dict('records'),'judgment_records':len(J),'admin_confirmed_candidate_records':int(admin_confirmed.sum()),'scenario_candidate_records':int(J.judgment_source.eq('시나리오').sum()),'start_equals_end_in_candidate_parse':int(J.time_local_candidate.eq(J.ended_at_local_candidate).sum()),'final_detection_target_selected':False,'clinical_ground_truth_confirmed':False,'labels_used_for_training':False,'week2_result':'정답 후보 존재, 실제 위험 정답으로서의 타당성과 시간 연결은 미확정'}
 (OUT_DIR/'summary/week2_target_label_review.json').write_text(json.dumps(review,ensure_ascii=False,indent=2),encoding='utf-8')
-text='''# 2주차 위험도 판단 대상과 라벨 확인
+text='''# 2주차 위험도 판단 대상과 label 확인
 
 ## 이번에 확인할 질문
 “이 자료에서 어떤 위험을 판단할 수 있으며, 그 판단이 맞았는지 확인할 정답이 있는가?”를 점검합니다. 이번에는 모델을 학습하거나 실제 위험도를 계산하지 않습니다.
@@ -467,7 +467,7 @@ text+='| 원본 항목명 | 기록 수 | 공식 사건 정의 |\n|---|---:|---|\
 for r in category.itertuples():text+=f'| {r.source_risk_item} | {r.rows:,} | 기업 확인 대기 |\n'
 text+=f'''\n판정이력은 {len(J):,}건이며, 출처가 관리자판정이고 검토상태가 확정인 기록은 {int(admin_confirmed.sum()):,}건입니다. 시나리오 출처는 {int(J.judgment_source.eq('시나리오').sum()):,}건입니다. 관리자판정+확정은 우선 검토 후보일 뿐 실제 임상 사건 정답을 보증하지 않습니다.
 
-현재 후보 날짜 해석에서 시작과 종료가 같은 기록은 {int(J.time_local_candidate.eq(J.ended_at_local_candidate).sum()):,}건입니다. 평가 날짜인지 사건 발생 시각인지 구분해야 하며, 자정 판정을 하루 전체 센서 기록에 정답처럼 복사하지 않습니다.
+현재 후보 날짜 해석에서 시작과 종료가 같은 기록은 {int(J.time_local_candidate.eq(J.ended_at_local_candidate).sum()):,}건입니다. 평가 날짜인지 사건 발생 시각인지 구분해야 하며, 자정 판정을 하루 전체 sensor 기록에 정답처럼 복사하지 않습니다.
 
 ## 이번 주 결론
 - 정답으로 검토할 수 있는 점수·판정 기록은 존재합니다.
@@ -475,15 +475,15 @@ text+=f'''\n판정이력은 {len(J):,}건이며, 출처가 관리자판정이고
 - 이번 작업은 입력-정답 연결, 지도학습, 성능 평가를 수행하지 않습니다.
 
 ## 기업에 확인할 질문
-1. 이번 프로젝트가 감지할 사건은 무엇인가? 센서 수집 문제와 환자 위험을 구분하는가?
+1. 이번 프로젝트가 감지할 사건은 무엇인가? sensor 수집 문제와 환자 위험을 구분하는가?
 2. 기존 항목과 점수는 어떤 규칙 또는 관찰로 작성했는가?
 3. 판정의 날짜·시작·종료는 사건 시각인가 평가 작성 시각인가?
 4. 관리자판정·확정·시나리오의 정확한 정의는 무엇인가?
 5. 실제 사건 정답과 해당 사건을 확인한 근거를 추가로 받을 수 있는가?
 '''
-(OUT_DIR/'docs/05_위험대상_라벨확인.md').write_text(text,encoding='utf-8')
+(OUT_DIR/'docs/05_위험대상_label확인.md').write_text(text,encoding='utf-8')
 import mistune
 style='body{font:16px/1.8 "Malgun Gothic",sans-serif;max-width:1080px;margin:32px auto;padding:0 22px;color:#213a50}table{border-collapse:collapse;width:100%}th,td{border:1px solid #d7e1eb;padding:8px}th{background:#eaf1f8}'
-(OUT_DIR/'docs/05_위험대상_라벨확인.html').write_text('<!doctype html><html lang="ko"><meta charset="utf-8"><title>2주차 위험 대상과 라벨</title><style>'+style+'</style>'+mistune.create_markdown(plugins=['table'])(text)+'</html>',encoding='utf-8')
-print('위험 대상·라벨 확인 완료: 후보 기록은 있으나 실제 위험 정답은 미확정입니다.')
+(OUT_DIR/'docs/05_위험대상_label확인.html').write_text('<!doctype html><html lang="ko"><meta charset="utf-8"><title>2주차 위험 대상과 label</title><style>'+style+'</style>'+mistune.create_markdown(plugins=['table'])(text)+'</html>',encoding='utf-8')
+print('위험 대상·label 확인 완료: 후보 기록은 있으나 실제 위험 정답은 미확정입니다.')
 print('원본 평가 항목:',', '.join(category.source_risk_item.astype(str)))

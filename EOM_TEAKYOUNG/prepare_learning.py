@@ -90,7 +90,7 @@ def verify_split(frames):
                           for d in frames.values()], ignore_index=True)
     if combined.empty:
         raise ValueError('분리 후 사용할 수 있는 관측이 없습니다.')
-    # 같은 시각은 센서나 환자가 달라도 같은 구간으로 배정한다.
+    # 같은 시각은 sensor나 환자가 달라도 같은 구간으로 배정한다.
     assert combined.groupby('timestamp_kst').split.nunique().le(1).all()
     assert combined.groupby(['patient_id_candidate', 'timestamp_kst']).split.nunique().le(1).all()
     intervals = {}
@@ -132,7 +132,7 @@ def prepare_learning(data_dir, output_dir, train_fraction=.6, validation_fractio
         for policy, count in k.timezone_policy.value_counts().items():
             timezone_counts.append({'table':path.stem, 'policy':policy, 'rows':int(count)})
     if not {'gateway','motion'} <= set(localized):
-        raise ValueError('게이트웨이와 모션 원문 보존 표가 필요합니다.')
+        raise ValueError('gateway와 motion 원문 보존 표가 필요합니다.')
     audit_path = data_dir.parent/'audit/time_interpretation_by_field.parquet'
     if audit_path.exists():
         time_audit = pd.read_parquet(audit_path)
@@ -219,15 +219,15 @@ def prepare_learning(data_dir, output_dir, train_fraction=.6, validation_fractio
 
 ## 만들어진 결과
 
-기존 원문 보존 표는 cleaned/에 남기고 한국 시간 표는 kst/에 만들었습니다. timestamp_kst가 이후 분할에 쓰는 시각이며 timestamp_utc도 함께 저장했습니다. 기존 time_local_candidate는 변환 전 기록 추적용입니다. 판정 종료 시각도 ended_at_kst로 저장했습니다. 원본별 시각 감사 기록이 있으면 게이트웨이 c11 등 보조 시간 열도 kst/time_fields_audit.parquet에서 같은 규칙으로 변환합니다.
+기존 원문 보존 표는 cleaned/에 남기고 한국 시간 표는 kst/에 만들었습니다. timestamp_kst가 이후 분할에 쓰는 시각이며 timestamp_utc도 함께 저장했습니다. 기존 time_local_candidate는 변환 전 기록 추적용입니다. 판정 종료 시각도 ended_at_kst로 저장했습니다. 원본별 시각 감사 기록이 있으면 gateway c11 등 보조 시간 열도 kst/time_fields_audit.parquet에서 같은 규칙으로 변환합니다.
 
-학습·검증·평가는 사용 가능한 두 센서의 고유 관측 시각을 정렬해 앞 {train_fraction:.0%}, 다음 {validation_fraction:.0%}, 마지막 {1-train_fraction-validation_fraction:.0%}로 나눴습니다. 행 수나 환자 수의 비율이 정확히 같다는 뜻은 아닙니다. 검증 시작 경계는 {val_start.isoformat()}, 평가 시작 경계는 {test_start.isoformat()}입니다. 같은 시각의 기록은 센서와 환자가 달라도 같은 구간에 배정했습니다.
+학습·검증·평가는 사용 가능한 두 sensor의 고유 관측 시각을 정렬해 앞 {train_fraction:.0%}, 다음 {validation_fraction:.0%}, 마지막 {1-train_fraction-validation_fraction:.0%}로 나눴습니다. 행 수나 환자 수의 비율이 정확히 같다는 뜻은 아닙니다. 검증 시작 경계는 {val_start.isoformat()}, 평가 시작 경계는 {test_start.isoformat()}입니다. 같은 시각의 기록은 sensor와 환자가 달라도 같은 구간에 배정했습니다.
 
 ## 섞이지 않도록 한 처리
 
-중복은 사용할 값이 같으면 한 건을 남기고 초과 행을 제외했으며, 값이 다르면 해당 센서 키의 그룹을 격리했습니다. 모션 키는 환자·시각, 게이트웨이 키는 환자·장비·시각입니다. 게이트웨이는 비교 수치와 단위처럼 보이는 표기도 함께 비교하지만 주 모델 입력으로 쓰지 않습니다. 날짜의 월/일 순서·두 자리 연도가 모호하거나 키가 잘못된 행, 경계 앞뒤 {embargo_seconds}초도 학습용에서 제외했습니다. 원본 보존 표에는 모든 기록을 남기고 제외 사유를 따로 저장했습니다.
+중복은 사용할 값이 같으면 한 건을 남기고 초과 행을 제외했으며, 값이 다르면 해당 sensor 키의 그룹을 격리했습니다. motion 키는 환자·시각, gateway 키는 환자·장비·시각입니다. gateway는 비교 수치와 단위처럼 보이는 표기도 함께 비교하지만 주 모델 입력으로 쓰지 않습니다. 날짜의 월/일 순서·두 자리 연도가 모호하거나 키가 잘못된 행, 경계 앞뒤 {embargo_seconds}초도 학습용에서 제외했습니다. 원본 보존 표에는 모든 기록을 남기고 제외 사유를 따로 저장했습니다.
 
-보간 비교 사본은 사용하지 않았습니다. 주 입력은 움직임지수와 결측 여부, 마지막 관측 이후 경과 시간, 현재까지 관측 이력 유무의 네 열입니다. 실제 값과 결측은 유지했으며 무한대처럼 숫자로 사용할 수 없는 값만 입력 사본에서 결측으로 표시합니다. 시간 공백은 연속 구간을 나누고, 과거 이력은 같은 환자·분할 안에서만 계산합니다. 통계적으로 튀는 값은 train에서 계산한 IQR 경계로 표시하지만 절삭하지 않습니다. 구간별 통계 특징·스케일링·결측 대체·모델 학습은 수행하지 않았습니다.
+보간 비교 사본은 사용하지 않았습니다. 주 입력은 움직임지수와 결측 여부, 마지막 관측 이후 경과 시간, 현재까지 관측 이력 유무의 네 열입니다. 실제 값과 결측은 유지했으며 무한대처럼 숫자로 사용할 수 없는 값만 입력 사본에서 결측으로 표시합니다. 시간 공백은 연속 구간을 나누고, 과거 이력은 같은 환자·분할 안에서만 계산합니다. 통계적으로 튀는 값은 train에서 계산한 IQR 경계로 표시하지만 절삭하지 않습니다. 구간별 통계 특징·scaling·결측 대체·모델 학습은 수행하지 않았습니다.
 
 ## 결과를 읽을 때 주의할 점
 
