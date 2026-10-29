@@ -1,8 +1,8 @@
-# MariaDB 입력·조회 실습
+# 분석한 데이터를 MariaDB에 저장하고 조회하는 방법
 
 분석한 데이터를 표에 저장하고 SQL로 필요한 기록을 조회하는 코드입니다. 파일 분석 자체에 MariaDB가 필수인 것은 아니지만 2주차 커리큘럼에 입력·조회 실습이 포함되어 있어 준비했습니다.
 
-## 구현한 내용
+## DB 코드가 하는 일
 
 |작업|구현한 방식|선택한 이유|
 |---|---|---|
@@ -14,7 +14,7 @@
 
 다른 원본 버전의 중복까지 자동 해결한다는 뜻은 아닙니다. 입력 성공이 항목의 의미를 확인했다는 뜻도 아닙니다. 기본 실행은 외부 DB에 자동 연결하지 않습니다.
 
-## 입력 전 자료 검사
+## 먼저 입력할 파일을 검사한다
 
 원본 분석을 실행하면 `results_private/cleaned/`와 입력할 파일·열을 적은 `results_private/database/import_manifest.json`이 만들어집니다. 이 실행용 목록은 저장소에 넣지 않았습니다.
 
@@ -23,7 +23,7 @@ python run_analysis.py --data-dir data/raw --output-dir results_private
 python database/import_data.py --data-dir results_private/cleaned --manifest results_private/database/import_manifest.json --dry-run --report results_private/database/dry_run_validation.json
 ```
 
-## 실제 DB 입력과 조회
+## 실제 서버가 준비되면 입력·조회한다
 
 개인 MariaDB 서버와 필요한 권한을 준비하고 `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD` 환경변수를 설정합니다. 비밀번호는 코드에 적지 않습니다.
 
@@ -33,7 +33,7 @@ python database/import_data.py --data-dir results_private/cleaned --manifest res
 
 [테이블 구조](schema.sql) · [조회 예시](query_examples.sql). 스키마 파일의 DB 이름은 예시이며 입력 스크립트가 지정한 이름으로 생성합니다.
 
-## 실행 상태와 확인할 점
+## 이번에 실제로 실행한 범위
 
 Colab에서는 입력 자료 검사만 수행했습니다. Colab의 localhost는 개인 컴퓨터가 아니므로 로컬 DB에 연결한 것으로 해석하면 안 됩니다. 앞선 로컬 DB 실습과 이번 Colab 실행은 구분하며 접속 정보와 실제 개별 기록은 공유하지 않습니다.
 
