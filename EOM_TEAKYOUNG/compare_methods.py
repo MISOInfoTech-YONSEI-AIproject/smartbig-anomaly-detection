@@ -208,6 +208,36 @@ def mask_validation(d, config=CONFIG):
     return pd.DataFrame(metrics), pd.DataFrame(records)
 
 
+def plot_mask_error(mask, output_path):
+    """저장된 반복 실험의 MAE 평균을 같은 수치로 다시 그린다."""
+    font = Path('C:/Windows/Fonts/malgun.ttf')
+    if font.is_file():
+        font_manager.fontManager.addfont(str(font))
+        plt.rcParams['font.family'] = 'Malgun Gothic'
+    plt.rcParams['axes.unicode_minus'] = False
+    fig, ax = plt.subplots(figsize=(12, 6))
+    order = ['all', 'true_zero', 'nonzero', 'local_extrema']
+    if len(mask):
+        grouped = mask.groupby(['subgroup', 'method'])[['mae']].mean().unstack('method').reindex(order)
+        x = np.arange(len(order))
+        for offset, method, label in [(-.18, 'linear', '선형 보간 (앞뒤 관측값 사용)'),
+                                     (.18, 'past_hold', '직전 관측값 유지')]:
+            ax.bar(x+offset, grouped[('mae', method)], width=.36, label=label)
+        ax.set_xticks(x, ['전체 평가값', '원래 값이 0인 경우', '원래 값이 0이 아닌 경우',
+                         '앞뒤 값보다\n크거나 작은 값'])
+        ax.legend(loc='upper left')
+    ax.set(ylabel='평균 절대 오차 (MAE)',
+           title='숨긴 관측값을 다시 추정했을 때의 오차 비교')
+    ax.set_ylim(bottom=0)
+    fig.text(.5, .075, '막대는 반복 실험의 평균입니다. 오차가 작을수록 원래 값에 가깝습니다.',
+             ha='center', fontsize=10)
+    fig.text(.5, .03, '선형 보간은 나중에 측정된 값도 사용합니다. 실제 위험 감지 성능을 나타내는 그래프가 아닙니다.',
+             ha='center', fontsize=9, color='#555555')
+    fig.tight_layout(rect=(0, .13, 1, 1))
+    fig.savefig(output_path, dpi=140)
+    plt.close(fig)
+
+
 def run_comparison(data_dir, output_dir, config=CONFIG):
     data_dir, out = Path(data_dir), Path(output_dir)
     for sub in ['summary', 'figures', 'docs', 'private']:
@@ -273,7 +303,7 @@ def run_comparison(data_dir, output_dir, config=CONFIG):
         out/'summary/interpolation_eligibility.csv', index=False, encoding='utf-8-sig')
     labels = {'preserve':'보존', 'delete_all_raw_blanks':'모든 원본 빈칸 삭제',
               'delete_required_unavailable':'필수 수치 없는 행 삭제', 'linear_short_gap':'짧은 선형 보간',
-              'past_hold_short_gap':'짧은 과거 값 유지'}
+              'past_hold_short_gap':'짧은 직전 관측값 유지'}
     fig, axs = plt.subplots(1, 2, figsize=(13, 5))
     for ax, name in zip(axs, SENSORS):
         p = summary.loc[summary.table.eq(name) & summary.status.eq('compared')]
@@ -297,17 +327,7 @@ def run_comparison(data_dir, output_dir, config=CONFIG):
         for i, v in enumerate(p[field]): ax.text(v, i, f' {v:,}', va='center')
         ax.set(title=title, xlabel='행 수'); ax.set_xlim(0, max(p[field].max()*1.25, 1))
     fig.tight_layout(); fig.savefig(out/'figures/13_zero_and_candidate_preservation.png', dpi=140); plt.close(fig)
-    fig, ax = plt.subplots(figsize=(10, 5))
-    order = ['all', 'true_zero', 'nonzero', 'local_extrema']
-    if len(mask):
-        grouped = mask.groupby(['subgroup', 'method'])[['mae']].mean().unstack('method').reindex(order)
-        x = np.arange(len(order))
-        for offset, method, label in [(-.18,'linear','선형 보간 (미래 사용)'),(.18,'past_hold','과거 값 유지')]:
-            ax.bar(x+offset, grouped[('mae', method)], width=.36, label=label)
-        ax.set_xticks(x, ['전체', '실제 0', '0이 아닌 값', '국소 극값'])
-        ax.legend()
-    ax.set(ylabel='가림 실험 MAE (움직임지수 원래 척도)', title='같은 관측값을 가려 두 방법의 복원 오차 비교')
-    fig.tight_layout(); fig.savefig(out/'figures/14_mask_reconstruction_error.png', dpi=140); plt.close(fig)
+    plot_mask_error(mask, out/'figures/14_mask_reconstruction_error.png')
     fig, ax = plt.subplots(figsize=(12, 4))
     if len(audit):
         target_key = audit.loc[audit.linear_imputed, 'row_key'].iloc[0] if audit.linear_imputed.any() else audit.row_key.iloc[0]
@@ -317,7 +337,7 @@ def run_comparison(data_dir, output_dir, config=CONFIG):
         minute = (part.time_local_candidate - part.time_local_candidate.min()).dt.total_seconds()/60
         ax.scatter(minute, part.observed_motion_index, color='black', label='실제 관측', zorder=3)
         ax.plot(minute, part.linear_motion_index, color='#df9c36', marker='x', label='선형 보간 비교값')
-        ax.plot(minute, part.hold_motion_index, color='#3974a8', linestyle='--', label='과거 값 유지 비교값')
+        ax.plot(minute, part.hold_motion_index, color='#3974a8', linestyle='--', label='직전 관측값 유지 비교값')
         ax.legend()
     ax.set(xlabel='사례 구간 시작 후 분 (식별자·실제 시각 미표시)', ylabel='움직임지수', title='빈칸을 채우는 두 방식의 차이')
     fig.tight_layout(); fig.savefig(out/'figures/15_gap_example.png', dpi=140); plt.close(fig)
@@ -361,13 +381,13 @@ def build_report(out, summary, distribution, mask, result, config):
 |전체 원본 빈칸 삭제|원본 항목 하나라도 공백 문자열이면 그 행 제외|메모 누락 때문에 센서 관측도 없어질 수 있음. NULL·미상 같은 미확정 표기를 빈칸으로 바꾸지 않음|
 |필수 항목 삭제|환자·시각 후보와 비교 대상 수치가 있는 행만 유지|게이트웨이는 c05/c06/c08, 모션은 움직임지수·부동시간. 학습 필수 항목의 확정 정의는 아님|
 |짧은 선형 보간|모션 움직임지수의 제한된 실제 빈칸을 앞뒤 관측으로 계산|미래 값을 사용하므로 사후 비교용|
-|짧은 과거 값 유지|직전 관측을 최대 {config['max_hold_age_seconds']}초까지 사용|값 계산은 과거만 사용. 실제 수신 시각·중복 확정 시점까지 검증한 운영 파이프라인은 아님|
+|짧은 직전 관측값 유지|직전 관측을 최대 {config['max_hold_age_seconds']}초까지 사용|값 계산은 과거만 사용. 실제 수신 시각·중복 확정 시점까지 검증한 운영 파이프라인은 아님|
 
 ## 결과와 이유
 
-모션의 원래 숫자 해석 불가 {before:,}행 중 선형 보간은 {lf:,}행, 과거 값 유지는 {hf:,}행을 채웠습니다. 선형 보간 뒤에는 {remaining:,}행이 남았습니다. 보간된 값은 실측값이 아닌 추정값이며 원문을 덮어쓰지 않았습니다. 삭제 후 결측률이 0이 되어도 관측 수가 줄었다면 정보 복원이 아닙니다.
+모션의 원래 숫자 해석 불가 {before:,}행 중 선형 보간은 {lf:,}행, 직전 관측값 유지는 {hf:,}행을 채웠습니다. 선형 보간 뒤에는 {remaining:,}행이 남았습니다. 보간된 값은 실측값이 아닌 추정값이며 원문을 덮어쓰지 않았습니다. 삭제 후 결측률이 0이 되어도 관측 수가 줄었다면 정보 복원이 아닙니다.
 
-움직임지수 한 항목의 숫자 해석 불가율은 보존 {before/len(result)*100:.5f}%, 선형 보간 {remaining/len(result)*100:.5f}%, 과거 값 유지 {result.hold_motion_index.isna().mean()*100:.5f}%입니다. 방법별 CSV의 unavailable_cell_pct는 표의 비교 수치 전체를 분모로 한 값이므로 움직임지수 한 항목의 비율과 구분합니다. 삭제 후 남은 행이 0개이면 결측률을 0%로 표시하지 않고 정의 불가로 둡니다.
+움직임지수 한 항목의 숫자 해석 불가율은 보존 {before/len(result)*100:.5f}%, 선형 보간 {remaining/len(result)*100:.5f}%, 직전 관측값 유지 {result.hold_motion_index.isna().mean()*100:.5f}%입니다. 방법별 CSV의 unavailable_cell_pct는 표의 비교 수치 전체를 분모로 한 값이므로 움직임지수 한 항목의 비율과 구분합니다. 삭제 후 남은 행이 0개이면 결측률을 0%로 표시하지 않고 정의 불가로 둡니다.
 
 선형 보간은 같은 환자, 중복 없는 시각, 가정된 60초 연속 간격, 날짜 순서·두 자리 연도 가정 없음, 재실 후보 True·이탈 후보 False, 인식 목록의 같은 자세 원문 표기, 부동시간 감소 없음인 구간으로 제한했습니다. 앞뒤 관측 간격은 최대 {config['max_bracket_seconds']}초입니다. 숫자 자세 코드는 매핑하지 않았습니다. 서로 다른 언어의 같은 자세를 임의로 합치지도 않았습니다. 이 조건들은 기업 확정 규격이 아닌 비교 가정입니다. 모션에는 장비번호가 없어 숨은 장비 교체까지 차단했다고 보장할 수 없습니다.
 
@@ -375,7 +395,7 @@ def build_report(out, summary, distribution, mask, result, config):
 
 ## 보간을 잘했는지는 어떻게 확인했나
 
-정답이 있는 관측값을 1개 또는 연속 2개씩 가리고 복원했습니다. 각각 세 난수 시드로 반복했고, 두 방법이 같은 지점을 평가하도록 했습니다. 평가 대상의 양옆 관측은 가리지 않았고 서로 영향을 주는 사례는 함께 뽑지 않았습니다. 전체·실제 0·0 아닌 값·국소 극값을 따로 확인했습니다. MAE는 복원값과 원래 값의 절대 차이 평균이며 작을수록 좋습니다. 아래 오차는 환자 위험 탐지 정확도가 아닙니다.
+정답이 있는 관측값을 1개 또는 연속 2개씩 가리고 복원했습니다. 각각 세 난수 시드로 반복했고, 두 방법이 같은 지점을 평가하도록 했습니다. 평가 대상의 양옆 관측은 가리지 않았고 서로 영향을 주는 사례는 함께 뽑지 않았습니다. 전체·실제 0·0 아닌 값·앞뒤 값보다 크거나 작은 값을 따로 확인했습니다. MAE는 복원값과 원래 값의 절대 차이 평균이며 작을수록 좋습니다. 아래 오차는 환자 위험 탐지 정확도가 아닙니다.
 
 {mask_summary}
 
@@ -387,7 +407,7 @@ def build_report(out, summary, distribution, mask, result, config):
 
 원래 실제 데이터의 0을 변경한 것이 아니라, 평가를 위해 일부 0을 가린 뒤 추정했을 때 생긴 오류입니다. 보간 사본에서도 가리지 않은 원래 실측 0은 그대로 보존했습니다.
 
-복원이 가능한 상태와 짧은 구간만 평가했으므로 긴 누락·부재·장비 장애와 같은 실제 결측 전체를 대표하지 않습니다. 가림 실험은 관측 가능한 값으로 하는 모의 실험이므로 실제 결측값의 정답을 검증한 것도 아닙니다. 실시간 모델에는 선형 보간을 그대로 적용하지 않습니다. 결측률 감소만으로 기본 보간을 채택하지 않고, 0·극값 오차와 운영 목적을 함께 판단합니다.
+복원이 가능한 상태와 짧은 구간만 평가했으므로 긴 누락·부재·장비 장애와 같은 실제 결측 전체를 대표하지 않습니다. 관측값을 숨긴 실험은 관측 가능한 값으로 하는 모의 실험이므로 실제 결측값의 정답을 검증한 것도 아닙니다. 실시간 모델에는 선형 보간을 그대로 적용하지 않습니다. 결측률 감소만으로 기본 보간을 채택하지 않고, 0·극값 오차와 운영 목적을 함께 판단합니다.
 
 ## 그래프 읽는 순서
 
@@ -407,7 +427,7 @@ def build_report(out, summary, distribution, mask, result, config):
     body = mistune.html(txt)
     body += '<h2>방법별 비교표</h2>' + table(summary)
     body += '<h2>항목별 분포와 수치 사용 가능성</h2>' + table(distribution)
-    body += '<h2>가림 실험 반복별 결과</h2>' + table(mask)
+    body += '<h2>관측값을 숨긴 실험 반복별 결과</h2>' + table(mask)
     for name in ['11_method_retention','12_motion_availability','13_zero_and_candidate_preservation',
                  '14_mask_reconstruction_error','15_gap_example']:
         body += f'<figure><img src="../figures/{name}.png"></figure>'
