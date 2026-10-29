@@ -1,0 +1,4 @@
+﻿indicator,count,denominator,rate
+motion_movement_missing,14711,178494,0.08241733615695766
+motion_posture_unmapped,57203,178494,0.32047575828879404
+gateway_reported_unit_missing,53507,178203,0.300258693736918

@@ -91,7 +91,7 @@ Motion은 원본 헤더의 의미를 사용합니다. `movement_index`는 움직
 | `movement_missing_ratio` | 1 - 유효 움직임 수 / 기대 15개 |
 | `partial_window` | 전체 시간키가 기대 15개보다 적은 부분 구간 |
 | `latest_secondary_time`, `secondary_after_window` | 구간 내 마지막 두 번째 시각과 종료시각 초과 표시 |
-| `training_eligible` | 움직임 유효수·관측률·입원일·분할 경계 조건을 통과. 정상 확정 라벨이 아님 |
+| `training_eligible` | 각 표 생성 단계의 적격 여부. 특징 표는 분할 전, split_manifest는 경계 제외 후 최종 상태. 정상 확정 라벨이 아님 |
 | `split`, `purged_boundary` | 시간순 데이터 분할과 경계 구간 제외 표시 |
 | `<feature>__missing` | 표준화 전 특징 결측 여부 0/1 |
 
@@ -104,3 +104,8 @@ Motion은 원본 헤더의 의미를 사용합니다. `movement_index`는 움직
 ## 행 감사
 
 `row_audit.csv`의 `reason`은 blank_record, footer_comment, malformed_field_count, non_data_excel_row, invalid_key_or_timestamp, equivalent_duplicate, conflicting_event_key, same_time_events_review 등입니다. `retained=true`는 검토 표시는 했지만 정제 테이블에 보존한 이벤트입니다. `raw_record`에 필요한 원본 내용이 남으므로 감사 파일에도 원본과 같은 접근관리가 필요합니다.
+
+
+## 적격 여부의 단계 구분
+
+`features/patient_features_15min.csv`의 training_eligible은 품질·입원일 조건까지 적용한 분할 전 후보 9,874구간입니다. 최종 학습 여부는 경계 제외까지 반영한 `ml/split_manifest.csv`의 training_eligible이며 9,846구간입니다. 최종 모델 입력은 후자를 따릅니다.

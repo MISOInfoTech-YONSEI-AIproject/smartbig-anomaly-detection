@@ -1,3 +1,0 @@
-﻿dataset,input_rows,peer_default_rows,our_clean_rows,equivalent_duplicate_rows_excluded,conflicting_rows_quarantined,conflicting_time_keys,our_clean_retention_rate
-gateway,181631,181631,178203,564,2864,1432,0.9811265698036128
-motion,182000,182000,178494,494,3012,1506,0.9807362637362638
