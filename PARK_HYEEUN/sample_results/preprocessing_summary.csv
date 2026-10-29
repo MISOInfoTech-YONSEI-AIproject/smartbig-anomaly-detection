@@ -1,0 +1,11 @@
+﻿dataset,rows_before,rows_after,duplicate_rows_removed,missing_cells_after
+motion,182000,182000,0,218121
+gateway,181631,181631,0,232755
+equipment,2559,2559,0,3517
+patient_device_sheet1,0,0,0,0
+patient_device_sheet2,1004,1004,0,1160
+patient_device_sheet3,1004,1004,0,1212
+patient_device_sheet4,363,363,0,15
+legacy_risk_sheet1,5002,5002,0,3678
+legacy_risk_sheet2,5002,5002,0,6
+legacy_risk_sheet3,1002,1002,0,4
