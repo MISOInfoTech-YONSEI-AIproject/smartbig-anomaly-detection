@@ -162,7 +162,9 @@ display(pd.DataFrame(SUMMARY)[['table','rows','raw_columns','duplicate_key_group
 G=TABLES['gateway'];M=TABLES['motion'];profiles=pd.DataFrame(PROFILES)
 CHARTS=[]
 def savefig(name,title,observed,meaning,decision):
- path=OUT_DIR/'figures'/f'{name}.png';plt.gcf().tight_layout();plt.savefig(path,dpi=140,bbox_inches='tight');plt.close()
+ path=OUT_DIR/'figures'/f'{name}.png'
+ plt.gcf().tight_layout(rect=(0,.10,1,1) if name=='02_sensor_missingness' else (0,0,1,1))
+ plt.savefig(path,dpi=140,bbox_inches='tight');plt.close()
  CHARTS.append({'file':name+'.png','title':title,'observed':observed,'meaning':meaning,'decision':decision})
 inv=pd.DataFrame(SUMMARY)
 fig,axs=plt.subplots(1,2,figsize=(12,4))
@@ -173,9 +175,14 @@ for ax,names in [(axs[0],['gateway','motion']),(axs[1],[x for x in inv.table if 
 axs[0].set_title('센서 관측');axs[1].set_title('목록·사건·기존 평가')
 savefig('01_table_sizes','파일 안에는 얼마나 많은 기록이 있나요?',f'게이트웨이 {len(G):,}행, 모션 {len(M):,}행 등 9개 표를 확인했습니다.','한 행은 환자 한 명이 아니라 한 번의 기록입니다. 센서 관측과 환자 목록의 행 수가 다른 것은 자연스럽습니다.','같은 행 수로 억지로 맞추지 않고 표의 역할과 연결 키를 따로 정의합니다.')
 p=profiles.loc[profiles.table.isin(['gateway','motion'])].copy();p['rate']=p.numeric_unavailable/p.rows*100
-plt.figure(figsize=(9,4));plt.bar(p.column,p.rate,color='#e4a03c');plt.ylabel('숫자 해석 불가 비율 (%)');plt.xticks(rotation=20);plt.ylim(0,max(12,p.rate.max()*1.2))
+sensor_labels={'c05_numeric':'게이트웨이 c05','c06_numeric':'게이트웨이 c06','c08_numeric':'게이트웨이 c08','motion_index':'움직임지수','immobility_duration':'부동시간'}
+plt.figure(figsize=(11,5));plt.bar([sensor_labels.get(c,c) for c in p.column],p.rate,color='#e4a03c')
+plt.title('항목별로 값이 없거나 수치로 변환되지 않은 비율')
+plt.ylabel('값이 없거나 수치로\n변환되지 않은 비율 (%)');plt.ylim(0,max(12,p.rate.max()*1.2))
 for i,v in enumerate(p.rate):plt.text(i,v,f'{v:.2f}%',ha='center',va='bottom')
-savefig('02_sensor_missingness','어떤 원본 수치 열이 숫자로 해석되지 않나요?','; '.join(f'{r.column} {r.rate:.2f}%' for r in p.itertuples()),'빈칸과 숫자로 바꿀 수 없는 표기를 합한 숫자 해석 불가 비율입니다. NULL·미상 등의 의미를 확정한 결측률은 아닙니다. 항목별 blank/marker/non_numeric 상태를 따로 저장합니다.','결측이 발생한 구간과 신호 품질을 함께 살펴봅니다. 기본 결과에서 대체·보간하지 않습니다.')
+plt.figtext(.5,.015,'빈칸과 NULL·미상 등 숫자로 바꿀 수 없는 표기를 포함합니다. 게이트웨이 항목의 뜻과 부동시간 단위는 확인이 필요합니다.',ha='center',fontsize=9)
+plt.subplots_adjust(bottom=.18)
+savefig('02_sensor_missingness','값이 없거나 수치로 변환되지 않은 기록은 얼마나 되나요?','; '.join(f'{sensor_labels.get(r.column,r.column)} {r.rate:.2f}%' for r in p.itertuples()),'빈칸과 숫자로 바꿀 수 없는 표기를 합한 비율입니다. NULL·미상 등의 원래 의미는 확인이 필요하며 이 비율 전체를 센서 오류로 판단하지 않습니다.','값이 없는 구간과 센서의 수집 상태를 함께 확인합니다. 원본 보존 표에는 값을 임의로 채우지 않습니다.')
 fig,ax=plt.subplots(figsize=(9,4));x=np.arange(2);width=.25
 for j,(col,label) in enumerate([('rows','원본 보존'),('raw_blank_free_rows','원문에 빈칸이 없는 행'),('candidate_key_parseable_rows','환자·시각 해석 가능')]):
  vals=inv.set_index('table').loc[['gateway','motion'],col];ax.bar(x+(j-1)*width,vals,width,label=label)
