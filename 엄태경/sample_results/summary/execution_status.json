@@ -1,0 +1,25 @@
+{
+  "basic_eda": {
+    "colab_verified": true,
+    "source_files_matched": 5,
+    "tables": 9,
+    "columns": 69,
+    "preserved_rows": 379549,
+    "figures": 10,
+    "analysis_checks": 38,
+    "clarity_checks": 39
+  },
+  "comparison": {
+    "local_verified": true,
+    "colab_verified": false,
+    "figures": 5,
+    "boundary_tests": 8,
+    "original_observations_preserved": true
+  },
+  "mariadb": {
+    "colab_status": "dry_run_only",
+    "contract_tests": 6
+  },
+  "model_training": false,
+  "clinical_semantics_confirmed": false
+}
