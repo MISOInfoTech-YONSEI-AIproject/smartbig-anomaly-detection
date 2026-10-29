@@ -1,15 +1,23 @@
-# 해석 가정 확인 상태를 구분한 데이터 명세서
+# 데이터 명세서
 
-원본에서 관측했다는 사실과 기업이 의미를 확인했다는 사실을 분리했습니다. 원문은 raw_cXX, 숫자 구문 해석은 c05_numeric 같은 열, 상태·연결 해석은 candidate 열에 저장합니다. 공식 항목 정의와 단위는 아직 미확정입니다.
+원본의 9개 표·69개 항목을 정리했습니다. 열 이름이나 숫자의 크기만으로 의미와 단위를 확정하지 않았습니다. 코드에서 쓰는 열 이름은 그대로 표시했습니다.
 
-## 구분 기준
-- 관측 사실: 파일에 실제로 있는 문자열·헤더·열 위치·숫자 구문.
-- 잠정 해석: 해당 열이 무엇을 뜻할지에 대한 후보. 채택 사실과 정답 여부는 다릅니다.
-- 적용 가정: 날짜 순서·식별자·코드 대응 등 코드에 사용한 규칙.
-- 공식 확인 상태: 기업 정의·코드북으로 확인했는지. 이번에는 공식 정의 미제공으로 pending입니다.
+## 정리한 내용
+
+|구분|뜻|
+|---|---|
+|원본 헤더·열 위치|파일에 실제로 적혀 있거나 놓여 있는 위치|
+|임시로 해석한 뜻|항목명·표기 등을 보고 읽은 내용. 기업 확인 전 확정하지 않음|
+|분석용 열|원문과 별도로 숫자·날짜·상태를 읽어 저장한 열|
+|기업 확인 상태|공식 항목·단위표를 받아 확인했는지 표시|
+
+## 주요 확인 사항
+
+게이트웨이 c05/c06/c08의 측정량·단위와 c07의 대응 수치는 미확정입니다. 시간대 없는 시각이나 숫자 자세 코드에도 뜻을 임의로 붙이지 않았습니다. 아래 `pending_enterprise_confirmation`은 기업 확인이 필요하다는 뜻입니다.
 
 ## 항목별 명세
-| table | position | observed_header | observed_fact | candidate_meaning | derived_column | official_meaning_status | unit | blank_count | unconfirmed_marker_count |
+
+|표|열 위치|원본 헤더|파일에서 확인한 내용|임시로 해석한 뜻|분석용 열|기업 확인 상태|단위·확인할 점|빈칸 수|뜻이 불분명한 기호 수|
 |---|---|---|---|---|---|---|---|---|---|
 | gateway | c01 |  | 11개 위치 필드; 헤더 없음 | 원본 항목명 또는 위치에 근거한 해석 |  | pending_enterprise_confirmation | 기업 명세 확인 필요 | 0 | 0 |
 | gateway | c02 |  | 11개 위치 필드; 헤더 없음 | 원본 항목명 또는 위치에 근거한 해석 | patient_id_candidate | pending_enterprise_confirmation | 기업 명세 확인 필요 | 0 | 0 |
@@ -80,3 +88,8 @@
 | integrated_assessments | c03 | 통합점수 | 원본에 헤더 존재 | 원본 항목명 또는 위치에 근거한 해석 | integrated_score | pending_enterprise_confirmation | 점수/순위: 정의 확인 필요 | 0 | 0 |
 | integrated_assessments | c04 | 우선순위 | 원본에 헤더 존재 | 원본 항목명 또는 위치에 근거한 해석 | priority | pending_enterprise_confirmation | 점수/순위: 정의 확인 필요 | 0 | 0 |
 | integrated_assessments | c05 | 최고위험 | 원본에 헤더 존재 | 원본 항목명 또는 위치에 근거한 해석 |  | pending_enterprise_confirmation | 미확인 또는 해당 없음 | 0 | 0 |
+## 자료와 사용 방법
+
+[전체 명세 CSV](data_dictionary.csv)에는 원본 파일·시트·원문 저장 열과 적용 규칙도 있습니다. 원문은 `raw_cXX`, 숫자로 읽은 값은 `c05_numeric` 같은 열에 저장합니다. `candidate`가 붙은 이름은 기업 확인 전 임시로 해석한 값입니다.
+
+[적용한 가정](assumption_register.csv) · [항목과 시간 해석](interpretation_status.md) · [분석 결과](analysis_report.md)
