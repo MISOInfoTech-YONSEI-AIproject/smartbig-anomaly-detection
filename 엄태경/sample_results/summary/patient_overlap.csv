@@ -1,7 +1,0 @@
-﻿table,split_a,split_b,shared_patients
-gateway,train,validation,17
-gateway,train,test,0
-gateway,validation,test,15
-motion,train,validation,17
-motion,train,test,0
-motion,validation,test,16

@@ -1,4 +1,0 @@
-﻿split,rows,observed_motion_rows,missing_motion_rows,nonfinite_motion_rows,zero_rows,statistical_extreme_rows,first_missing_without_history,sequence_count
-train,89177,81876,7301,0,15277,1790,58,15228
-validation,31571,28850,2721,0,5501,459,17,5378
-test,29185,26847,2338,0,4988,528,12,4989
