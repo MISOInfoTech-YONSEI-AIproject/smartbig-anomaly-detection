@@ -1,0 +1,3 @@
+table,count,min,median,max
+gateway,1000,12,180.0,180
+motion,1000,180,180.0,180

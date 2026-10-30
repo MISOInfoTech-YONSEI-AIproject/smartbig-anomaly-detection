@@ -1,0 +1,6 @@
+results_private/
+data/
+__pycache__/
+*.npz
+*.csv.gz
+*_executed.ipynb

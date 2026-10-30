@@ -1,0 +1,11 @@
+{
+  "load_inputs.py": "51313ac71d92e23cfe17980ede005cf3500096d0df67afc67dd78042bb7c4035",
+  "config.json": "b0558786dde45f46f1b9af77476cb53926395c9c1d53f9ab4d8678d5826fe8ac",
+  "review.py": "9e98e0686013caf77c5111a8c96dd050b7f756768eb567b9f61812dbfee9e323",
+  "pipeline.py": "9c4ab0ed4d5aadb3089767983fc9358548b8a5f95f705376ddecfa45d30ece77",
+  "03_signal_processing_colab_v3.ipynb": "fe0fbae29d8a5e158ee2bc030003677c17c77de6a6d7bd58e56d5e702510f8da",
+  "verify_outputs.py": "7080179b3dd1953d9eb5cbce5824ec06824e25255bd311e2a1335841e3aca72c",
+  "filters.py": "eb9f6235cbf998d15543e9c05f9179b21f9a6348c44588f9f01ef394f3078576",
+  "tests/test_signal_pipeline.py": "8dbb83d3df16a4d45ddcf3e5aa76cdb87bef815a701fc464b4484307e95db7f9",
+  "sample_results/notebook_verification.json": "134e2cdd5cd46338de62e56399c11a3191d122c546755d48d222d6c451971c89"
+}

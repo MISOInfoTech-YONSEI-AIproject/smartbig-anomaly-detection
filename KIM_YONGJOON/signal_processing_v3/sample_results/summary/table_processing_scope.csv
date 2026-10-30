@@ -1,0 +1,10 @@
+﻿table,rows,processing
+gateway,181631,continuous signal comparison
+motion,182000,continuous signal comparison
+equipment,2559,format normalization; event/static/label table not smoothed
+patients,1000,format normalization; event/static/label table not smoothed
+devices,1000,format normalization; event/static/label table not smoothed
+nursing,359,format normalization; event/static/label table not smoothed
+risk,5000,format normalization; event/static/label table not smoothed
+history,5000,format normalization; event/static/label table not smoothed
+integrated,1000,format normalization; event/static/label table not smoothed

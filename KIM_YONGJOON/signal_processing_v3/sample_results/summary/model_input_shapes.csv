@@ -1,0 +1,4 @@
+﻿split,windows,length,features
+train,3118,30,28
+validation,716,30,28
+test,628,30,28

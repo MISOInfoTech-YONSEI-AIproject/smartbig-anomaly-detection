@@ -1,0 +1,54 @@
+"""Read saved outputs and independently check raw preservation and tensor traces."""
+import argparse,json
+from pathlib import Path
+import numpy as np
+import pandas as pd
+from load_inputs import input_smoke_check
+
+def verify(root):
+    root=Path(root);checks=[]
+    def check(name,passed,detail=''):checks.append({'check':name,'passed':bool(passed),'detail':str(detail)})
+    for name,cols in [('motion',['움직임지수']),('gateway',['c05','c06','c08'])]:
+        orig=pd.read_csv(root/f'normalized/{name}.csv.gz',dtype={'_row_id':str})
+        aligned=pd.read_csv(root/f'aligned/{name}_1min.csv.gz',dtype={'_row_id':str})
+        kept=aligned.loc[aligned.record_present & ~aligned.conflict]
+        merge=kept[['_row_id']+cols].merge(orig[['_row_id']+cols],on='_row_id',suffixes=('_kept','_source'),validate='one_to_one')
+        check(name+'_source_rows_traceable',len(merge)==len(kept))
+        for col in cols:
+            a=merge[col+'_kept'].to_numpy(float);b=merge[col+'_source'].to_numpy(float)
+            check(name+'_'+col+'_raw_unchanged',np.allclose(a,b,rtol=0,atol=0,equal_nan=True))
+            check(name+'_'+col+'_observed_zeros_preserved',np.array_equal(a==0,b==0))
+        check(name+'_conflict_channels_masked',aligned.loc[aligned.conflict,cols].isna().all().all())
+    m=pd.read_csv(root/'signals/motion_signals.csv.gz');m['time']=pd.to_datetime(m.time)
+    meta=pd.read_csv(root/'model_input/window_metadata.csv.gz');meta['start']=pd.to_datetime(meta.start);meta['end']=pd.to_datetime(meta.end)
+    scaler=json.loads((root/'model_input/scaler.json').read_text())
+    train=m.loc[m.split.eq('train'),'움직임지수'];center=float(train.median());scale=float(train.quantile(.75)-train.quantile(.25)) or 1.
+    check('saved_scaler_train_median',np.isclose(center,scaler['center']['motion_raw']))
+    check('saved_scaler_train_iqr',np.isclose(scale,scaler['scale']['motion_raw']))
+    indexed=m.set_index(['stream_id','time'])
+    for split in ['train','validation','test']:
+        a=np.load(root/f'model_input/{split}.npz',allow_pickle=False);X=a['X'];M=a['feature_mask'];T=a['time_mask'];raw_ix=list(a['feature_names']).index('motion_raw')
+        trace_ok=mask_ok=padding_ok=split_ok=True
+        for row in meta.loc[meta.split.eq(split)].itertuples(index=False):
+            i=row.array_index;n=row.real_samples;times=pd.date_range(row.start,row.end,freq='min')
+            sample=indexed.loc[pd.MultiIndex.from_product([[row.stream_id],times])]
+            raw=sample['움직임지수'].to_numpy(float);observed=np.isfinite(raw)
+            trace_ok &= len(raw)==n and np.allclose(X[i,:n,raw_ix][observed]*scale+center,raw[observed],rtol=1e-5,atol=1e-6)
+            mask_ok &= np.array_equal(M[i,:n,raw_ix],observed)
+            padding_ok &= T[i,:n].all() and not T[i,n:].any() and (X[i,n:]==0).all() and not M[i,n:].any()
+            split_ok &= sample.split.eq(split).all()
+        check(split+'_raw_reconstruction_from_tensor',trace_ok)
+        check(split+'_raw_missing_mask_matches_source',mask_ok)
+        check(split+'_right_padding_matches_metadata',padding_ok)
+        check(split+'_all_steps_in_correct_split',split_ok)
+        check(split+'_model_input_smoke',input_smoke_check(root/f'model_input/{split}.npz')['finite'])
+    for col in ['움직임지수__ma3','움직임지수__ma3_observed_run']:
+        residual='움직임지수__residual_ma3' if col.endswith('__ma3') else 'motion_residual_observed_run'
+        ok=m[col].notna() & m[residual].notna()
+        check(col+'_plus_residual_restores_original',np.allclose(m.loc[ok,col]+m.loc[ok,residual],m.loc[ok,'움직임지수'],atol=1e-12))
+    out=pd.DataFrame(checks);out.to_csv(root/'summary/independent_validation.csv',index=False)
+    if not out.passed.all():raise AssertionError(out.loc[~out.passed].to_dict('records'))
+    return {'checks':len(out),'passed':int(out.passed.sum())}
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('root');a=p.parse_args();print(json.dumps(verify(a.root)))

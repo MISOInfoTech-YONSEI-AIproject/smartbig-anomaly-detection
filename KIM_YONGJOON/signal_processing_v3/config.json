@@ -1,0 +1,13 @@
+{
+  "grid_seconds": 60,
+  "window_samples": 30,
+  "stride_samples": 30,
+  "minimum_real_samples": 15,
+  "minimum_observed_fraction": 0.8,
+  "maximum_missing_run": 2,
+  "train_fraction": 0.7,
+  "validation_fraction": 0.15,
+  "purge_minutes": 30,
+  "reset_at_posture_change": true,
+  "seed": 20261030
+}

@@ -1,0 +1,13 @@
+file,byte_equal
+alignment_summary.csv,True
+feature_coverage.csv,True
+filter_common_support.csv,True
+filter_comparison.csv,True
+independent_validation.csv,True
+model_input_shapes.csv,True
+stream_length_summary.csv,True
+synthetic_benchmark_runs.csv,True
+synthetic_benchmark_summary.csv,True
+table_processing_scope.csv,True
+validation_checks.csv,True
+window_rejections.csv,True

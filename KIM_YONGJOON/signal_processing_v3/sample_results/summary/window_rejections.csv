@@ -1,0 +1,13 @@
+﻿split,reason,windows
+test,duplicate_conflict,198
+test,long_missing_run,10
+test,low_observation_coverage,14
+test,too_short,8
+train,duplicate_conflict,983
+train,long_missing_run,77
+train,low_observation_coverage,67
+train,too_short,7
+validation,duplicate_conflict,236
+validation,long_missing_run,21
+validation,low_observation_coverage,24
+validation,too_short,15
