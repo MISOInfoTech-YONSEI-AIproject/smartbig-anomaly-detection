@@ -1,0 +1,32 @@
+{
+  "검토일": "2026-10-30",
+  "근거": "업로드 ZIP 원본 데이터와 노트북",
+  "실행방식": "노트북별 새 변수 공간; Drive·설치 명령 생략, 로컬 경로 및 글꼴 대체, display 억제",
+  "노트북": [
+    {
+      "notebook": "01_preprocessing.ipynb",
+      "result": "pass",
+      "code_cells": 34
+    },
+    {
+      "notebook": "02_EDA.ipynb",
+      "result": "pass",
+      "code_cells": 10
+    },
+    {
+      "notebook": "03_preprocessing_v2.ipynb",
+      "result": "pass",
+      "code_cells": 17
+    },
+    {
+      "notebook": "04_model_input.ipynb",
+      "result": "pass",
+      "code_cells": 7
+    }
+  ],
+  "CSV대조수": 38,
+  "CSV일치수": 38,
+  "rtol": 1e-10,
+  "atol": 1e-12,
+  "한계": "Colab 인증·설치·PNG 픽셀 동일성은 검사하지 않음"
+}
