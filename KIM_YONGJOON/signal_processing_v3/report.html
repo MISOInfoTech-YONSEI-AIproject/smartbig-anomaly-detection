@@ -1,0 +1,78 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>신호처리 v3 결과</title><style>body{font-family:Arial,"Apple SD Gothic Neo",sans-serif;max-width:1040px;margin:40px auto;padding:0 24px;color:#183145;line-height:1.75}h1,h2{color:#156c8a;line-height:1.35}h2{margin-top:48px}table{border-collapse:collapse;width:100%;font-size:14px;margin:24px 0}th{background:#eaf2f7;text-align:left}th,td{padding:10px;border-bottom:1px solid #d5dfe7}img{width:100%;height:auto}figure{margin:28px 0}figcaption{font-size:14px;color:#516575}a{color:#156c8a}code{background:#eef3f6;padding:2px 4px;border-radius:3px}pre{white-space:pre-wrap;background:#eef3f6;padding:18px}.bullet{margin:6px 0}</style><body><h1>신호처리 v3 결과 보고서</h1>
+<p>분석일: 2026-10-30 · 김용준 · 원본 5개 파일을 재실행한 결과</p>
+<h2>결과와 판단</h2>
+<p>1분 시간축 정렬, MA·EMA·중앙값·Savitzky–Golay·Butterworth 비교, 길이 정렬, 학습 구간 기준 정규화와 모델 입력 파일 생성을 수행했습니다. 기본 입력은 <strong>모션 원본 + 과거 MA/EMA + 잔차 + 상태 + 결측 표시</strong>입니다. 필터값으로 원본을 덮어쓰지 않았습니다.</p>
+<p>현재 확인한 범위에서 모델이 읽을 수 있는 입력 구조를 만들었습니다. 다만 실제 잡음 없는 정답 신호가 없어 &#x27;완벽하게 깨끗한 신호&#x27;라고 검증할 수는 없습니다. 게이트웨이 물리량·단위와 사건 정답 구간을 확인해야 지도학습 및 임상적 성능 평가를 진행할 수 있습니다. 모델링은 데이터 확보·의미 확인 이후로 조정하고, 회의에서 전달된 <strong>11/13 논문 투고 형태의 중간보고</strong>에 맞춰 처리 방법과 근거를 정리합니다.</p>
+<h2>1. 파일별 처리</h2>
+<table>
+<tr><th>원본</th><th>처리</th><th>이유</th></tr>
+<tr><td>게이트웨이 로그</td><td>세미콜론/무헤더 파싱, 손상행 분리, 환자·장비별 1분 정렬, c05/c06/c08 필터 비교</td><td>단위 후보와 품질 상태가 바뀌는 구간을 섞지 않기 위해 분리</td></tr>
+<tr><td>모션 로그</td><td>탭 구분 파싱, 환자별 1분 정렬, 움직임지수 필터, 상태 표시, 30시점 입력</td><td>연속 수치와 상태 정보를 구분하여 사용</td></tr>
+<tr><td>장비 로그</td><td>날짜·상태 형식 정리, 정규화 결과 저장</td><td>불규칙한 고장/점검 이벤트이므로 연속 파형처럼 평균내지 않음</td></tr>
+<tr><td>환자·장비 목록</td><td>제목/안내문 분리, 3개 표 정리</td><td>시점별 배정 이력이 없는 목록을 과거 전체에 복사하지 않음</td></tr>
+<tr><td>기존 위험평가</td><td>3개 표 형식 정리, 정답 후보로 별도 보존</td><td>규칙 점수와 시나리오를 실제 사건 정답으로 단정하지 않음</td></tr>
+</table>
+<p>모션의 부동시간은 누적/리셋 규칙과 단위가 미확인이라 평활하지 않고 차분·리셋 후보를 별도로 기록했습니다. 환자번호·자세·재실·이탈·판정은 연속 파형이 아니므로 숫자 필터를 적용하지 않습니다. 9개 표의 정규화 결과는 개인 결과의 <code>normalized/</code>에 있습니다.</p>
+<h2>2. 시간축과 중복</h2>
+<p>정상 관측 간격은 대부분 60초입니다. 표본주파수는 1/60 Hz이므로 고속 ECG/PPG/호흡 파형용 필터를 적용하지 않았습니다. 1분보다 촘촘하게 값을 만들어 측정 해상도가 높아졌다고 주장하지 않습니다.</p>
+<table>
+<tr><th>항목</th><th>모션</th><th>게이트웨이</th></tr>
+<tr><td>입력 정상 폭 행</td><td>182,000</td><td>181,631</td></tr>
+<tr><td>완전히 같은 내용의 초과 행</td><td>494</td><td>564</td></tr>
+<tr><td>내용이 다른 중복 시각</td><td>1,506</td><td>1,432</td></tr>
+<tr><td>새로 표시한 빈 시각</td><td>0</td><td>46</td></tr>
+<tr><td>1분 정렬 후 행</td><td>180,000</td><td>179,681</td></tr>
+</table>
+<p>동일 내용은 하나로 묶고 원본 행 대응표를 남겼습니다. 충돌 시각은 후보값을 평균내거나 마지막 값으로 고르지 않고 신호를 결측 처리했습니다. 원래 후보값은 <code>normalized/</code>와 원본 행 대응표에 보존합니다. 정렬 후 행 수는 단순 삭제 수가 아닙니다. 새 시각 추가와 여러 행의 통합이 함께 반영됩니다.</p>
+<p>현재 원본에는 초 단위 어긋남이 없습니다. 향후 어긋남은 다음 1분 격자에 배치하고 지연을 기록하며, 한 분 안의 값이 충돌하면 표시합니다. 새로운 고주파 자료의 다운샘플링은 anti-aliasing과 집계 방식 검토가 별도로 필요합니다. 불규칙한 장비/판정 이벤트는 1분 센서처럼 반복 생성하지 않습니다.</p>
+<h2>3. MA와 신호처리</h2>
+<p>과거형 MA3는 <code>MA[t]=(x[t]+x[t-1]+x[t-2])/3</code>입니다. 1분 간격 3개 관측이며 첫 값부터 마지막 값까지는 2분입니다. <strong>기존 v2의 보간 양끝 120초 조건과 다른 설정</strong>입니다. v3는 관측 사이의 결측을 자동 보간하지 않습니다.</p>
+<p>두 경계 기준을 비교했습니다.</p>
+<p class="bullet">• <strong>상태 경계 기준</strong>: 자세·재실·이탈 변경과 미확인 상태에서 계산을 끊습니다. 의미가 다른 구간을 섞지 않지만 적용 가능한 지점이 적습니다.</p>
+<p class="bullet">• <strong>연속 관측 기준(<code>observed_run</code>)</strong>: 같은 환자·분할 안에서 연속 관측에 적용합니다. 결측·시간 공백·중복 충돌에서는 끊지만, 상태가 바뀌는 구간도 포함합니다. 처리 범위가 넓어지므로 원본·잔차·상태 변화 표시를 함께 보존합니다. 게이트웨이 단위 경계는 완화하지 않습니다.</p>
+<p>EMA는 alpha=0.5, 과거 중앙값은 3개입니다. SG(5개/2차)와 Butterworth(2차/6표본 주기)는 오프라인 비교이며 모델 기본 입력에서 제외합니다. Hampel은 과거 7개 중앙값/MAD로 후보만 표시하며, 계산 불가능한 경우는 False가 아닌 결측으로 남깁니다.</p>
+<table>
+<tr><th>방법</th><th>출력 지점</th><th>관측 대비 출력 비율</th><th>파생 신호에서 달라진 원래 0</th></tr>
+<tr><td>ma3</td><td>14,465</td><td>8.83%</td><td>2,616</td></tr>
+<tr><td>ma5</td><td>2,591</td><td>1.58%</td><td>493</td></tr>
+<tr><td>ma7</td><td>453</td><td>0.28%</td><td>76</td></tr>
+<tr><td>ma3_observed_run</td><td>133,962</td><td>81.79%</td><td>24,265</td></tr>
+<tr><td>ema3_observed_run</td><td>133,962</td><td>81.79%</td><td>25,090</td></tr>
+<tr><td>sg5_offline_observed_run</td><td>109,493</td><td>66.85%</td><td>20,577</td></tr>
+<tr><td>butter6_offline_observed_run</td><td>26,145</td><td>15.96%</td><td>4,902</td></tr>
+</table>
+<p>분모는 중복 처리 후 모션 관측값 163,783개입니다. 마지막 열은 파생 신호의 변화이고 원본 0을 수정했다는 뜻이 아닙니다. 상태 경계 Butterworth는 긴 연속 구간이 없어 출력 0개였으며, 연속 관측 기준에서는 적용 가능한 구간을 확보했습니다. 적용하지 못한 구간도 결측 마스크로 남겼습니다.</p>
+<figure><img src="sample_results/figures/09_ma_boundary_policy_comparison.png"><figcaption>상태 경계와 연속 관측 기준 비교</figcaption></figure>
+<h2>4. 평활이 좋아 보이는 것과 실제 신호 보존은 다름</h2>
+<p>실제 데이터에서 잡음 없는 정답을 알 수 없으므로 원본 대비 MAE는 &#x27;달라진 정도&#x27;입니다. 필터마다 적용 범위가 달라, 별도 <code>filter_common_support.csv</code>에서 동일 비교 지점의 변화량도 제공합니다.</p>
+<p>알려진 정답에 잡음을 추가한 합성 실험은 20개 시드, 2개 잡음 조건으로 수행했습니다. Gaussian 조건에서 MA3의 평균 RMSE는 약 0.0594로 잡음 입력의 0.0792보다 작았지만, 정답의 단발 피크 시점 진폭은 약 33% 수준으로 줄었습니다. 이는 합성 실험 결과이며 실제 환자 신호의 잡음 제거 성능이 아닙니다.</p>
+<p>따라서 <strong>원본을 필터 출력으로 대체하지 않고 원본·추세·잔차를 함께 제공</strong>합니다. 잔차는 <code>원본−MA</code>이며, 원본이 있는 지점에서는 MA와 잔차로 원본을 복원할 수 있습니다. 가장 매끄러운 필터를 최적이라고 선정하지 않았습니다.</p>
+<figure><img src="sample_results/figures/05_synthetic_signal_preservation.png"><figcaption>합성 신호의 실제 급변 보존 실험</figcaption></figure>
+<h2>5. 모델 입력과 길이 정렬</h2>
+<p><strong>1분 간격 30개 시점 × 28개 특징</strong>입니다. 전체 기간을 같은 길이로 늘리지 않고, 30개씩 겹치지 않는 구간으로 나눴습니다. 마지막 구간이 15개 이상이면 오른쪽 padding으로 30개를 맞추고 time_mask를 제공합니다. 30개 시점의 처음과 끝 간격은 29분입니다.</p>
+<table>
+<tr><th>분할</th><th>구간 수</th><th>시점 수</th><th>특징 수</th></tr>
+<tr><td>train</td><td>3,118</td><td>30</td><td>28</td></tr>
+<tr><td>validation</td><td>716</td><td>30</td><td>28</td></tr>
+<tr><td>test</td><td>628</td><td>30</td><td>28</td></tr>
+</table>
+<p>전체 후보 5,998개 중 4,462개를 채택하고 1,536개를 제외했습니다. 채택 구간 중 padding이 있는 것은 28개입니다. 기준은 관측률 80% 이상, 연속 결측 최대 2개, 중복 충돌 없음, 실제 시점 15개 이상입니다. 제외 사유는 중복될 수 있으므로 이유별 수를 단순 합산하면 안 됩니다.</p>
+<p>전역 경과시간 기준 70/15/15 구간을 정하고 검증·시험 시작부에 30분 여유를 두었습니다. 이것은 행 수 비율이 70/15/15라는 뜻이 아니며, 새로운 환자에 대한 일반화 검증을 보장하지 않습니다. 각 분할에서 필터를 다시 시작하고 중앙값/IQR은 학습 구간에서만 추정했습니다. 실제 입력 기준 검증 목적에 맞는 재분할이 필요합니다.</p>
+<p><code>X</code>, <code>feature_mask</code>, <code>time_mask</code>, <code>feature_names</code>를 NPZ에 저장했습니다. 결측의 저장값 0은 표준화 공간의 학습 중앙값 자리이며 실제 관측 0과 마스크로 구분됩니다. 입력 사용 방법은 <a href="https://github.com/joons72/smartbig-anomaly-detection/blob/main/KIM_YONGJOON/signal_processing_v3/MODEL_INPUT.md">MODEL_INPUT.md</a>에 있습니다.</p>
+<p>게이트웨이의 c05/c06/c08은 처리 전후 분석 파일을 제공하지만 물리량과 단위의 적용 대상이 미확인이므로 기본 모델 입력에서 제외했습니다. 판정 이력을 임의로 늘려 붙이지 않았고, <code>y=-1</code>, <code>label_mask=False</code>로 저장했습니다. 정답이 필요한 학습은 라벨 확인 후에 진행합니다.</p>
+<h2>6. 검증과 재현</h2>
+<p class="bullet">• 단위검사 17개 통과: 미래 정보 차단, 상태 경계, 결측/0 구분, 중복, padding, 라벨 보호.</p>
+<p class="bullet">• 전체 입력 구조 검사 30/30 통과.</p>
+<p class="bullet">• 저장 파일을 다시 읽은 독립 검사 31/31 통과: 원본값·0 보존, 정규화 역변환, 마스크와 시간 대응.</p>
+<p class="bullet">• Colab용 노트북은 로컬에서 전체 실행 검증합니다. 실제 Google Colab 서비스에서 실행한 검증과 구분하며 최종 기록은 <a href="https://github.com/joons72/smartbig-anomaly-detection/blob/main/KIM_YONGJOON/signal_processing_v3/VALIDATION.md">VALIDATION.md</a>에 남깁니다.</p>
+<p>이 검사는 코드·데이터 구조의 일관성을 확인합니다. 센서의 임상적 타당성이나 정답의 정확성을 확인한 검사는 아닙니다. 실행 당시 입력/코드 해시와 설정을 개인 결과에 저장했습니다.</p>
+<h2>7. 기업에 확인할 항목</h2>
+<p>센서 공식 헤더·단위·유효 범위, 자세 코드, 장비 배정 유효기간, 중복 레코드 우선순위, 판정의 실제 사건 구간과 사용 가능 시각을 확인해야 합니다. 근거 논문과 설정의 한계는 <a href="https://github.com/joons72/smartbig-anomaly-detection/blob/main/KIM_YONGJOON/signal_processing_v3/RESEARCH_NOTES.md">RESEARCH_NOTES.md</a>에 정리했습니다.</p><h2>발표 대본</h2><h1>미팅 설명 대본</h1>
+<p>화면은 REPORT.md의 09번 비교 그림과 모델 입력 표를 순서대로 보여주면 됩니다.</p>
+<p>“기존에는 파일 형식과 결측·중복을 확인하는 작업이 중심이었습니다. 이번에는 실제 시계열 신호처리와 모델 입력 구성까지 추가했습니다.</p>
+<p>먼저 정상 관측 간격이 대부분 1분이라는 점을 확인하고 환자·장비별 시간축을 맞췄습니다. 같은 기록은 하나로 묶었지만 서로 다른 값이 충돌하는 시각은 임의로 평균내지 않고 표시했습니다. 원래 기록과 연결되는 대응표도 남겼습니다.</p>
+<p>다음으로 현재와 과거 3개·5개·7개의 이동평균, 지수이동평균, 중앙값 필터 등을 비교했습니다. 상태가 바뀔 때 계산을 끊으면 안전하게 분리할 수 있지만, 3개 이동평균이 계산되는 비율이 약 8.8%로 낮았습니다. 연속 관측을 기준으로 계산하면 약 81.8%로 늘어나지만 상태 변화 구간도 섞이므로 이 차이를 함께 비교했습니다.</p>
+<p>그림에서 이동평균은 잔변동을 줄이는 동시에 급격한 변화도 줄였습니다. 따라서 원본을 지우지 않고 원본, 이동평균, 둘의 차이인 잔차를 함께 만들었습니다. 실제 신호가 무엇인지 모르는 상황에서 모든 변동을 잡음이라고 판단하지 않았습니다.</p>
+<p>길이는 1분 간격 30개 시점으로 맞췄습니다. 짧은 마지막 구간과 결측은 별도 표시를 넣어 실제 관측 0과 구분했습니다. 학습·검증·시험을 시간 순서로 나누고 정규화 기준은 학습 구간에서만 구했습니다. 최종적으로 4,462개 구간을 만들었고, 저장된 모델 입력에서 원래 관측값을 복원할 수 있는지도 확인했습니다.</p>
+<p>현재 입력 구조는 만들어졌지만, 게이트웨이의 정확한 물리량과 정답의 적용 시간은 확인이 필요합니다. 모델링은 데이터를 확보하고 이 정의를 확인한 뒤 진행하며, 11월 13일 논문 투고 형태의 중간보고에는 신호처리 방법과 전후 비교 근거를 정리하겠습니다.”</p>
+<p>질문받으면 구분할 점: MA3는 관측 3개이며 양끝 간격 2분입니다. 30시점 창은 양끝 간격 29분입니다. 합성 신호의 오차를 실제 환자 데이터 성능으로 말하지 않습니다. 정상/이상 정답을 임의로 만들지 않았습니다.</p><h2>모든 전후 비교 그림</h2><figure><img src="sample_results/figures/01_motion_before_after.png"><figcaption>01_motion_before_after.png</figcaption></figure><figure><img src="sample_results/figures/02_gateway_c05_before_after.png"><figcaption>02_gateway_c05_before_after.png</figcaption></figure><figure><img src="sample_results/figures/03_gateway_c06_before_after.png"><figcaption>03_gateway_c06_before_after.png</figcaption></figure><figure><img src="sample_results/figures/04_gateway_c08_before_after.png"><figcaption>04_gateway_c08_before_after.png</figcaption></figure><figure><img src="sample_results/figures/05_synthetic_signal_preservation.png"><figcaption>05_synthetic_signal_preservation.png</figcaption></figure><figure><img src="sample_results/figures/06_filter_coverage_and_zero_distortion.png"><figcaption>06_filter_coverage_and_zero_distortion.png</figcaption></figure><figure><img src="sample_results/figures/07_model_input_and_masks.png"><figcaption>07_model_input_and_masks.png</figcaption></figure><figure><img src="sample_results/figures/08_lengths_and_temporal_split.png"><figcaption>08_lengths_and_temporal_split.png</figcaption></figure><figure><img src="sample_results/figures/09_ma_boundary_policy_comparison.png"><figcaption>09_ma_boundary_policy_comparison.png</figcaption></figure></body></html>

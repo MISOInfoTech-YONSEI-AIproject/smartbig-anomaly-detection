@@ -2,7 +2,7 @@
 
 기존 형식 정리·EDA에 **시간축 정렬, 신호처리 전후 비교, 고정 길이 모델 입력**을 추가했습니다. 회의 피드백에 따라 모델링은 데이터 확보·정의 확인 후 진행하며, 11/13 논문 투고 형태의 중간보고를 준비합니다.
 
-먼저 [쉬운 결과 보고서](REPORT.md)와 [발표 대본](MEETING_SCRIPT.md)을 읽으세요. 모델 입력 구조는 [MODEL_INPUT.md](MODEL_INPUT.md), 실행 검증은 [VALIDATION.md](VALIDATION.md), 논문은 [RESEARCH_NOTES.md](RESEARCH_NOTES.md)에 있습니다.
+먼저 [쉬운 결과 보고서](REPORT.md)와 [발표 대본](MEETING_SCRIPT.md)을 읽으세요. [HTML 보고서](report.html)는 저장소를 내려받은 뒤 브라우저에서 열면 그림과 설명을 함께 볼 수 있습니다. 모델 입력 구조는 [MODEL_INPUT.md](MODEL_INPUT.md), 실행 검증은 [VALIDATION.md](VALIDATION.md), 논문은 [RESEARCH_NOTES.md](RESEARCH_NOTES.md)에 있습니다.
 
 ## Colab 실행
 
