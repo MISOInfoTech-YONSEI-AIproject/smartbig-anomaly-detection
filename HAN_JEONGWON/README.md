@@ -3,23 +3,22 @@
 원본 센서·장비 데이터 5개를 읽어 **형식 통일 → 결측·중복·충돌 처리 → 환자·시각 통합 → 15분 특징 생성 → 시간순 학습 입력 준비**를 수행했습니다. 이 폴더에는 구현 코드, 처리 기준, 단계별 결과, 데이터 명세와 검증 기록을 정리했습니다.
 
 
-## 생체신호 관련 시계열 신호처리 추가
+## 생체신호 관련 시계열 신호처리 v2
 
-심박·호흡 관련 자료라는 사용자 설명을 반영하여 채널별 신호처리 경로를 추가했습니다. 기존 원본 보존형 전처리 이후, 별도 결과에서 후향 중앙값·EWMA 추세·변화량·잔차·급변/평탄 후보와 15분 특징을 생성합니다. 결측·품질·장비·단위·시간 단절 경계에서는 상태를 초기화합니다.
+원본·엄격 필터·초기 추정 추세를 분리했습니다. 새 유효 구간의 초기 추정은 준비 표본 부족을 표시하며 결측을 보간하지 않습니다. 과거 기준선·편차·변화량·관측률을 추가하고 학습 분할 경계에서도 상태를 초기화합니다. 탐색용 입력은 허용 특징 목록으로 구성하고 train에서만 변환 파라미터를 계산합니다. 라벨은 별도 감사로 분리해 자동 학습 승인을 하지 않습니다.
 
-현재 자료는 1분 간격 수치 기록이므로 분 단위 변화·추세를 처리한 결과입니다. 채널별 심박/호흡 대응과 단위는 미확정이며 ECG/PPG/호흡 파형 처리나 HRV 분석을 완료한 것은 아닙니다. 급변 후보와 필터 결과도 임상 판정값이 아닙니다.
-
-| 추가 자료 | 위치 |
+| 자료 | 위치 |
 |---|---|
-| 처리 방법·선택 이유·재실행 | [신호처리 안내](biosignal_processing/README.md) |
-| 채널별 결과와 실제 그래프 | [실행 결과](biosignal_processing/RESULTS.md) |
-| 구현·검증 코드 | [process_signals.py](biosignal_processing/process_signals.py), [test_signals.py](biosignal_processing/test_signals.py) |
-| 신호처리 설정 | [config.json](biosignal_processing/config.json) |
-| 실행 집계와 검사 | [summary.json](biosignal_processing/quality/summary.json), [테스트 기록](biosignal_processing/quality/test_results.txt) |
+| 처리 기준·재실행 | [신호처리 안내](biosignal_processing/README.md) |
+| v2 실행 결과와 그래프 | [실행 결과](biosignal_processing/RESULTS.md) |
+| 보완 내용·남은 제약 | [UPGRADE.md](biosignal_processing/UPGRADE.md) |
+| 신호처리·학습 입력·라벨 감사 | [처리 코드](biosignal_processing/process_signals.py), [입력 계약](biosignal_processing/model_inputs.py), [라벨 감사](biosignal_processing/label_audit.py) |
+| 회귀 검사·독립 재계산 | [테스트](biosignal_processing/quality/test_results.txt), [저장 결과 검사](biosignal_processing/quality/independent_validation.json) |
+| 채널별 v2 집계 | [channel_summary.csv](biosignal_processing/quality/channel_summary.csv) |
 
-![실제 연속 구간의 신호처리 예시](biosignal_processing/examples/signal_processing.png)
+![v2 실제 연속 구간의 처리 경로](biosignal_processing/examples/signal_processing.png)
 
-원본은 별도로 보존하며, 이 그래프는 실제 유효 연속 구간에서 원본과 처리값을 함께 보여줍니다. 환자별 신호·특징 CSV는 개인 환경의 실행 결과로 생성하며 저장소에 포함하지 않았습니다.
+현재 자료는 분 단위 수치이며 채널별 심박/호흡 대응·단위가 미확정입니다. 초기 추정의 출력 증가를 임상 정확도 개선으로 해석하지 않습니다. ECG/PPG/호흡 파형이나 HRV 분석은 별도 원시 데이터가 필요합니다. 환자별 상세 신호·특징·라벨 감사 표는 개인 실행 환경에 보관합니다.
 
 ## 자료 구성
 

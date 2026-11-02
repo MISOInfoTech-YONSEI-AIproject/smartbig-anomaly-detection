@@ -2,8 +2,6 @@
 
 기존 정제된 1분 통합표를 입력으로 받는 **과거·현재 정보 기반** 신호처리입니다. 원본값·엄격 필터·초기 추정 추세를 분리하고, 품질·단위·환자·장비·시간·학습 분할 경계를 검사합니다. 채널별 심박/호흡 대응과 단위는 미확정이며 임상 판정·파형 복원·HRV 분석은 포함하지 않습니다.
 
-**공유 상태:** 이 갱신은 v2 코드·일반 처리 기준·가상 입력 테스트 결과입니다. 기존 examples/signal_processing.png와 quality/summary.json, channel_summary.csv는 이전 v1 결과이며 v2 성능이나 처리량으로 해석하지 않습니다. 새 v2 실측 집계·그래프는 별도 승인 전까지 로컬에 유지합니다.
-
 ## 자료
 
 | 확인할 내용 | 위치 |
@@ -15,9 +13,10 @@
 | 라벨 적합성 감사 | [label_audit.py](label_audit.py) |
 | 가상 데이터 회귀 검사 | [test_signals.py](test_signals.py) |
 | 설정·패키지 | [config.json](config.json), [requirements.txt](requirements.txt) |
-| 이전 v1 실행 기록 | [v1 summary.json](quality/summary.json) |
+| 처리량과 실행 검사 | [summary.json](quality/summary.json) |
+| 실제 저장값 재계산 검사 | [independent_validation.json](quality/independent_validation.json) |
 | 회귀 테스트 기록 | [test_results.txt](quality/test_results.txt) |
-| 이전 v1 채널별 집계 | [v1 channel_summary.csv](quality/channel_summary.csv) |
+| 채널별 집계 | [channel_summary.csv](quality/channel_summary.csv) |
 
 ## 두 가지 처리값
 
@@ -61,7 +60,7 @@ python -m unittest discover -s biosignal_processing -p test_signals.py -v
 powershell -NoProfile -ExecutionPolicy Bypass -File biosignal_processing/plot_examples.ps1 -Root biosignal_processing/results_private
 ```
 
-개인 실행 결과에는 `signals/*.csv.gz`, `features/*_15min.csv`, `model_inputs/<채널·단위>/<분할>.csv`, `quality/label_audit.csv`, `examples/signal_examples.csv`가 생성됩니다. GitHub에는 v2 코드·설명·가상 입력 회귀 테스트를 공유하며, 새 실제 데이터 기반 집계·그래프와 환자별 표는 로컬에 유지합니다.
+개인 실행 결과에는 `signals/*.csv.gz`, `features/*_15min.csv`, `model_inputs/<채널·단위>/<분할>.csv`, `quality/label_audit.csv`, `examples/signal_examples.csv`가 생성됩니다. GitHub에는 코드·설명·집계·검증 기록·식별자가 없는 그래프를 공유하며 환자별 표는 제외합니다.
 
 ## 검증과 남은 과제
 

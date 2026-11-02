@@ -12,14 +12,16 @@
     "gateway_channel_1": {
       "input_rows": 180000,
       "valid_rows": 144116,
-      "filtered_rows": 91771,
-      "spike_candidate_rows": 3065,
+      "filtered_rows": 91736,
+      "online_rows": 144116,
+      "online_provisional_rows": 52380,
+      "spike_candidate_rows": 3063,
       "flatline_candidate_rows": 6,
       "feature_rows": 14307,
       "quality_eligible_windows": 9162,
       "status_counts": {
-        "processed": 91771,
-        "filter_warmup": 52345,
+        "processed": 91736,
+        "filter_warmup": 52380,
         "quality_rejected": 19378,
         "missing": 15074,
         "conflict": 1432
@@ -28,31 +30,35 @@
     "gateway_channel_2": {
       "input_rows": 180000,
       "valid_rows": 100876,
-      "filtered_rows": 7418,
+      "filtered_rows": 7414,
+      "online_rows": 100876,
+      "online_provisional_rows": 93462,
       "spike_candidate_rows": 23,
       "flatline_candidate_rows": 0,
       "feature_rows": 48645,
       "quality_eligible_windows": 78,
       "status_counts": {
-        "filter_warmup": 93458,
+        "filter_warmup": 93462,
         "unit_unconfirmed": 43240,
         "quality_rejected": 19378,
         "missing": 15074,
-        "processed": 7418,
+        "processed": 7414,
         "conflict": 1432
       }
     },
     "gateway_channel_3": {
       "input_rows": 180000,
       "valid_rows": 144116,
-      "filtered_rows": 91771,
-      "spike_candidate_rows": 1848,
-      "flatline_candidate_rows": 836,
+      "filtered_rows": 91736,
+      "online_rows": 144116,
+      "online_provisional_rows": 52380,
+      "spike_candidate_rows": 1846,
+      "flatline_candidate_rows": 833,
       "feature_rows": 14307,
       "quality_eligible_windows": 9162,
       "status_counts": {
-        "processed": 91771,
-        "filter_warmup": 52345,
+        "processed": 91736,
+        "filter_warmup": 52380,
         "quality_rejected": 19378,
         "missing": 15074,
         "conflict": 1432
@@ -61,19 +67,73 @@
     "motion": {
       "input_rows": 180000,
       "valid_rows": 163783,
-      "filtered_rows": 134048,
-      "spike_candidate_rows": 8814,
+      "filtered_rows": 133993,
+      "online_rows": 163783,
+      "online_provisional_rows": 29790,
+      "spike_candidate_rows": 8809,
       "flatline_candidate_rows": 29,
       "feature_rows": 12909,
       "quality_eligible_windows": 9874,
       "status_counts": {
-        "processed": 134048,
-        "filter_warmup": 29735,
+        "processed": 133993,
+        "filter_warmup": 29790,
         "missing": 14711,
         "conflict": 1506
       }
     }
   },
+  "model_inputs": [
+    {
+      "group": "movement_index__unit_unconfirmed",
+      "rows": 9874,
+      "split_counts": {
+        "train": 5849,
+        "validation": 2177,
+        "test": 1848
+      }
+    },
+    {
+      "group": "value_1__unit_unconfirmed",
+      "rows": 9162,
+      "split_counts": {
+        "train": 5446,
+        "validation": 1995,
+        "test": 1721
+      }
+    },
+    {
+      "group": "value_2__ml",
+      "rows": 78,
+      "split_counts": {
+        "train": 45,
+        "validation": 17,
+        "test": 16
+      }
+    },
+    {
+      "group": "value_3__unit_unconfirmed",
+      "rows": 9162,
+      "split_counts": {
+        "train": 5446,
+        "validation": 1995,
+        "test": 1721
+      }
+    }
+  ],
+  "label_audit": {
+    "status": "review_only",
+    "rows": 5000,
+    "manager_confirmed": 2042,
+    "pending": 709,
+    "scenario": 2478,
+    "after_observation": 4335,
+    "before_observation": 640,
+    "candidate_for_review": 10,
+    "approved_for_training": 0
+  },
+  "processing_version": "2.0",
+  "split_state_isolation": true,
+  "clinical_alarm_enabled": false,
   "checks": {
     "timestamps_monotone_per_patient": true,
     "gateway_channel_1_rows_preserved": true,
@@ -81,24 +141,36 @@
     "gateway_channel_1_invalid_output_missing": true,
     "gateway_channel_1_no_future_in_windows": true,
     "gateway_channel_1_no_cross_gap_difference": true,
+    "gateway_channel_1_online_not_imputed": true,
+    "gateway_channel_1_no_imputation": true,
+    "gateway_channel_1_online_count_equals_valid": true,
     "gateway_channel_1_no_output_before_warmup": true,
     "gateway_channel_2_rows_preserved": true,
     "gateway_channel_2_raw_values_preserved": true,
     "gateway_channel_2_invalid_output_missing": true,
     "gateway_channel_2_no_future_in_windows": true,
     "gateway_channel_2_no_cross_gap_difference": true,
+    "gateway_channel_2_online_not_imputed": true,
+    "gateway_channel_2_no_imputation": true,
+    "gateway_channel_2_online_count_equals_valid": true,
     "gateway_channel_2_no_output_before_warmup": true,
     "gateway_channel_3_rows_preserved": true,
     "gateway_channel_3_raw_values_preserved": true,
     "gateway_channel_3_invalid_output_missing": true,
     "gateway_channel_3_no_future_in_windows": true,
     "gateway_channel_3_no_cross_gap_difference": true,
+    "gateway_channel_3_online_not_imputed": true,
+    "gateway_channel_3_no_imputation": true,
+    "gateway_channel_3_online_count_equals_valid": true,
     "gateway_channel_3_no_output_before_warmup": true,
     "motion_rows_preserved": true,
     "motion_raw_values_preserved": true,
     "motion_invalid_output_missing": true,
     "motion_no_future_in_windows": true,
     "motion_no_cross_gap_difference": true,
+    "motion_online_not_imputed": true,
+    "motion_no_imputation": true,
+    "motion_online_count_equals_valid": true,
     "motion_no_output_before_warmup": true,
     "source_unchanged": true
   }
