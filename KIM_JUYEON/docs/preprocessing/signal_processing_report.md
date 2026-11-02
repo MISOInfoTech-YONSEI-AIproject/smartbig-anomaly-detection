@@ -12,7 +12,7 @@
 
 ## 움직임 파형
 
-![움직임 처리 전후](smartbig-anomaly-detection/KIM_JUYEON/reports/figures/preprocessing/움직임지수_처리전후.png)
+![움직임 처리 전후](../../reports/figures/preprocessing/움직임지수_처리전후.png)
 
 같은 환자의 같은 시간 범위입니다. 위쪽의 회색 측정점과 파란 1분 값은 대체로 겹칩니다. 가운데에서 초반 파란 값이 약 0.45까지 솟지만 주황 MA는 완만하게 반응합니다. 아래쪽은 값이 있는 분을 초록색으로 표시합니다. 예시 95분 중 현재 값과 MA를 직접 비교할 수 있었던 분은 72개였고 현재 값 없이 MA만 계산된 분은 2개였습니다.
 
