@@ -13,6 +13,33 @@ def fixture(n=30):
   'gateway_conflict':[False]*n,'motion_conflict':[False]*n,'before_admission':[False]*n})
 
 class SignalTests(unittest.TestCase):
+ def test_online_starts_but_remains_provisional(self):
+  x=process_channel(fixture(),'value_1',CFG)
+  self.assertEqual(x.online_trend.notna().sum(),len(x))
+  self.assertTrue(x.loc[:1,'online_provisional'].all())
+  self.assertTrue(x.loc[:1,'smoothed'].isna().all())
+  self.assertFalse(x.is_imputed.any())
+ def test_online_does_not_fill_missing_or_bad_quality(self):
+  a=fixture();a.loc[10,'value_1']=np.nan;a.loc[15,'signal_quality']='INVALID'
+  x=process_channel(a,'value_1',CFG)
+  self.assertTrue(x.loc[[10,15],'online_trend'].isna().all())
+  self.assertTrue(x.loc[11,'online_provisional'])
+ def test_split_resets_all_filter_state(self):
+  a=fixture();a['split_group']='train';a.loc[15:,'split_group']='validation'
+  x=process_channel(a,'value_1',CFG)
+  self.assertEqual(x.loc[15,'online_trend'],a.loc[15,'value_1'])
+  self.assertTrue(pd.isna(x.loc[15,'historical_baseline']))
+  self.assertTrue(pd.isna(x.loc[15,'delta_raw_per_minute']))
+ def test_new_features_are_causal(self):
+  a=fixture();b=a.copy();b.loc[20:,'value_1']=-1000
+  x=process_channel(a,'value_1',CFG);y=process_channel(b,'value_1',CFG)
+  for c in ['online_trend','historical_baseline','baseline_deviation','residual_raw_minus_online']:
+   np.testing.assert_allclose(x.loc[:19,c],y.loc[:19,c],equal_nan=True)
+ def test_observed_ratio_denominator(self):
+  a=fixture();a.loc[:14,'value_1']=0.;a.loc[15:,'value_1']=np.nan
+  f=features(process_channel(a,'value_1',CFG),CFG)
+  self.assertEqual(f.iloc[0].raw_zero_ratio,1.)
+  self.assertTrue(pd.isna(f.iloc[1].raw_zero_ratio))
  def test_causal_future_perturbation(self):
   a=fixture();b=a.copy();b.loc[20:,'value_1']=999999
   x=process_channel(a,'value_1',CFG);y=process_channel(b,'value_1',CFG)
@@ -54,5 +81,28 @@ class SignalTests(unittest.TestCase):
  def test_window_no_future_and_no_clinical_claim(self):
   x=process_channel(fixture(),'value_1',CFG);f=features(x,CFG)
   self.assertTrue((f.last_event_time<f.window_end).all());self.assertFalse(f.clinical_model_eligible.any())
+
+class ContractTests(unittest.TestCase):
+ def test_training_allowlist_and_train_only_fit(self):
+  from model_inputs import prepare,FEATURES
+  a=pd.DataFrame({c:np.arange(30,dtype=float) for c in FEATURES})
+  a['patient_id']='synthetic';a['device_id']='d';a['channel']='value_1';a['unit_group']='unit_unconfirmed'
+  a['window_start']=pd.date_range('2026-01-01',periods=30,freq='15min',tz='UTC');a['window_end']=a.window_start+pd.Timedelta('15min')
+  a['split_group']=['train']*10+['validation']*10+['test']*10;a['quality_eligible']=True
+  a['legacy_total_score']=999;a['label']=1
+  x,p=prepare(a);b=a.copy();b.loc[10:,FEATURES]=999999;y,q=prepare(b)
+  self.assertEqual(p,q)
+  for df in x.values():self.assertFalse(any('legacy' in c or c=='label' for c in df))
+  np.testing.assert_allclose(next(iter(x.values())).loc[:9,'raw_mean'],next(iter(y.values())).loc[:9,'raw_mean'])
+ def test_label_review_never_approves_training(self):
+  from label_audit import audit
+  t=pd.Timestamp('2026-01-01',tz='UTC')
+  labels=pd.DataFrame({'patient_id':['example']*4,'label_start':[t,t,t,t+pd.Timedelta(days=2)],
+   'label_end':[t,t,t,t+pd.Timedelta(days=2)],'label_source':['관리자판정','시나리오','관리자판정','관리자판정'],
+   'review_status':['확정','확정','대기','확정'],'label':[1,1,1,1]})
+  ranges=pd.DataFrame({'patient_id':['example'],'observation_start':[t],'observation_end':[t+pd.Timedelta(hours=3)]})
+  r=audit(labels,ranges)
+  self.assertEqual(r.candidate_for_review.tolist(),[True,False,False,False])
+  self.assertFalse(r.approved_for_training.any())
 
 if __name__=='__main__':unittest.main()

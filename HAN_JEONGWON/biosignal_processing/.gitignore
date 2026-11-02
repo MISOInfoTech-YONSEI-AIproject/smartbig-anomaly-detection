@@ -1,7 +1,9 @@
 results_private/
 signals/
 features/
+model_inputs/
 examples/*.csv
+quality/label_audit.csv
 __pycache__/
 *.pyc
 *.zip

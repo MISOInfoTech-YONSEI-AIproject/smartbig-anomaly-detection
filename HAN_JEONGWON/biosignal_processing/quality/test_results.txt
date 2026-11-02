@@ -1,16 +1,23 @@
+test_label_review_never_approves_training (test_signals.ContractTests.test_label_review_never_approves_training) ... ok
+test_training_allowlist_and_train_only_fit (test_signals.ContractTests.test_training_allowlist_and_train_only_fit) ... ok
 test_all_missing (test_signals.SignalTests.test_all_missing) ... ok
 test_causal_future_perturbation (test_signals.SignalTests.test_causal_future_perturbation) ... ok
 test_clock_gap_resets (test_signals.SignalTests.test_clock_gap_resets) ... ok
 test_device_change_resets (test_signals.SignalTests.test_device_change_resets) ... ok
 test_flatline_is_candidate_not_deleted (test_signals.SignalTests.test_flatline_is_candidate_not_deleted) ... ok
 test_missing_resets_and_is_not_filled (test_signals.SignalTests.test_missing_resets_and_is_not_filled) ... ok
+test_new_features_are_causal (test_signals.SignalTests.test_new_features_are_causal) ... ok
+test_observed_ratio_denominator (test_signals.SignalTests.test_observed_ratio_denominator) ... ok
+test_online_does_not_fill_missing_or_bad_quality (test_signals.SignalTests.test_online_does_not_fill_missing_or_bad_quality) ... ok
+test_online_starts_but_remains_provisional (test_signals.SignalTests.test_online_starts_but_remains_provisional) ... ok
 test_quality_and_conflict (test_signals.SignalTests.test_quality_and_conflict) ... ok
 test_reference_median_ewma (test_signals.SignalTests.test_reference_median_ewma) ... ok
+test_split_resets_all_filter_state (test_signals.SignalTests.test_split_resets_all_filter_state) ... ok
 test_unit_boundary (test_signals.SignalTests.test_unit_boundary) ... ok
 test_unknown_unit_blocks_second_channel (test_signals.SignalTests.test_unknown_unit_blocks_second_channel) ... ok
 test_window_no_future_and_no_clinical_claim (test_signals.SignalTests.test_window_no_future_and_no_clinical_claim) ... ok
 
 ----------------------------------------------------------------------
-Ran 11 tests in 0.338s
+Ran 18 tests in 0.761s
 
 OK
