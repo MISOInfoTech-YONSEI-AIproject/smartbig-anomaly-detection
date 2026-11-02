@@ -1,5 +1,5 @@
 {
-  "02_sensor_eda_review_v2.ipynb": "2e6ebc3157fd47337e143aaec5859a153085a95937926cfe6656ed5b91a41ce0",
+  "notebooks/02_sensor_eda_review_v2.ipynb": "e3df49a09807e305f241ad4cec3009deca6b8732c106e82fe6c6eb70f1d91181",
   "plots.py": "fc744810e3e222c8b1b3729ff1ee7e5de8e01c5052537344d583fd3717152ae7",
   "preprocess.py": "c00ef8feeb33a93e1b51363319406ebe26eae84b8effc0fde1e8e6f58a94bb39",
   "quality_review.py": "b761deb7cda515feddd0fc5fa86a52d8b32576f23cbc4e6b0497f32cd1af38fe",

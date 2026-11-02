@@ -8,7 +8,7 @@
 
 아래는 **실제 모션 데이터의 같은 90개 시점**입니다. 처리 전은 파일 형식과 중복을 정리한 뒤의 관측값이며, 수치 평활을 적용하기 전입니다.
 
-![실제 모션 데이터: 위는 평활 전 관측값, 가운데는 MA3 처리 후, 아래는 원본과 MA3의 차이](signal_processing_v3/sample_results/figures/10_readme_motion_before_after_ko.png)
+![실제 모션 데이터: 위는 평활 전 관측값, 가운데는 MA3 처리 후, 아래는 원본과 MA3의 차이](sample_results/signal_v3/figures/10_readme_motion_before_after_ko.png)
 
 | 그림 | 무엇을 보면 되는가 |
 |---|---|
@@ -43,7 +43,7 @@
 | **Butterworth 저역통과** | 빠른 변동을 약하게 하고 느린 추세를 남김 | 2차·6분 주기 기준 차단주파수. 양방향 처리로 오프라인 비교용 |
 | **Hampel 후보 표시** | 최근 중앙값에서 유난히 벗어난 값 표시 | 과거 7개·MAD 기준. 자동 삭제·대체하지 않음 |
 
-EMA 계산은 [pandas 공식 문서](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.ewm.html), SG와 양방향 필터는 [SciPy SG](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.savgol_filter.html)·[SciPy sosfiltfilt](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.sosfiltfilt.html)를 참고했습니다. 모든 설정은 현재 자료의 비교 조건이며 센서의 공식 권장값이 아닙니다. 자세한 설정과 논문은 [근거 문서](signal_processing_v3/RESEARCH_NOTES.md)에 있습니다.
+EMA 계산은 [pandas 공식 문서](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.ewm.html), SG와 양방향 필터는 [SciPy SG](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.savgol_filter.html)·[SciPy sosfiltfilt](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.sosfiltfilt.html)를 참고했습니다. 모든 설정은 현재 자료의 비교 조건이며 센서의 공식 권장값이 아닙니다. 자세한 설정과 논문은 [근거 문서](docs/research_notes.md)에 있습니다.
 
 현재 자료는 대부분 **1분 간격 로그**입니다. 원시 심전도·호흡 파형으로 확인되지 않아 고속 생체 파형 전용 필터를 그대로 적용하지 않았습니다. 자세·재실·장비 상태 같은 범주값은 평균내지 않고 별도 특징으로 유지합니다.
 
@@ -73,7 +73,7 @@ EMA 계산은 [pandas 공식 문서](https://pandas.pydata.org/docs/reference/ap
 | 최종 모델 입력 | **4,462구간 × 30시점 × 28특징** | 모션 원본·파생값·상태·결측 표시로 구성 |
 | 검증 | 단위 17개·구조 30개·저장 결과 독립검사 31개 통과 | 구현과 저장 데이터의 일관성 확인 |
 
-MA3 비율의 분모는 중복 처리 후 관측값 **163,783개**입니다. **81.79%는 정확도나 결측 복원율이 아니라 필터 출력 가능 비율**입니다. 행 수 변화에는 중복 통합과 빈 시각 추가가 함께 들어 있어 단순 삭제 수와 다릅니다. 상세값은 [정렬 집계](signal_processing_v3/sample_results/summary/alignment_summary.csv)·[필터 비교표](signal_processing_v3/sample_results/summary/filter_comparison.csv)에서 확인할 수 있습니다.
+MA3 비율의 분모는 중복 처리 후 관측값 **163,783개**입니다. **81.79%는 정확도나 결측 복원율이 아니라 필터 출력 가능 비율**입니다. 행 수 변화에는 중복 통합과 빈 시각 추가가 함께 들어 있어 단순 삭제 수와 다릅니다. 상세값은 [정렬 집계](sample_results/signal_v3/summary/alignment_summary.csv)·[필터 비교표](sample_results/signal_v3/summary/filter_comparison.csv)에서 확인할 수 있습니다.
 
 실제 데이터에는 잡음 없는 정답 신호가 없습니다. 별도 합성 실험에서는 MA3가 평균 오차를 줄였지만 **진짜 단발 피크도 약 33% 수준으로 낮췄습니다.** 따라서 가장 매끄러운 신호를 최적이라고 정하지 않고, **원본 + MA/EMA + 잔차 + 상태 변화 표시**를 함께 제공합니다. 이는 합성 실험 결과이며 실제 환자 데이터의 성능이 아닙니다.
 
@@ -82,17 +82,17 @@ MA3 비율의 분모는 중복 처리 후 관측값 **163,783개**입니다. **8
 
 **상태 경계 비교:** 위는 상태가 바뀌면 계산을 끊는 MA3, 가운데는 연속 관측 기준 MA3, 아래는 후자의 잔차입니다. 회색은 동일 원본입니다.
 
-![상태 경계와 연속 관측 기준 비교](signal_processing_v3/sample_results/figures/09_ma_boundary_policy_comparison.png)
+![상태 경계와 연속 관측 기준 비교](sample_results/signal_v3/figures/09_ma_boundary_policy_comparison.png)
 
 **합성 실험:** 검은 선은 정답을 알고 만든 신호입니다. 피크도 실제 신호로 넣었으므로, 필터가 이 부분까지 낮추는지 확인합니다. 전체 실험은 20개 시드·2개 잡음 조건입니다.
 
-![합성 신호에서 실제 급변 보존 비교](signal_processing_v3/sample_results/figures/05_synthetic_signal_preservation.png)
+![합성 신호에서 실제 급변 보존 비교](sample_results/signal_v3/figures/05_synthetic_signal_preservation.png)
 
 **게이트웨이 c05:** 위는 관측값, 가운데는 MA3·MA5·EMA, 아래는 원본−MA3입니다. 같은 단위 후보·품질 상태 안에서만 비교하여 출력이 드문 구간이 있습니다. c05의 물리량과 c07의 단위 적용 대상은 미확인이라 심박수 등으로 이름 붙이지 않았습니다.
 
-![게이트웨이 c05 신호처리 전후](signal_processing_v3/sample_results/figures/02_gateway_c05_before_after.png)
+![게이트웨이 c05 신호처리 전후](sample_results/signal_v3/figures/02_gateway_c05_before_after.png)
 
-다른 수치 컬럼: [c06 전후 그림](signal_processing_v3/sample_results/figures/03_gateway_c06_before_after.png) · [c08 전후 그림](signal_processing_v3/sample_results/figures/04_gateway_c08_before_after.png)
+다른 수치 컬럼: [c06 전후 그림](sample_results/signal_v3/figures/03_gateway_c06_before_after.png) · [c08 전후 그림](sample_results/signal_v3/figures/04_gateway_c08_before_after.png)
 
 </details>
 
@@ -111,23 +111,41 @@ MA3 비율의 분모는 중복 처리 후 관측값 **163,783개**입니다. **8
 
 시간 순서에 따라 **학습 3,118 / 검증 716 / 시험 628구간**으로 나눴습니다. 전체 경과시간 기준 70/15/15와 분할 경계의 30분 간격을 사용했으며, 정규화 통계는 학습 구간에서만 구했습니다. 구간 수의 비율이나 새 환자에 대한 검증을 뜻하지 않습니다.
 
-게이트웨이는 의미·단위 확인 전까지 기본 모델 입력에서 제외했습니다. **모델링은 센서 정의와 사건 정답 데이터를 확보한 뒤 진행할 예정**입니다. 입력 구조와 사용법은 [MODEL_INPUT.md](signal_processing_v3/MODEL_INPUT.md)에 있습니다.
+게이트웨이는 의미·단위 확인 전까지 기본 모델 입력에서 제외했습니다. **모델링은 센서 정의와 사건 정답 데이터를 확보한 뒤 진행할 예정**입니다. 입력 구조와 사용법은 [모델 입력 및 향후 계획](docs/model_input.md)에 있습니다.
 
 ## 6. 실행과 파일 안내
 
-**Colab 실행:** [v3 노트북](signal_processing_v3/03_signal_processing_colab_v3.ipynb)을 내려받아 [Google Colab](https://colab.research.google.com/)의 **노트 업로드**로 열고, CPU에서 위부터 실행합니다. 업로드 셀에 제공받은 원본 CSV 3개·Excel 2개 또는 이를 담은 ZIP을 넣습니다. 코드가 노트북 안에 포함되어 있습니다.
+자료는 아래처럼 역할별로 모았습니다. **처음에는 이 README를 읽고, 실행할 때는 [실행 안내](docs/execution.md)를 확인하면 됩니다.**
 
-v3는 **로컬에서 노트북 전체 11개 코드 셀을 실행해 오류 0개, 실행 코드와 집계표 12개 일치**를 확인했습니다. 실제 Colab 서비스 실행 검증과 구분합니다. 로컬 실행 명령과 입력 파일명은 [v3 실행 안내](signal_processing_v3/README.md)에 있습니다.
+```text
+KIM_YONGJOON/
+├── README.md                 # 전체 흐름·전후 그림·핵심 결과
+├── docs/                     # 설명·보고서·모델 입력·검증
+├── notebooks/                # Colab용 v2·v3 노트북
+├── sample_results/
+│   ├── eda_v2/               # EDA·보간 비교 결과
+│   └── signal_v3/            # 신호처리·모델 입력 결과
+├── signal_processing_v3/     # 신호처리 실행 코드
+├── preprocess.py             # 두 분석의 공통 데이터 읽기·정리
+├── run_analysis.py 외        # EDA 실행·시각화·검사 코드
+└── requirements.txt          # 공통 설치 목록
+```
+
+**Colab 실행:** [v3 노트북](notebooks/03_signal_processing_colab_v3.ipynb)을 내려받아 [Google Colab](https://colab.research.google.com/)의 **노트 업로드**로 열고, CPU에서 위부터 실행합니다. 업로드 셀에 제공받은 원본 CSV 3개·Excel 2개 또는 이를 담은 ZIP을 넣습니다. 코드가 노트북 안에 포함되어 있습니다.
+
+v3는 **로컬에서 노트북 전체 11개 코드 셀을 실행해 오류 0개, 실행 코드와 집계표 12개 일치**를 확인했습니다. 실제 Colab 서비스 실행 검증과 구분합니다. 로컬 실행 명령과 입력 파일명은 [통합 실행 안내](docs/execution.md)에 있습니다.
 
 | 더 자세히 볼 내용 | 파일 |
 |---|---|
 | 데이터 컬럼·자료형·미확인 의미 | [데이터 명세서](docs/data_dictionary.md) |
-| 이번 처리 과정과 결과 | [신호처리 보고서](signal_processing_v3/REPORT.md) |
+| 이번 처리 과정과 결과 | [신호처리 보고서](docs/signal_processing_report.md) |
 | 시간 정렬·중복·분할·모델 입력 코드 | [pipeline.py](signal_processing_v3/pipeline.py) |
 | MA·EMA·중앙값·SG·Butterworth 코드 | [filters.py](signal_processing_v3/filters.py) |
 | 비교 그림·합성 실험 코드 | [review.py](signal_processing_v3/review.py) |
-| 모델 입력 읽기·검증 | [load_inputs.py](signal_processing_v3/load_inputs.py) · [검증 기록](signal_processing_v3/VALIDATION.md) |
-| 이전 EDA·보간 실험(v2) | [분석 보고서](docs/analysis_report.md) · [v2 노트북](02_sensor_eda_review_v2.ipynb) |
-| 사용 방법의 근거 | [논문·공식 문서](signal_processing_v3/RESEARCH_NOTES.md) |
+| 모델 입력·향후 계획 | [입력 설명 및 계획](docs/model_input.md) |
+| 모델 입력 읽기·검증 | [load_inputs.py](signal_processing_v3/load_inputs.py) · [검증 기록](docs/validation.md) |
+| 이전 EDA·보간 실험(v2) | [분석 보고서](docs/analysis_report.md) · [v2 노트북](notebooks/02_sensor_eda_review_v2.ipynb) |
+| 버전별 집계표·그림 | [EDA v2](sample_results/eda_v2) · [신호처리 v3](sample_results/signal_v3) |
+| 사용 방법의 근거 | [논문·공식 문서](docs/research_notes.md) |
 
 이 폴더에는 코드·출력 제거 노트북·문서·집계표·식별자를 표시하지 않은 그림을 공유합니다. 원본, 환자별 상세 결과, 모델 입력 배열은 개인 환경에서 재실행해 생성합니다.
