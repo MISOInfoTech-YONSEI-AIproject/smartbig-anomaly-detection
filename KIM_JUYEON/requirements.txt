@@ -1,6 +1,0 @@
-# Dependencies used by the notebooks; original Colab environment was not fully pinned.
-pandas
-matplotlib
-scipy
-openpyxl
-# Google Colab supplies google.colab; Nanum font is installed inside notebooks.
