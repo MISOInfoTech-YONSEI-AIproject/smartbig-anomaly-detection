@@ -1,0 +1,15 @@
+{
+  "grid_seconds": 60,
+  "session_gap_seconds": 180,
+  "ma_windows": [
+    3,
+    5
+  ],
+  "median_window": 3,
+  "sequence_steps": 15,
+  "stride_steps": 5,
+  "minimum_coverage": 0.8,
+  "maximum_missing_run": 1,
+  "seed": 20261102,
+  "status": "individual_comparison_settings_pending_team_and_vendor_confirmation"
+}

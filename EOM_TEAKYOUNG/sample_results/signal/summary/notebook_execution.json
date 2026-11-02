@@ -1,0 +1,44 @@
+{
+  "environment": "local_IPython_sequential_notebook_cells",
+  "external_jupyter_kernel_verified": false,
+  "google_colab_verified": false,
+  "code_cells": 7,
+  "cells": [
+    {
+      "index": 1,
+      "execution_count": 1,
+      "errors": []
+    },
+    {
+      "index": 3,
+      "execution_count": 2,
+      "errors": []
+    },
+    {
+      "index": 5,
+      "execution_count": 3,
+      "errors": []
+    },
+    {
+      "index": 7,
+      "execution_count": 4,
+      "errors": []
+    },
+    {
+      "index": 9,
+      "execution_count": 5,
+      "errors": []
+    },
+    {
+      "index": 11,
+      "execution_count": 6,
+      "errors": []
+    },
+    {
+      "index": 13,
+      "execution_count": 7,
+      "errors": []
+    }
+  ],
+  "status": "PASSED"
+}

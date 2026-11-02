@@ -1,0 +1,16 @@
+{
+  "status": "PASSED",
+  "checks": {
+    "input_files_unchanged": true,
+    "unique_session_channel_time": true,
+    "one_patient_and_split_per_session": true,
+    "no_output_at_missing_raw": true,
+    "all_arrays_finite_and_fixed_shape": true,
+    "all_splits_have_windows": true,
+    "regular_60_second_motion_grid": true
+  },
+  "python": "3.12.10",
+  "execution_environment": "python_cli_pipeline",
+  "clinical_denoising_accuracy_verified": false,
+  "model_trained": false
+}

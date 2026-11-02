@@ -1,0 +1,14 @@
+{
+  "features": [
+    "raw_scaled",
+    "ma3_scaled",
+    "raw_missing",
+    "ma3_missing",
+    "age_since_observation_scaled",
+    "history_available"
+  ],
+  "shape": "[windows, 15, 6]",
+  "placeholder": "scaled zero plus separate mask; not an estimated observation",
+  "clinical_labels_attached": false,
+  "scaler_fit": "train_only"
+}

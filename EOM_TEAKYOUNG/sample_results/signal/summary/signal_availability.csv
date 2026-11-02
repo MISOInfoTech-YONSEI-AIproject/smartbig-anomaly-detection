@@ -1,0 +1,5 @@
+sensor,channel,grid_points,observed_points,inserted_empty_slots,ma3_points,ma5_points
+gateway,c05_numeric,155353,136646,6474,6262,572
+gateway,c06_numeric,155353,136646,6474,6262,572
+gateway,c08_numeric,155353,136646,6474,6262,572
+motion,motion_index,177133,137573,27200,79815,46450

@@ -1,0 +1,3 @@
+sensor,input_rows,sessions,positive_interval_count,median_interval_seconds,interval_60s_count,interval_over_180s_count,off_grid_source_rows
+motion,149933,1722,148900,60.0,124338,689,0
+gateway,148879,115121,147847,60.0,122731,683,0

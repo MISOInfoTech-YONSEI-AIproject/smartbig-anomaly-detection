@@ -1,0 +1,4 @@
+split,candidate_windows,excluded_low_coverage,excluded_consecutive_missing,accepted_windows,fully_observed_raw_and_ma3_windows,steps,features
+train,18786,8492,2148,8146,230,15,6
+validation,6629,3066,796,2767,81,15,6
+test,6108,2720,733,2655,65,15,6

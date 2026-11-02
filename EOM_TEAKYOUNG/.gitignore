@@ -24,3 +24,11 @@ __pycache__/
 
 **/kst/
 **/learning/private/
+
+# 추가 신호처리 결과
+/signal_results_private/
+/private/
+raw_*.csv
+*_executed_private.ipynb
+# 코드만 담은 실행용 ZIP
+!signal_code_bundle.zip

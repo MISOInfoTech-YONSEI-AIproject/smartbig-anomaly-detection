@@ -1,0 +1,10 @@
+split,steps,candidate_windows,accepted_80pct_no_consecutive_missing,fully_observed_raw_windows
+train,5,20726,14167,5702
+train,15,18786,8146,384
+train,30,16104,3771,3
+validation,5,7317,4918,2004
+validation,15,6629,2767,134
+validation,30,5678,1225,1
+test,5,6772,4642,1871
+test,15,6108,2655,123
+test,30,5198,1210,2

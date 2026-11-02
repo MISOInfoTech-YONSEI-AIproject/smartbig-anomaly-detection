@@ -1,0 +1,23 @@
+{
+  "status": "PASSED",
+  "checks": {
+    "source_hashes_unchanged": true,
+    "time_grid_unique": true,
+    "no_filter_at_missing_observation": true,
+    "single_patient_split_device_unit_per_session": true,
+    "raw_observations_and_zero_preserved": true,
+    "scaler_matches_train_only": true,
+    "finite_fixed_shape": true,
+    "window_source_and_split_match": true,
+    "coverage_and_missing_run_rules": true,
+    "placeholder_masks_match": true,
+    "independent_past_only_filter_calculation": true
+  },
+  "window_counts": {
+    "train": 8146,
+    "validation": 2767,
+    "test": 2655
+  },
+  "clinical_denoising_accuracy_verified": false,
+  "browser_execution_verified_by_this_script": false
+}
