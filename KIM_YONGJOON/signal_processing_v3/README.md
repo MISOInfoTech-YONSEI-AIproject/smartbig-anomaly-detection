@@ -2,7 +2,15 @@
 
 기존 형식 정리·EDA에 **시간축 정렬, 신호처리 전후 비교, 고정 길이 모델 입력**을 추가했습니다. 회의 피드백에 따라 모델링은 데이터 확보·정의 확인 후 진행하며, 11/13 논문 투고 형태의 중간보고를 준비합니다.
 
-먼저 [쉬운 결과 보고서](REPORT.md)와 [발표 대본](MEETING_SCRIPT.md)을 읽으세요. [HTML 보고서](report.html)는 저장소를 내려받은 뒤 브라우저에서 열면 그림과 설명을 함께 볼 수 있습니다. 모델 입력 구조는 [MODEL_INPUT.md](MODEL_INPUT.md), 실행 검증은 [VALIDATION.md](VALIDATION.md), 논문은 [RESEARCH_NOTES.md](RESEARCH_NOTES.md)에 있습니다.
+전체 흐름과 방법별 설명은 [상위 README](../README.md), 상세 결과는 [신호처리 보고서](REPORT.md)에 정리했습니다. [HTML 보고서](report.html)는 저장소를 내려받은 뒤 브라우저에서 열면 그림과 설명을 함께 볼 수 있습니다. 모델 입력 구조는 [MODEL_INPUT.md](MODEL_INPUT.md), 실행 검증은 [VALIDATION.md](VALIDATION.md), 논문은 [RESEARCH_NOTES.md](RESEARCH_NOTES.md)에 있습니다.
+
+## 신호처리 전후 한눈에 보기
+
+![실제 모션 관측값·MA3·잔차 비교](sample_results/figures/10_readme_motion_before_after_ko.png)
+
+위는 평활 전 관측값, 가운데 주황색은 **현재와 과거 3개를 평균낸 MA3**, 아래는 **원본−MA3인 잔차**입니다. 원본은 그대로 두고 파생 신호를 추가했습니다. 빈 구간을 0으로 채우지 않았습니다.
+
+이 예시는 같은 환자·분할 안에서 연속 관측을 사용하는 방식이며 상태 변화 전후의 값을 포함할 수 있습니다. 출력이 가장 많은 스트림의 첫 90시점을 보여주는 설명용 사례입니다. 전체 모션의 출력 가능 비율은 상태 경계 기준 **8.83%**, 연속 관측 기준 **81.79%**로, 정확도를 뜻하지 않습니다. [상위 README](../README.md)에서 경계 기준·합성 실험·모델 입력을 함께 확인할 수 있습니다.
 
 ## Colab 실행
 
@@ -22,7 +30,17 @@ python signal_processing_v3/pipeline.py --data-dir data/raw --output-dir signal_
 python signal_processing_v3/verify_outputs.py signal_processing_v3/results_private
 ```
 
-원본 파일명은 기존 README의 5개 이름을 유지합니다. 원본을 수정하지 않고 별도 결과 폴더를 사용합니다.
+원본 5개 파일명은 다음과 같이 유지합니다.
+
+```text
+raw_gateway_log_20260601_20260613.csv
+raw_motion_20260613.csv
+raw_equipment_log_2026q2.csv
+raw_patient_device_list_20260613.xlsx
+raw_legacy_risk_assessment.xlsx
+```
+
+원본을 수정하지 않고 별도 결과 폴더를 사용합니다.
 
 ## 파일 역할
 
