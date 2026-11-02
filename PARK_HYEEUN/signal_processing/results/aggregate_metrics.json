@@ -1,0 +1,9 @@
+{
+  "patients_in_motion": 1000,
+  "motion_points_after_dedup": 180000,
+  "windows_60": 4678,
+  "spike_candidates_replaced": 6168,
+  "long_gap_minutes": 272,
+  "motion_remaining_missing": 469,
+  "gateway_malformed_rows": 4
+}
