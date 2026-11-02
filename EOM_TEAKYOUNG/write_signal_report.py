@@ -7,9 +7,11 @@ import pandas as pd
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+from signal_processing import configure_plot_style
 
 
 def write_report(result_dir, doc_dir):
+    configure_plot_style()
     result_dir,doc_dir=Path(result_dir),Path(doc_dir)
     doc_dir.mkdir(parents=True,exist_ok=True)
     summary=result_dir/'summary'
@@ -40,14 +42,22 @@ def write_report(result_dir, doc_dir):
             sensitivity.append(dict(split=split,steps=length,candidate_windows=candidate,
                                     accepted_80pct_no_consecutive_missing=accepted,fully_observed_raw_windows=strict))
     pd.DataFrame(sensitivity).to_csv(summary/'length_comparison.csv',index=False)
-    fig,axes=plt.subplots(1,2,figsize=(12,4))
+    fig,axes=plt.subplots(1,2,figsize=(13,5))
     counts.set_index('split')[['candidate_windows','accepted_windows','fully_observed_raw_and_ma3_windows']].plot.bar(ax=axes[0],rot=0)
-    axes[0].set(title='15-step windows: availability depends on quality rules',ylabel='Windows')
-    axes[0].legend(['Candidates','Accepted with masks','Complete raw + MA3'],fontsize=8)
+    axes[0].set(title='품질 기준을 적용하면 입력이 얼마나 남나?',ylabel='입력 구간 수',xlabel='데이터 분할')
+    axes[0].set_xticklabels(['학습\n(train)','검증\n(validation)','평가\n(test)'])
+    axes[0].legend(['전체 후보','결측 표시와 함께 채택','원래 값·MA3 모두 완전'],fontsize=9)
+    axes[0].set_ylim(0,counts.candidate_windows.max()*1.25)
+    for bars in axes[0].containers:axes[0].bar_label(bars,labels=[f'{b.get_height():,.0f}' for b in bars],padding=3,fontsize=9)
     a=filters.loc[filters.sensor.eq('motion') & filters.split.eq('train')].copy()
     axes[1].bar(a.method,pd.to_numeric(a.mean_absolute_change),color=['#4676a9','#e48832','#52a47d','#9867b2'])
-    axes[1].set(title='Training signal: adjacent change on the same pairs',ylabel='Mean absolute adjacent change')
-    fig.tight_layout();fig.savefig(result_dir/'figures/input_and_smoothing_summary.png',dpi=150);plt.close(fig)
+    axes[1].set(title='처리 후 짧은 변동이 얼마나 줄었나?',ylabel='인접 관측값의 평균 절대 변화량',xlabel='처리 방법')
+    axes[1].set_xticks(range(4),['원래 값','MA3','MA5','이동 중앙값'])
+    for bars in axes[1].containers:axes[1].bar_label(bars,fmt='%.3f',padding=4,fontsize=11)
+    axes[1].set_ylim(0,pd.to_numeric(a.mean_absolute_change).max()*1.2)
+    for ax in axes:ax.grid(axis='y',alpha=.2);ax.set_axisbelow(True)
+    fig.text(.5,.02,'오른쪽: 학습 자료의 같은 관측 쌍에서 비교 · 변화량 감소가 실제 노이즈 제거 정확도를 뜻하지는 않음',ha='center',fontsize=10,color='#64748b')
+    fig.tight_layout(rect=(0,.06,1,1));fig.savefig(result_dir/'figures/input_and_smoothing_summary.png',dpi=165);plt.close(fig)
     row=[]
     for r in counts.itertuples():
         row.append(f'|{r.split}|{r.candidate_windows:,}|{r.excluded_low_coverage:,}|{r.excluded_consecutive_missing:,}|{r.accepted_windows:,}|{r.fully_observed_raw_and_ma3_windows:,}|')
@@ -143,8 +153,8 @@ raw·MA3가 없는 칸은 배열 저장을 위해 scaling 후 숫자 0을 넣고
 
 ## 8. 그림 읽는 방법
 
-- `before_after_motion_motion_index_change.png`: 변화가 큰 학습 구간입니다. 왼쪽 원래 값과 오른쪽 MA3·MA5·median3를 같은 축에서 비교합니다.
-- `before_after_motion_motion_index_missing.png`: 결측이 있는 구간입니다. 붉은 배경은 원래 관측값이 없는 시점입니다. 평균을 계산하지 못한 자리가 더 늘어날 수 있습니다.
+- `before_after_motion_motion_index_change.png`: 변화가 큰 학습 구간 중 최대 30개 시점을 확대합니다. MA3·MA5·이동 중앙값을 각각 한 행에 배치하고 왼쪽 처리 전과 오른쪽 처리 후를 같은 축에서 비교합니다. 필터는 전체 구간에서 계산한 값을 그대로 표시합니다.
+- `before_after_motion_motion_index_missing.png`: 결측이 있는 구간입니다. 붉은 배경은 원래 관측값이 없는 시점입니다. 각 방법의 계산 가능한 시점 수를 표시합니다. 계산값이 없으면 그 이유를 그림 안에 적습니다.
 - `before_after_gateway_...png`: 단위 표기를 바꾸지 않은 짧은 구간의 채널별 계산 예시입니다.
 - `input_and_smoothing_summary.png`: 왼쪽은 품질 기준에 따라 남는 입력 수, 오른쪽은 같은 관측 쌍의 변화량입니다.
 - `synthetic_before_after.png`: 정답을 아는 가상 신호에서 처리의 장단점을 확인한 보조 그림입니다.

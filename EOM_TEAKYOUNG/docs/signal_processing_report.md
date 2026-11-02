@@ -86,8 +86,8 @@ raw·MA3가 없는 칸은 배열 저장을 위해 scaling 후 숫자 0을 넣고
 
 ## 8. 그림 읽는 방법
 
-- `before_after_motion_motion_index_change.png`: 변화가 큰 학습 구간입니다. 왼쪽 원래 값과 오른쪽 MA3·MA5·median3를 같은 축에서 비교합니다.
-- `before_after_motion_motion_index_missing.png`: 결측이 있는 구간입니다. 붉은 배경은 원래 관측값이 없는 시점입니다. 평균을 계산하지 못한 자리가 더 늘어날 수 있습니다.
+- `before_after_motion_motion_index_change.png`: 변화가 큰 학습 구간 중 최대 30개 시점을 확대합니다. MA3·MA5·이동 중앙값을 각각 한 행에 배치하고 왼쪽 처리 전과 오른쪽 처리 후를 같은 축에서 비교합니다. 필터는 전체 구간에서 계산한 값을 그대로 표시합니다.
+- `before_after_motion_motion_index_missing.png`: 결측이 있는 구간입니다. 붉은 배경은 원래 관측값이 없는 시점입니다. 각 방법의 계산 가능한 시점 수를 표시합니다. 계산값이 없으면 그 이유를 그림 안에 적습니다.
 - `before_after_gateway_...png`: 단위 표기를 바꾸지 않은 짧은 구간의 채널별 계산 예시입니다.
 - `input_and_smoothing_summary.png`: 왼쪽은 품질 기준에 따라 남는 입력 수, 오른쪽은 같은 관측 쌍의 변화량입니다.
 - `synthetic_before_after.png`: 정답을 아는 가상 신호에서 처리의 장단점을 확인한 보조 그림입니다.

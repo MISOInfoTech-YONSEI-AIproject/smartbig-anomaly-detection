@@ -9,12 +9,32 @@ import pandas as pd
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+from matplotlib import font_manager
 from scipy.signal import welch, lombscargle
 
 SPLITS = ['train', 'validation', 'test']
 METHODS = ['raw', 'ma3', 'ma5', 'median3']
 FEATURES = ['raw_scaled', 'ma3_scaled', 'raw_missing', 'ma3_missing',
             'age_since_observation_scaled', 'history_available']
+
+
+def configure_plot_style():
+    """Windows와 Colab의 한글 글꼴을 등록한다. 글꼴 파일은 공유본에 복사하지 않는다."""
+    for path in [Path('C:/Windows/Fonts/malgun.ttf'),
+                 Path('/usr/share/fonts/truetype/nanum/NanumGothic.ttf')]:
+        if path.exists():
+            font_manager.fontManager.addfont(str(path))
+            family=font_manager.FontProperties(fname=str(path)).get_name()
+            break
+    else:
+        available={f.name for f in font_manager.fontManager.ttflist}
+        family=next((n for n in ['Malgun Gothic','NanumGothic','Noto Sans CJK KR','AppleGothic'] if n in available),None)
+        if family is None:
+            raise RuntimeError('한글 글꼴이 필요합니다. Colab은 첫 설치 셀에서 fonts-nanum을 설치하세요.')
+    plt.rcParams.update({'font.family':family,'axes.unicode_minus':False,'font.size':12,
+                         'axes.titlesize':14,'axes.labelsize':12,'legend.fontsize':10,
+                         'axes.spines.top':False,'axes.spines.right':False,
+                         'figure.facecolor':'white','axes.facecolor':'white'})
 
 
 def digest(path):
@@ -123,6 +143,7 @@ def comparison_metrics(signals):
 
 
 def cycle_diagnostics(signals, out):
+    configure_plot_style()
     rows = []
     # 학습 표의 가장 긴 완전 관측 구간만 사용. 단위별로 분리한다.
     for (sensor, channel, unit), d in signals.loc[signals.split.eq('train')].groupby(['sensor', 'channel', 'unit_token']):
@@ -145,9 +166,9 @@ def cycle_diagnostics(signals, out):
             row.update(status='exploratory_candidate_not_confirmed_cycle', dominant_period_minutes=float(periods[peak]),
                        autocorrelation_lag=lag, autocorrelation_value=float(acf[lag-1]))
             fig, axes = plt.subplots(1, 2, figsize=(11, 3.6))
-            axes[0].plot(periods, power[valid]); axes[0].set(xlabel='Period (minutes)', ylabel='Power spectral density', title='Longest complete training run')
-            axes[1].plot(np.arange(1, len(acf)+1), acf); axes[1].set(xlabel='Lag (minutes)', ylabel='Autocorrelation', title='Exploratory repetition check')
-            fig.suptitle(f'{sensor} / {channel} / separate unit group — candidate only')
+            axes[0].plot(periods, power[valid]); axes[0].set(xlabel='반복 주기 후보 (분)', ylabel='파워 스펙트럼 밀도', title='학습 자료의 최장 연속 관측 구간')
+            axes[1].plot(np.arange(1, len(acf)+1), acf); axes[1].set(xlabel='시간 간격 (분)', ylabel='자기상관', title='반복성 탐색 · 주기 확정 아님')
+            fig.suptitle(f'{sensor} / {channel} · 단위 표기별 탐색 결과')
             fig.tight_layout(); fig.savefig(out/'figures'/f'cycle_{sensor}_{channel}_{len(rows)}.png', dpi=140); plt.close(fig)
         elif sensor=='motion':
             # 결측을 채워 FFT에 넣지 않고, 실제 관측 시각으로 보조 분석한다.
@@ -161,8 +182,8 @@ def cycle_diagnostics(signals, out):
                 row.update(status='lomb_scargle_candidate_not_confirmed_cycle',dominant_period_minutes=float(periods[peak]),
                            lomb_observed_points=len(t),lomb_span_minutes=float(t[-1]/60),normalized_peak_power=float(power[peak]))
                 fig,ax=plt.subplots(figsize=(8,3.5))
-                ax.plot(periods,power); ax.set(xlabel='Candidate period (minutes)',ylabel='Normalized Lomb-Scargle power',
-                    title='Observed training timestamps only — no confirmed cycle')
+                ax.plot(periods,power); ax.set(xlabel='반복 주기 후보 (분)',ylabel='정규화된 Lomb–Scargle 파워',
+                    title='실제 관측 시각으로 반복성 탐색 · 확정된 주기 아님')
                 ax.grid(alpha=.2); fig.tight_layout();fig.savefig(out/'figures/cycle_motion_exploratory.png',dpi=150);plt.close(fig)
         rows.append(row)
     return pd.DataFrame(rows)
@@ -230,6 +251,7 @@ def build_sequences(signals, cfg, out):
 
 
 def plot_examples(signals, out):
+    configure_plot_style()
     selections = []
     for (sensor, channel), d in signals.loc[signals.split.eq('train')].groupby(['sensor', 'channel']):
         minimum=20 if sensor=='motion' else 6
@@ -248,23 +270,42 @@ def plot_examples(signals, out):
                     continue
                 chosen = max(missing_options, key=lambda g: g.raw.isna().sum())
                 pos = int(np.flatnonzero(chosen.raw.isna())[0])
-            a = max(0, min(pos-20, len(chosen)-60))
-            g = chosen.iloc[a:a+90].reset_index(drop=True)
+            # 한 그림에서 읽을 양을 줄인다. 필터는 전체 구간에서 계산된 저장값을 그대로 쓴다.
+            a = max(0, min(pos-10, len(chosen)-30))
+            g = chosen.iloc[a:a+30].reset_index(drop=True)
             x = (g.timestamp-g.timestamp.iloc[0]).dt.total_seconds()/60
-            fig, axes = plt.subplots(1, 2, figsize=(13, 4), sharex=True, sharey=True)
-            axes[0].plot(x, g.raw, '.-', color='#4676a9', ms=4, lw=1, label='Observed')
-            axes[1].plot(x, g.raw, '.-', color='0.75', ms=3, lw=.8, label='Observed reference')
-            for name, color in [('ma3','#e48832'),('ma5','#52a47d'),('median3','#9867b2')]:
-                axes[1].plot(x, g[name], '.-', lw=1.1, ms=3, label=name, color=color)
-            for ax in axes:
-                for t in x[g.raw.isna()]:
-                    ax.axvspan(t-.4, t+.4, color='#e5a5a5', alpha=.3)
-                ax.grid(alpha=.2); ax.set_xlabel('Minutes from start'); ax.legend(fontsize=8)
-            axes[0].set_title('Before: aligned observations'); axes[1].set_title('After: causal smoothing candidates')
-            axes[0].set_ylabel(f'{channel} (source unit unconfirmed)')
-            fig.suptitle(f'{sensor} / {channel} / {case} example — same time and value scales')
-            fig.tight_layout(); name=f'before_after_{sensor}_{channel}_{case}.png'
-            fig.savefig(out/'figures'/name,dpi=150); plt.close(fig)
+            fig, axes = plt.subplots(3, 2, figsize=(14, 10.2), sharex=True, sharey=True)
+            methods=[('ma3','3개 관측 이동평균 (MA3)','#d66b13'),
+                     ('ma5','5개 관측 이동평균 (MA5)','#16816c'),
+                     ('median3','3개 관측 이동 중앙값','#7752a2')]
+            for row,(method,label,color) in enumerate(methods):
+                left,right=axes[row]
+                left.plot(x,g.raw,'o-',color='#2166a5',ms=4.5,lw=1.8,label='원래 관측값',zorder=3)
+                right.plot(x,g.raw,'o--',color='#9ba7b4',alpha=.65,ms=3,lw=1,label='원래 값 · 비교 기준',zorder=2)
+                right.plot(x,g[method],'o-',color=color,ms=5,lw=2.6,label=label,zorder=4)
+                count=int(g[method].notna().sum())
+                left.set_title(f'처리 전 · 원래 관측값',loc='left',pad=12)
+                right.set_title(f'처리 후 · {label}  |  계산 {count}/{len(g)}개',loc='left',pad=12)
+                if count==0:
+                    right.text(.5,.54,'연속 관측 부족으로 계산값 없음',transform=right.transAxes,
+                               ha='center',va='center',fontsize=12,color='#77502b',
+                               bbox=dict(facecolor='white',edgecolor='#d9dfe6',alpha=.95,pad=8))
+                for ax in [left,right]:
+                    for t in x[g.raw.isna()]:ax.axvspan(t-.4,t+.4,color='#e6b7ba',alpha=.32,zorder=0)
+                    ax.grid(axis='y',color='#dfe5ec',lw=.8)
+                    ax.set_axisbelow(True);ax.tick_params(labelbottom=True)
+                    ax.set_xlim(float(x.min())-.35,float(x.max())+.35)
+                    ax.legend(loc='upper right',framealpha=.94,edgecolor='#e3e8ee')
+                left.set_ylabel('관측값')
+            for ax in axes[-1]:ax.set_xlabel('표시 구간 시작 후 경과 시간 (분)')
+            case_label='급격한 변화가 있는 사례' if case=='change' else '결측이 있는 사례'
+            fig.suptitle(f'{sensor} · {channel}  |  신호처리 전후 비교',fontsize=19,fontweight='bold',y=.985)
+            fig.text(.5,.947,f'{case_label} · 최대 30개 시점 확대 · 모든 그림의 시간축과 세로축 동일',ha='center',fontsize=12,color='#475569')
+            fig.text(.06,.032,'붉은 배경: 원래 관측값 없음  |  선이 끊긴 곳: 결측 또는 필터 계산 불가',fontsize=11,color='#475569')
+            fig.text(.06,.009,'현재와 과거만 사용 · 측정 단위 미확정 · 부드러운 정도가 실제 노이즈 제거 정확도를 뜻하지 않음',fontsize=10,color='#64748b')
+            fig.subplots_adjust(top=.89,bottom=.10,left=.075,right=.985,hspace=.46,wspace=.12)
+            name=f'before_after_{sensor}_{channel}_{case}.png'
+            fig.savefig(out/'figures'/name,dpi=165); plt.close(fig)
             selections.append({'figure':name, 'session_id':chosen.session_id.iloc[0], 'start':str(g.timestamp.iloc[0]), 'end':str(g.timestamp.iloc[-1])})
     pd.DataFrame(selections).to_csv(out/'private/figure_selection.csv', index=False)
 
@@ -281,14 +322,22 @@ def synthetic_benchmark(out, seed):
     common = d[METHODS].notna().all(axis=1).to_numpy()
     metrics = [{'method':m, 'mae_to_known_synthetic_truth':float(np.abs(d.loc[common,m]-truth[common]).mean()),
                 'value_at_step_start':float(d.loc[150,m]), 'truth_at_step_start':float(truth[150])} for m in METHODS]
-    fig, axes = plt.subplots(1,2,figsize=(12,3.8),sharey=True)
-    axes[0].plot(t, noisy,lw=.8,label='Synthetic noisy input'); axes[0].plot(t,truth,lw=1.5,label='Known truth')
-    for m in ['ma3','ma5','median3']:axes[1].plot(t,d[m],lw=1,label=m)
-    axes[1].plot(t,truth,'k--',label='Known truth')
-    for ax in axes:ax.set_xlabel('Synthetic minute'); ax.legend(fontsize=8); ax.grid(alpha=.2)
-    axes[0].set_title('Before'); axes[1].set_title('After — smoothing also changes step response')
-    fig.suptitle('Synthetic benchmark only; not patient measurements'); fig.tight_layout()
-    fig.savefig(out/'figures/synthetic_before_after.png',dpi=150); plt.close(fig)
+    configure_plot_style()
+    fig, axes = plt.subplots(2,2,figsize=(13,7.5),sharey=True)
+    colors={'ma3':'#d66b13','ma5':'#16816c','median3':'#7752a2'}
+    labels={'ma3':'이동평균 MA3','ma5':'이동평균 MA5','median3':'이동 중앙값'}
+    for row,(start,stop,title) in enumerate([(0,360,'전체 흐름'),(140,190,'급변 구간 확대')]):
+        use=(t>=start)&(t<stop)
+        axes[row,0].plot(t[use],noisy[use],lw=1,color='#2166a5',label='노이즈를 더한 값')
+        axes[row,0].plot(t[use],truth[use],'k--',lw=1.8,label='알고 있는 정답')
+        for m in ['ma3','ma5','median3']:axes[row,1].plot(t[use],d.loc[use,m],lw=1.6,label=labels[m],color=colors[m])
+        axes[row,1].plot(t[use],truth[use],'k--',lw=1.8,label='알고 있는 정답')
+        axes[row,0].set_title(f'처리 전 · {title}',loc='left');axes[row,1].set_title(f'처리 후 · {title}',loc='left')
+        for ax in axes[row]:ax.set_xlabel('가상 시간 (분)');ax.set_ylabel('신호값');ax.legend(fontsize=9);ax.grid(axis='y',alpha=.2)
+    fig.suptitle('가상 신호 비교 · 급격한 변화가 약해지거나 늦어지는지 확인',fontsize=17,fontweight='bold')
+    fig.text(.5,.015,'정답을 알고 만든 보조 실험이며 실제 환자 측정값이 아닙니다.',ha='center',color='#64748b',fontsize=11)
+    fig.tight_layout(rect=(0,.04,1,.94))
+    fig.savefig(out/'figures/synthetic_before_after.png',dpi=165); plt.close(fig)
     return pd.DataFrame(metrics)
 
 
