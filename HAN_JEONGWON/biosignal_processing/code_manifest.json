@@ -1,0 +1,37 @@
+[
+  {
+    "path": ".gitignore",
+    "bytes": 94,
+    "sha256": "13c537d0b20ae0f40a80af92c43c875f523ee5a976d4b275bc98940c75d17ab4"
+  },
+  {
+    "path": "config.json",
+    "bytes": 587,
+    "sha256": "9ee487e8bcf528c7c9e21400babe650a08b5a3eec075127f1d01817b02ec98ad"
+  },
+  {
+    "path": "plot_examples.ps1",
+    "bytes": 3159,
+    "sha256": "15f916a7f9643be77df64ac1d9932e6273adf35ca47db3c7cd9ddf9d18b75869"
+  },
+  {
+    "path": "process_signals.py",
+    "bytes": 10273,
+    "sha256": "9b16f0e92c36228871d3b2503ced0eabc613a18be1de3d9bc16a4de0591fc889"
+  },
+  {
+    "path": "README.md",
+    "bytes": 2301,
+    "sha256": "6c7ee90a1f35b92eaf5b493e35367311a9f226974d2eb5c75f3b9548b3a16259"
+  },
+  {
+    "path": "requirements.txt",
+    "bytes": 28,
+    "sha256": "03f37afc66ef819589adc190f2fd0db3ee7f8a861b72631c402d3f61917e9591"
+  },
+  {
+    "path": "test_signals.py",
+    "bytes": 3285,
+    "sha256": "ea3ceda30c6064feb288380827fa44c728575653dfb9b91fab39b55fca50ad89"
+  }
+]

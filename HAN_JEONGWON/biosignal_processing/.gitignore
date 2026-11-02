@@ -1,0 +1,9 @@
+results_private/
+signals/
+features/
+examples/
+quality/
+__pycache__/
+*.pyc
+*.zip
+.env
