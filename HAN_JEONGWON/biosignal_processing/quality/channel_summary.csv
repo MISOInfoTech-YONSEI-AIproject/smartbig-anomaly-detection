@@ -1,0 +1,5 @@
+﻿channel,input_rows,valid_rows,filtered_rows,spike_candidate_rows,flatline_candidate_rows,feature_rows,quality_eligible_windows
+gateway_channel_1,180000,144116,91771,3065,6,14307,9162
+gateway_channel_2,180000,100876,7418,23,0,48645,78
+gateway_channel_3,180000,144116,91771,1848,836,14307,9162
+motion,180000,163783,134048,8814,29,12909,9874

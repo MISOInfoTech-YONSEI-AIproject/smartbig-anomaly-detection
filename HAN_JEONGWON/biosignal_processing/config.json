@@ -1,0 +1,14 @@
+{
+  "sample_interval_seconds": 60,
+  "trailing_median_samples": 3,
+  "ewma_alpha": 0.3,
+  "past_baseline_samples": 5,
+  "past_spike_iqr_multiplier": 3.0,
+  "flatline_samples": 5,
+  "flatline_tolerance": 1e-9,
+  "feature_window_minutes": 15,
+  "minimum_valid_samples": 10,
+  "accepted_gateway_quality": ["GOOD", "FAIR"],
+  "channel_meanings": {"value_1": null, "value_2": null, "value_3": null},
+  "notes": "User reports heart/respiration data; exact channel-to-measure mapping and units remain unconfirmed. All thresholds are exploratory processing settings, not clinical thresholds."
+}

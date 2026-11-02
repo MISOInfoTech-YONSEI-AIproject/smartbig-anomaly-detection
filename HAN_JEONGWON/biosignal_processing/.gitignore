@@ -1,0 +1,8 @@
+results_private/
+signals/
+features/
+examples/*.csv
+__pycache__/
+*.pyc
+*.zip
+.env

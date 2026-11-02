@@ -2,6 +2,25 @@
 
 원본 센서·장비 데이터 5개를 읽어 **형식 통일 → 결측·중복·충돌 처리 → 환자·시각 통합 → 15분 특징 생성 → 시간순 학습 입력 준비**를 수행했습니다. 이 폴더에는 구현 코드, 처리 기준, 단계별 결과, 데이터 명세와 검증 기록을 정리했습니다.
 
+
+## 생체신호 관련 시계열 신호처리 추가
+
+심박·호흡 관련 자료라는 사용자 설명을 반영하여 채널별 신호처리 경로를 추가했습니다. 기존 원본 보존형 전처리 이후, 별도 결과에서 후향 중앙값·EWMA 추세·변화량·잔차·급변/평탄 후보와 15분 특징을 생성합니다. 결측·품질·장비·단위·시간 단절 경계에서는 상태를 초기화합니다.
+
+현재 자료는 1분 간격 수치 기록이므로 분 단위 변화·추세를 처리한 결과입니다. 채널별 심박/호흡 대응과 단위는 미확정이며 ECG/PPG/호흡 파형 처리나 HRV 분석을 완료한 것은 아닙니다. 급변 후보와 필터 결과도 임상 판정값이 아닙니다.
+
+| 추가 자료 | 위치 |
+|---|---|
+| 처리 방법·선택 이유·재실행 | [신호처리 안내](biosignal_processing/README.md) |
+| 채널별 결과와 실제 그래프 | [실행 결과](biosignal_processing/RESULTS.md) |
+| 구현·검증 코드 | [process_signals.py](biosignal_processing/process_signals.py), [test_signals.py](biosignal_processing/test_signals.py) |
+| 신호처리 설정 | [config.json](biosignal_processing/config.json) |
+| 실행 집계와 검사 | [summary.json](biosignal_processing/quality/summary.json), [테스트 기록](biosignal_processing/quality/test_results.txt) |
+
+![실제 연속 구간의 신호처리 예시](biosignal_processing/examples/signal_processing.png)
+
+원본은 별도로 보존하며, 이 그래프는 실제 유효 연속 구간에서 원본과 처리값을 함께 보여줍니다. 환자별 신호·특징 CSV는 개인 환경의 실행 결과로 생성하며 저장소에 포함하지 않았습니다.
+
 ## 자료 구성
 
 | 자료 | 클릭해서 확인 |

@@ -85,11 +85,6 @@
     "sha256": "333e2fa393d0431eaa50f2f313843c20373236eb3134e4cb905d85ab78461e41"
   },
   {
-    "path": "README.md",
-    "bytes": 7492,
-    "sha256": "08a61a03380051967d275ab62e263dc3dc43fe9ec225058a441300ecadbf3969"
-  },
-  {
     "path": "requirements.txt",
     "bytes": 45,
     "sha256": "ae25404fa22b550d50d2cacf47bfeb0d4efc51ad182aef18eede2e184fea7d21"
@@ -128,5 +123,75 @@
     "path": "visualization/render_results.ps1",
     "bytes": 3284,
     "sha256": "5c3843db074e26bd755e8f07ef984f72b4e032947672f4fb2dfc4ca4e515f191"
+  },
+  {
+    "path": "README.md",
+    "bytes": 9225,
+    "sha256": "0b6b91d85a0a589358262f6ced423dd5634d2194e32529d5e68216248b97f022"
+  },
+  {
+    "path": "biosignal_processing/.gitignore",
+    "bytes": 89,
+    "sha256": "a54ea243ebc2b5cc4f223b9df995c536b9aec04ac443ad752ef58767fe3a27ef"
+  },
+  {
+    "path": "biosignal_processing/code_manifest.json",
+    "bytes": 1916,
+    "sha256": "eef45f289f7a014e95c34ec0f114aefe08390133dc8879bf5d254841a20c7e2f"
+  },
+  {
+    "path": "biosignal_processing/config.json",
+    "bytes": 587,
+    "sha256": "9ee487e8bcf528c7c9e21400babe650a08b5a3eec075127f1d01817b02ec98ad"
+  },
+  {
+    "path": "biosignal_processing/examples/signal_processing.png",
+    "bytes": 103992,
+    "sha256": "294c139e8c90b60198f9a1fea82922b32063632be83e32884fb7131d5534a8cc"
+  },
+  {
+    "path": "biosignal_processing/plot_examples.ps1",
+    "bytes": 3159,
+    "sha256": "15f916a7f9643be77df64ac1d9932e6273adf35ca47db3c7cd9ddf9d18b75869"
+  },
+  {
+    "path": "biosignal_processing/process_signals.py",
+    "bytes": 10273,
+    "sha256": "9b16f0e92c36228871d3b2503ced0eabc613a18be1de3d9bc16a4de0591fc889"
+  },
+  {
+    "path": "biosignal_processing/quality/channel_summary.csv",
+    "bytes": 347,
+    "sha256": "0ad5f65193db1636861b94d4c9c1c617d76adbaabd67d277a5d75fe81702a028"
+  },
+  {
+    "path": "biosignal_processing/quality/summary.json",
+    "bytes": 3480,
+    "sha256": "39c9fe6292a3a6cf4cca774093f62f4f829fbed747a7c33d7810ee9a8705d059"
+  },
+  {
+    "path": "biosignal_processing/quality/test_results.txt",
+    "bytes": 1149,
+    "sha256": "51b5bf8b2b4fa93d48ed35441bac80f36b078837404eb5f5ee9b2494db196c0a"
+  },
+  {
+    "path": "biosignal_processing/README.md",
+    "bytes": 10601,
+    "sha256": "7477f3289cf7a692cfe5f72dc394a528806de463dc82ee6d299a83e8310a9451"
+  },
+  {
+    "path": "biosignal_processing/requirements.txt",
+    "bytes": 28,
+    "sha256": "03f37afc66ef819589adc190f2fd0db3ee7f8a861b72631c402d3f61917e9591"
+  },
+  {
+    "path": "biosignal_processing/RESULTS.md",
+    "bytes": 3003,
+    "sha256": "3bdda8d0becfb2808f79e7f6167666bad4c76149acc02f2c7ff4d8420584ea58"
+  },
+  {
+    "path": "biosignal_processing/test_signals.py",
+    "bytes": 3285,
+    "sha256": "ea3ceda30c6064feb288380827fa44c728575653dfb9b91fab39b55fca50ad89"
   }
 ]

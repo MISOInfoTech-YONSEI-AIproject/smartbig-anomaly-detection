@@ -1,0 +1,105 @@
+{
+  "source_sha256": "d9a189dfe2fa07dccec24f85fbdf7a1dae7bedd85dde8788ba47df77628a0f6d",
+  "source_rows": 180000,
+  "patients": 1000,
+  "interval_counts_seconds": {
+    "60.0": 179000
+  },
+  "sampling_hz_observed": 0.016666666666666666,
+  "nyquist_hz_if_uniform": 0.008333333333333333,
+  "channel_meanings_confirmed": false,
+  "channels": {
+    "gateway_channel_1": {
+      "input_rows": 180000,
+      "valid_rows": 144116,
+      "filtered_rows": 91771,
+      "spike_candidate_rows": 3065,
+      "flatline_candidate_rows": 6,
+      "feature_rows": 14307,
+      "quality_eligible_windows": 9162,
+      "status_counts": {
+        "processed": 91771,
+        "filter_warmup": 52345,
+        "quality_rejected": 19378,
+        "missing": 15074,
+        "conflict": 1432
+      }
+    },
+    "gateway_channel_2": {
+      "input_rows": 180000,
+      "valid_rows": 100876,
+      "filtered_rows": 7418,
+      "spike_candidate_rows": 23,
+      "flatline_candidate_rows": 0,
+      "feature_rows": 48645,
+      "quality_eligible_windows": 78,
+      "status_counts": {
+        "filter_warmup": 93458,
+        "unit_unconfirmed": 43240,
+        "quality_rejected": 19378,
+        "missing": 15074,
+        "processed": 7418,
+        "conflict": 1432
+      }
+    },
+    "gateway_channel_3": {
+      "input_rows": 180000,
+      "valid_rows": 144116,
+      "filtered_rows": 91771,
+      "spike_candidate_rows": 1848,
+      "flatline_candidate_rows": 836,
+      "feature_rows": 14307,
+      "quality_eligible_windows": 9162,
+      "status_counts": {
+        "processed": 91771,
+        "filter_warmup": 52345,
+        "quality_rejected": 19378,
+        "missing": 15074,
+        "conflict": 1432
+      }
+    },
+    "motion": {
+      "input_rows": 180000,
+      "valid_rows": 163783,
+      "filtered_rows": 134048,
+      "spike_candidate_rows": 8814,
+      "flatline_candidate_rows": 29,
+      "feature_rows": 12909,
+      "quality_eligible_windows": 9874,
+      "status_counts": {
+        "processed": 134048,
+        "filter_warmup": 29735,
+        "missing": 14711,
+        "conflict": 1506
+      }
+    }
+  },
+  "checks": {
+    "timestamps_monotone_per_patient": true,
+    "gateway_channel_1_rows_preserved": true,
+    "gateway_channel_1_raw_values_preserved": true,
+    "gateway_channel_1_invalid_output_missing": true,
+    "gateway_channel_1_no_future_in_windows": true,
+    "gateway_channel_1_no_cross_gap_difference": true,
+    "gateway_channel_1_no_output_before_warmup": true,
+    "gateway_channel_2_rows_preserved": true,
+    "gateway_channel_2_raw_values_preserved": true,
+    "gateway_channel_2_invalid_output_missing": true,
+    "gateway_channel_2_no_future_in_windows": true,
+    "gateway_channel_2_no_cross_gap_difference": true,
+    "gateway_channel_2_no_output_before_warmup": true,
+    "gateway_channel_3_rows_preserved": true,
+    "gateway_channel_3_raw_values_preserved": true,
+    "gateway_channel_3_invalid_output_missing": true,
+    "gateway_channel_3_no_future_in_windows": true,
+    "gateway_channel_3_no_cross_gap_difference": true,
+    "gateway_channel_3_no_output_before_warmup": true,
+    "motion_rows_preserved": true,
+    "motion_raw_values_preserved": true,
+    "motion_invalid_output_missing": true,
+    "motion_no_future_in_windows": true,
+    "motion_no_cross_gap_difference": true,
+    "motion_no_output_before_warmup": true,
+    "source_unchanged": true
+  }
+}
