@@ -111,7 +111,7 @@ time_mask = batch['time_mask']
 
 ```python
 from signal_processing_v3.load_inputs import load_inputs
-batch = load_inputs('results_private/model_input/train.npz', profile='compact')
+batch = load_inputs('signal_processing_v3/results_private/model_input/train.npz', profile='compact')
 # raw_minimal: 3특징, compact: 8특징, train_nonconstant: 이번 입력은 26특징, full: 28특징
 # sequence_input은 선택한 값과 마스크를 합치므로 마지막 차원은 특징 수의 두 배
 ```
@@ -123,7 +123,7 @@ batch = load_inputs('results_private/model_input/train.npz', profile='compact')
 ```python
 import pandas as pd
 from signal_processing_v3.quality_audit import require_patient_disjoint
-metadata = pd.read_csv('results_private/model_input/window_metadata.csv.gz')
+metadata = pd.read_csv('signal_processing_v3/results_private/model_input/window_metadata.csv.gz')
 require_patient_disjoint(metadata)  # 새 환자 평가 전용: 현재 시간 분할에서는 의도적으로 오류
 ```
 
