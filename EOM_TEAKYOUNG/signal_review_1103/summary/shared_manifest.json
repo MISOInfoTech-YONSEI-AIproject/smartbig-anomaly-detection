@@ -1,0 +1,92 @@
+{
+  "files": [
+    {
+      "path": "EOM_TEAKYOUNG/README.md",
+      "bytes": 5349,
+      "sha256": "8409466e6d7a52e31a635c1b896c472d34fb5aa8d77e9934057acb74500b5f9b"
+    },
+    {
+      "path": "EOM_TEAKYOUNG/README_previous_20261102.md",
+      "bytes": 10834,
+      "sha256": "24638eca6702640709d242830cbc2cc19e031fcce01d4b3d1992cac87330769b"
+    },
+    {
+      "path": "EOM_TEAKYOUNG/signal_review_1103/figures/filter_comparison.png",
+      "bytes": 633100,
+      "sha256": "c370ad14930554db51b524d251759bf07dd2a106c14873820b0df6ed9d37179e"
+    },
+    {
+      "path": "EOM_TEAKYOUNG/signal_review_1103/figures/ma_period_exploration.png",
+      "bytes": 671093,
+      "sha256": "401697a234bcd6515573ffb729abcc880ca6491b509e6140cd6e7f4eb17e56bd"
+    },
+    {
+      "path": "EOM_TEAKYOUNG/signal_review_1103/figures/metric_comparison.png",
+      "bytes": 65732,
+      "sha256": "91d489fa640cea076ddde9b7137d9390dc0d50da288311f5352a7f8ab25c0d88"
+    },
+    {
+      "path": "EOM_TEAKYOUNG/signal_review_1103/figures/motion_stages.png",
+      "bytes": 455666,
+      "sha256": "2616bc243069063cd19223e8dc381170ad9a94c5b11be5438e9edf10357a09f3"
+    },
+    {
+      "path": "EOM_TEAKYOUNG/signal_review_1103/figures/sensor1_stages.png",
+      "bytes": 325774,
+      "sha256": "d6753c887e615571b2f8c3580341b7a7d1c52af957aca77a1a021b8e3066f303"
+    },
+    {
+      "path": "EOM_TEAKYOUNG/signal_review_1103/figures/sensor2_stages.png",
+      "bytes": 374654,
+      "sha256": "f5fae7f4dfea04577f9789c5da2f77ef2c34dddad98712e9b16f6b4afb201b15"
+    },
+    {
+      "path": "EOM_TEAKYOUNG/signal_review_1103/figures/sensor3_stages.png",
+      "bytes": 359422,
+      "sha256": "5982d0cf9a8bd597b507c10c5bf71623de223f97736640901bba94d7574a4c10"
+    },
+    {
+      "path": "EOM_TEAKYOUNG/signal_review_1103/HR_SignalProcessing_Review_Colab.ipynb",
+      "bytes": 211833,
+      "sha256": "67e451f77101c900f3ea66e9889f3a73231afb65374c4e00c2482d1b71d17f34"
+    },
+    {
+      "path": "EOM_TEAKYOUNG/signal_review_1103/README.md",
+      "bytes": 5685,
+      "sha256": "9339434e20c136036bbead8ccb54fc7eef723ae286daf76de810ee265a3ec9d3"
+    },
+    {
+      "path": "EOM_TEAKYOUNG/signal_review_1103/RESULTS.md",
+      "bytes": 4720,
+      "sha256": "83ae740ad4ee96b785f2d1ca4a905cc6023e44d21a749160459a0190397be037"
+    },
+    {
+      "path": "EOM_TEAKYOUNG/signal_review_1103/review_steps.py",
+      "bytes": 24954,
+      "sha256": "64718d9e78c24eab47b46a8903ec1c15358ddcdf0f1bd897610e6903b9a13e89"
+    },
+    {
+      "path": "EOM_TEAKYOUNG/signal_review_1103/summary/filter_metrics.csv",
+      "bytes": 3556,
+      "sha256": "8cbcff006f36eb363db4cf2fc56d805e78d8fa47b6b8f34d166951b770358f0f"
+    },
+    {
+      "path": "EOM_TEAKYOUNG/signal_review_1103/summary/period_summary.csv",
+      "bytes": 359,
+      "sha256": "bdbb3792645ce9642e6b16a091a0323d7b2e3d5eeebc9b82c2d5ed549df8e708"
+    },
+    {
+      "path": "EOM_TEAKYOUNG/signal_review_1103/summary/stage_counts.csv",
+      "bytes": 448,
+      "sha256": "c6afc79334ca1c0c738a0eb40edf118aae6d38cb975caa90522d240db47f0a4c"
+    },
+    {
+      "path": "EOM_TEAKYOUNG/signal_review_1103/summary/validation.json",
+      "bytes": 1635,
+      "sha256": "99d4eab65b5a76937f001687ae560b6b231a1772e23a93d6cee487d9456e1448"
+    }
+  ],
+  "notebook_unchanged": true,
+  "aggregate_csv_headers_checked": true,
+  "readme_links_checked": true
+}
