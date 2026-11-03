@@ -1,0 +1,13 @@
+﻿channel,window_minutes,eligible_segments,candidate_segments,stable_segments,eligible_patients
+sensor1,3,1106,6,0,657
+sensor1,5,155,1,0,147
+sensor1,9,5,0,0,5
+sensor2,3,1110,3,0,658
+sensor2,5,155,0,0,147
+sensor2,9,5,0,0,5
+sensor3,3,1110,7,0,658
+sensor3,5,155,1,0,147
+sensor3,9,5,0,0,5
+motion,3,1136,6,0,664
+motion,5,157,1,0,149
+motion,9,5,0,0,5

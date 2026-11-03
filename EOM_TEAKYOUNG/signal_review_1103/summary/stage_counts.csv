@@ -1,0 +1,5 @@
+﻿channel,total_points,raw_observed,clean_observed,quality_or_domain_excluded,clean_excluded_by_presence,dsp_observed_before_interpolation,dsp_available,interpolated,observed_value_changed
+sensor1,179460,164684,153754,10930,46427,107327,119962,12635,4899
+sensor2,179460,164684,154939,9745,46797,108142,120235,12093,5759
+sensor3,179460,164684,154939,9745,46797,108142,120235,12093,3009
+motion,179460,164684,164684,0,49705,114979,122379,7400,0
