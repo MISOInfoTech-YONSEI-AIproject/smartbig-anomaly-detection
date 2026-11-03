@@ -18,7 +18,31 @@ def verify(root):
             a=merge[col+'_kept'].to_numpy(float);b=merge[col+'_source'].to_numpy(float)
             check(name+'_'+col+'_raw_unchanged',np.allclose(a,b,rtol=0,atol=0,equal_nan=True))
             check(name+'_'+col+'_observed_zeros_preserved',np.array_equal(a==0,b==0))
-        check(name+'_conflict_channels_masked',aligned.loc[aligned.conflict,cols].isna().all().all())
+        # Independently recompute unanimous values from all original candidates,
+        # including missing-vs-present conflicts. Never trust only saved flags.
+        keys=['환자번호'] if name=='motion' else ['c02','c03']
+        time='측정일시' if name=='motion' else 'c04'
+        seq='NO' if name=='motion' else 'c01'
+        payload=[c for c in orig if not c.startswith('_') and c!=seq]
+        orig['_bin']=pd.to_datetime(orig[time]).dt.ceil('60s')
+        aligned['_bin']=pd.to_datetime(aligned.time)
+        groups=orig.groupby(keys+['_bin'],dropna=False)
+        a=aligned.loc[aligned.record_present].set_index(keys+['_bin'])
+        timing=groups[time].nunique(dropna=False).reindex(a.index).gt(1)
+        policy=json.loads((root/'config_used.json').read_text()).get('duplicate_policy','row_mask')
+        for col in [c for c in payload if c not in keys+[time]]:
+            count=groups[col].nunique(dropna=False).reindex(a.index)
+            expected_mask=a.conflict if name=='gateway' or policy=='row_mask' else count.gt(1)|timing
+            check(name+'_'+col+'_mask_policy',np.array_equal(a['masked__'+col],expected_mask))
+            check(name+'_'+col+'_disagreement_flag',np.array_equal(a['conflict__'+col],count.gt(1)))
+            check(name+'_'+col+'_ambiguous_values_absent',a.loc[expected_mask,col].isna().all())
+            # min_count=1 retains missingness for unanimous-missing fields;
+            # comparison below only inspects unanimous nonmissing values.
+            consensus=groups[col].first().reindex(a.index)
+            expected=consensus.mask(expected_mask)
+            equal=(a[col].astype('string').fillna('<NA>')==expected.astype('string').fillna('<NA>')).all()
+            check(name+'_'+col+'_consensus_preserved',equal)
+        check(name+'_all_source_rows_in_provenance',len(pd.read_csv(root/f'audit/{name}_row_provenance.csv.gz'))==len(orig))
     m=pd.read_csv(root/'signals/motion_signals.csv.gz');m['time']=pd.to_datetime(m.time)
     meta=pd.read_csv(root/'model_input/window_metadata.csv.gz');meta['start']=pd.to_datetime(meta.start);meta['end']=pd.to_datetime(meta.end)
     scaler=json.loads((root/'model_input/scaler.json').read_text())

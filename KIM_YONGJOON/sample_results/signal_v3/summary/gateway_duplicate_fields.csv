@@ -1,0 +1,14 @@
+﻿table,field,reason,bins
+gateway,c05,conservative_whole_payload_policy,1165
+gateway,c05,values_disagree_including_missing,267
+gateway,c06,conservative_whole_payload_policy,906
+gateway,c06,values_disagree_including_missing,526
+gateway,c07,conservative_whole_payload_policy,622
+gateway,c07,values_disagree_including_missing,810
+gateway,c08,conservative_whole_payload_policy,1167
+gateway,c08,values_disagree_including_missing,265
+gateway,c09,conservative_whole_payload_policy,1204
+gateway,c09,values_disagree_including_missing,228
+gateway,c10,conservative_whole_payload_policy,1321
+gateway,c10,values_disagree_including_missing,111
+gateway,c11,conservative_whole_payload_policy,1432

@@ -9,5 +9,7 @@
   "validation_fraction": 0.15,
   "purge_minutes": 30,
   "reset_at_posture_change": true,
-  "seed": 20261030
+  "seed": 20261030,
+  "duplicate_policy": "field_mask",
+  "reject_conflicted_windows": false
 }

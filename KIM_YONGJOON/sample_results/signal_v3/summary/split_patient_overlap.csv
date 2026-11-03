@@ -1,0 +1,4 @@
+split_a,split_b,patients_a,patients_b,overlapping_patients
+train,validation,699,175,9
+train,test,699,147,0
+validation,test,175,147,12

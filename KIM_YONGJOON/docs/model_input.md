@@ -40,7 +40,7 @@ time_mask = batch['time_mask']
 
 ## 길이와 분할
 
-30개씩 겹치지 않게 나눕니다. 관측률 80% 이상, 연속 결측 최대 2개, 중복 충돌 없음 조건을 적용합니다. 마지막 15~29개 구간은 오른쪽 padding을 사용하며 15개 미만은 제외합니다. 전체 기간을 길이만 맞추려고 늘이거나 줄이지 않았습니다.
+30개씩 겹치지 않게 나눕니다. 관측률 80% 이상, 연속 결측 최대 2개, 충돌 항목 마스킹 조건을 적용합니다. 마지막 15~29개 구간은 오른쪽 padding을 사용하며 15개 미만은 제외합니다. 전체 기간을 길이만 맞추려고 늘이거나 줄이지 않았습니다.
 
 현재 분할은 전체 경과시간의 70/15/15 구간 및 30분 여유 구간입니다. 환자별 무작위 행 분할이 아니며, 실제 행/구간 비율은 다릅니다. 환자 겹침이 있을 수 있어 새 환자 일반화 평가는 별도 그룹 분할이 필요합니다. 목표가 미래 사건 예측으로 정해지면 예측 지평도 여유 구간과 라벨 연결 규칙에 반영해야 합니다.
 
@@ -104,3 +104,27 @@ time_mask = batch['time_mask']
 ### v2 검토 반영
 
 현재 보간은 관측값 가림 실험에서 0·국소 극값 복원 오차가 커 기본안에서 제외합니다. 향후 입력에는 보존한 관측값, 결측 여부, 유효 관측 이후 경과 시간, 창별 관측률을 우선 제안합니다. 과거 값 대체도 실제 결측 유형과 사건 구간을 포함해 따로 검증해야 합니다.
+
+## v3.1 중복 충돌과 비교용 특징 선택
+
+현재 입력은 학습 4,062 / 검증 936 / 시험 819구간입니다. 충돌 지점도 실제 시점이므로 `time_mask=True`이고, 불일치한 특징만 `feature_mask=False`입니다. `duplicate_conflict`는 1로 남습니다. 합의된 움직임 값은 그대로 쓰되 충돌을 가로지르는 MA/EMA는 만들지 않습니다.
+
+```python
+from signal_processing_v3.load_inputs import load_inputs
+batch = load_inputs('results_private/model_input/train.npz', profile='compact')
+# raw_minimal: 3특징, compact: 8특징, train_nonconstant: 이번 입력은 26특징, full: 28특징
+# sequence_input은 선택한 값과 마스크를 합치므로 마지막 차원은 특징 수의 두 배
+```
+
+`raw_minimal`은 움직임·관측 경과시간·충돌 표시, `compact`는 여기에 연속 관측 MA3·잔차·상태 변화·재실·이탈을 더합니다. `train_nonconstant`는 채택된 학습 입력에서 전부 결측이거나 항상 관측되는 상수 특징을 제외한 비교안입니다. 값이 일정해도 결측 마스크가 변하는 특징은 보존합니다. 이번에는 `posture_unmapped`, `record_present` 2개가 상수입니다. Hampel은 학습 실제 시점 121,800개 중 129개(0.106%)에서만 계산되어 기본적으로 유용하다고 단정하지 않습니다. 모든 원본 특징은 full과 품질 집계에 남습니다.
+
+비교안은 성능 순위가 아닙니다. 모델링 시 같은 분할·정답·평가 기준으로 비교할 예정이며, 특징 선정은 시험 점수로 조정하지 않습니다.
+
+```python
+import pandas as pd
+from signal_processing_v3.quality_audit import require_patient_disjoint
+metadata = pd.read_csv('results_private/model_input/window_metadata.csv.gz')
+require_patient_disjoint(metadata)  # 새 환자 평가 전용: 현재 시간 분할에서는 의도적으로 오류
+```
+
+현재 환자 중복은 학습–검증 9 / 학습–시험 0 / 검증–시험 12명입니다. 검사 함수는 중복을 차단할 뿐 재분할하지 않습니다. 새 환자 평가를 선택하면 환자별 분할 후 필터·정규화·구간 생성을 다시 수행해야 합니다. [환자 그룹 분할 근거](https://scikit-learn.org/stable/modules/cross_validation.html#cross-validation-iterators-for-grouped-data)

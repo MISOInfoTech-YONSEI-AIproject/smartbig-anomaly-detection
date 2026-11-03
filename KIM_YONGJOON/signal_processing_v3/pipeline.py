@@ -8,6 +8,7 @@ import argparse, hashlib, json, platform, sys
 from pathlib import Path
 import numpy as np
 import pandas as pd
+from conflicts import resolve_bins, field_audit
 from filters import filter_signal, trailing_hampel_flag, observation_age, max_missing_run, CAUSAL, OFFLINE
 
 HERE=Path(__file__).resolve().parent
@@ -26,7 +27,7 @@ def dump_json(path,data):
 def csv(d,path):base.save_csv(d,path)
 
 def align_table(d,name,cfg):
-    """Collapse only fully identical payloads; mask all conflicting bin payloads.
+    """Collapse identical payloads and mask conflicts according to explicit policy.
     ceil sends off-grid samples to the next grid time, never into the past.
     provenance stores every raw row, including exact duplicate repeats.
     """
@@ -35,14 +36,7 @@ def align_table(d,name,cfg):
     q=d.loc[valid].copy();q['_bin']=q[time].dt.ceil(f'{step}s')
     q['_delay']=(q['_bin']-q[time]).dt.total_seconds()
     payload=[c for c in d if not c.startswith('_') and c!=spec['seq']]
-    unique=q.drop_duplicates(payload).copy()
-    counts=q.groupby(keys+['_bin'],dropna=False).size().rename('source_rows')
-    versions=unique.groupby(keys+['_bin'],dropna=False).size().rename('versions')
-    one=unique.drop_duplicates(keys+['_bin']).set_index(keys+['_bin'])
-    one=one.join(counts).join(versions)
-    one['conflict']=one['versions'].gt(1)
-    maskcols=[c for c in payload if c not in keys+[time]]
-    one.loc[one['conflict'],maskcols]=pd.NA
+    one,unique=resolve_bins(q,payload,keys,time,name,cfg.get('duplicate_policy','row_mask'))
     one=one.reset_index()
     one['record_present']=True
     frames=[];summary=[]
@@ -54,7 +48,7 @@ def align_table(d,name,cfg):
         a.index.name='time';a=a.reset_index()
         for k,v in zip(keys,key):a[k]=v
         a['patient']=str(key[0]);a['stream_id']=name+':'+':'.join(map(str,key))
-        for c in ['conflict','record_present']:a[c]=a[c].astype('boolean').fillna(False).astype(bool)
+        for c in ['conflict','record_present','alignment_time_conflict']+[c for c in a if c.startswith(('conflict__','masked__'))]:a[c]=a[c].astype('boolean').fillna(False).astype(bool)
         for c in ['source_rows','versions']:a[c]=a[c].fillna(0).astype(int)
         a['inserted_time']=~a['record_present']
         for col in spec['values']+(['부동시간'] if name=='motion' else []):a[col]=pd.to_numeric(a[col],errors='coerce').astype(float)
@@ -62,11 +56,12 @@ def align_table(d,name,cfg):
         summary.append({'table':name,'stream_id':a.stream_id.iloc[0],'grid_rows':len(a),'inserted_rows':int(a.inserted_time.sum()),'conflict_bins':int(a.conflict.sum())})
     if not frames:raise ValueError(f'No valid streams: {name}')
     aligned=pd.concat(frames,ignore_index=True)
-    statuses=one[keys+['_bin','conflict','source_rows','versions']]
+    statuses=one[keys+['_bin','conflict','source_rows','versions','masked_fields','alignment_time_conflict']]
     provenance=q[['_row_id','_source_row']+keys+[time,'_bin','_delay']].merge(statuses,on=keys+['_bin'],validate='many_to_one')
-    provenance['disposition']=np.where(provenance.conflict,'conflicting_bin_masked',np.where(provenance.source_rows.gt(1),'identical_payload_collapsed','retained'))
+    provenance['disposition']=np.where(provenance.conflict,'conflicting_bin_fields_audited',np.where(provenance.source_rows.gt(1),'identical_payload_collapsed','retained'))
     summary=pd.DataFrame(summary)
     overall={'table':name,'input_rows':len(d),'invalid_key_or_time_rows':int((~valid).sum()),
+      'duplicate_policy':cfg.get('duplicate_policy','row_mask') if name=='motion' else 'row_mask_gateway_semantics_unconfirmed',
       'grid_rows':len(aligned),'inserted_rows':int(aligned.inserted_time.sum()),
       'identical_excess_rows':len(q)-len(unique),'conflict_bins':int(one.conflict.sum()),
       'conflict_source_rows':int(one.loc[one.conflict,'source_rows'].sum()),
@@ -118,7 +113,7 @@ def process_signals(aligned,name,cfg,plan):
         if name=='motion':
             # Compare smoothing across status changes, without mixing people,
             # missing values, duplicate conflicts, time gaps, or split boundaries.
-            continuity=g.time.diff().dt.total_seconds().ne(cfg['grid_seconds']).to_numpy()
+            continuity=(g.time.diff().dt.total_seconds().ne(cfg['grid_seconds']) | g.conflict | g.conflict.shift(fill_value=True)).to_numpy()
             observed_filters=filter_signal(g['움직임지수'].to_numpy(float),continuity,cfg['grid_seconds'])
             for method in CAUSAL+OFFLINE:g['움직임지수__'+method+'_observed_run']=observed_filters[method]
             g['motion_residual_observed_run']=g['움직임지수']-g['움직임지수__ma3_observed_run']
@@ -196,9 +191,11 @@ def make_windows(m,features,scaler,cfg,outdir):
                 if n<cfg['minimum_real_samples']:reasons.append('too_short')
                 if np.isfinite(raw).mean()<cfg['minimum_observed_fraction']:reasons.append('low_observation_coverage')
                 if max_missing_run(raw)>cfg['maximum_missing_run']:reasons.append('long_missing_run')
-                if part.conflict.any():reasons.append('duplicate_conflict')
+                if cfg.get('reject_conflicted_windows',True) and part.conflict.any():reasons.append('duplicate_conflict')
                 record={'stream_id':stream,'patient':part.patient.iloc[0],'split':split,'start':part.time.iloc[0].isoformat(),
-                        'end':part.time.iloc[-1].isoformat(),'real_samples':n,'observed_fraction':float(np.isfinite(raw).mean())}
+                        'end':part.time.iloc[-1].isoformat(),'real_samples':n,'observed_fraction':float(np.isfinite(raw).mean()),
+                        'conflict_samples':int(part.conflict.sum()),
+                        'retained_consensus_samples':int((part.conflict & part['움직임지수'].notna()).sum())}
                 if reasons:rejected.append({**record,'reasons':';'.join(reasons)});continue
                 z=np.zeros((length,len(features.columns)),np.float32);fm=np.zeros_like(z,dtype=bool);tm=np.zeros(length,bool)
                 z[:n]=values[ids];fm[:n]=masks[ids];tm[:n]=True
@@ -211,7 +208,7 @@ def make_windows(m,features,scaler,cfg,outdir):
         y=np.full(len(X),-1,np.int8);label_mask=np.zeros(len(X),bool)
         np.savez_compressed(Path(outdir)/f'{split}.npz',X=X,feature_mask=M,time_mask=T,y=y,label_mask=label_mask,feature_names=np.array(features.columns,dtype=str))
         shapes[split]=list(X.shape)
-    meta_cols=['stream_id','patient','split','start','end','real_samples','observed_fraction']
+    meta_cols=['stream_id','patient','split','start','end','real_samples','observed_fraction','conflict_samples','retained_consensus_samples']
     return pd.DataFrame(metadata,columns=meta_cols+['array_index','right_padding']),pd.DataFrame(rejected,columns=meta_cols+['reasons']),shapes
 
 def validate(m,features,scaler,metadata,shapes,cfg,plan,outdir):
@@ -219,7 +216,7 @@ def validate(m,features,scaler,metadata,shapes,cfg,plan,outdir):
     def check(name,ok,detail=''):checks.append({'check':name,'passed':bool(ok),'detail':str(detail)})
     check('unique_patient_grid',not m.duplicated(['patient','time']).any())
     check('all_grid_times_aligned',(m.time.astype('int64')%(cfg['grid_seconds']*10**9)==0).all())
-    check('conflicts_masked',m.loc[m.conflict,'움직임지수'].isna().all())
+    check('disputed_motion_masked',m.loc[m['masked__움직임지수'],'움직임지수'].isna().all())
     check('no_offline_features',not any('offline' in c for c in features))
     check('no_identity_or_label_features',not any(c in features for c in ['patient','환자번호','점수','판정','c05','c06','c08']))
     check('scaler_training_only',scaler['training_rows']==int(m.split.eq('train').sum()))
@@ -260,6 +257,8 @@ def run(data_dir,outdir,config=None):
     aligned={};alignment=[]
     for name in SPECS:
         a,p,s,o=align_table(clean[name],name,cfg);aligned[name]=a;alignment.append(o)
+        fa=field_audit(a,name);csv(fa,root/f'audit/{name}_duplicate_fields.csv.gz')
+        csv(fa.groupby(['table','field','reason'],dropna=False).size().rename('bins').reset_index(),root/f'summary/{name}_duplicate_fields.csv')
         csv(a,root/f'aligned/{name}_1min.csv.gz');csv(p,root/f'audit/{name}_row_provenance.csv.gz');csv(s,root/f'audit/{name}_streams.csv.gz')
         print(f'{name}: {len(a):,} aligned rows',flush=True)
     plan=split_times(aligned['motion'],cfg);dump_json(root/'split_plan.json',plan)
@@ -290,13 +289,15 @@ def run(data_dir,outdir,config=None):
     coverage=pd.DataFrame({'feature':f.columns,'available_rows':f.notna().sum().to_numpy(),'availability':f.notna().mean().to_numpy(),'enabled_from_train':[scaler['enabled'][c] for c in f]});csv(coverage,root/'summary/feature_coverage.csv')
     dump_json(root/'config_used.json',cfg)
     dump_json(root/'environment.json',{'python':platform.python_version(),'numpy':np.__version__,'pandas':pd.__version__,'scipy':__import__('scipy').__version__})
-    dump_json(root/'code_manifest.json',{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in [Path(base.__file__),HERE/'filters.py',HERE/'pipeline.py',HERE/'review.py',HERE/'load_inputs.py',HERE/'config.json']})
+    dump_json(root/'code_manifest.json',{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in [Path(base.__file__),HERE/'filters.py',HERE/'pipeline.py',HERE/'review.py',HERE/'load_inputs.py',HERE/'conflicts.py',HERE/'quality_audit.py',HERE/'config.json']})
     readiness={'tensor_structure_valid':bool(check.passed.all()),'supervised_labels_ready':False,
       'gateway_semantics_confirmed':False,'input_scope':'motion only; gateway processed separately for exploratory review',
       'default_signal_representation':'raw + causal strict-context MA3/EMA3 + observed-run MA3 + residuals + masks; no observation replacement',
       'shapes':shapes,'checks_passed':int(check.passed.sum()),'checks_total':len(check),
       'remaining':['event labels and timing','gateway channel and unit definitions','device assignment validity','validate filter settings on confirmed events'],
       'modeling_schedule':'After obtaining and confirming usable data; 11/13 paper-submission interim-report deadline per meeting feedback.'}
+    from quality_audit import audit_inputs
+    audit_inputs(root)
     dump_json(root/'model_readiness.json',readiness)
     if not check.passed.all():raise AssertionError(check.loc[~check.passed].to_dict('records'))
     return {'processed':processed,'features':f,'metadata':meta,'rejected':rejected,'readiness':readiness,'config':cfg,'root':root}

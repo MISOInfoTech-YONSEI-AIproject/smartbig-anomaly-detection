@@ -1,0 +1,15 @@
+﻿table,field,reason,bins
+motion,부동시간,unanimous_nonmissing_retained,1506
+motion,비고,unanimous_missing_preserved,1506
+motion,움직임지수,unanimous_missing_preserved,113
+motion,움직임지수,unanimous_nonmissing_retained,822
+motion,움직임지수,values_disagree_including_missing,571
+motion,이탈,unanimous_missing_preserved,5
+motion,이탈,unanimous_nonmissing_retained,1305
+motion,이탈,values_disagree_including_missing,196
+motion,자세,unanimous_missing_preserved,1
+motion,자세,unanimous_nonmissing_retained,346
+motion,자세,values_disagree_including_missing,1159
+motion,재실,unanimous_missing_preserved,5
+motion,재실,unanimous_nonmissing_retained,1316
+motion,재실,values_disagree_including_missing,185

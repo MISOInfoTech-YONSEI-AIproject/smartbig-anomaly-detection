@@ -1,3 +1,3 @@
-﻿table,input_rows,invalid_key_or_time_rows,grid_rows,inserted_rows,identical_excess_rows,conflict_bins,conflict_source_rows,off_grid_rows,max_alignment_delay_seconds
-motion,182000,0,180000,0,494,1506,3012,0,0.0
-gateway,181631,0,179681,46,564,1432,2864,0,0.0
+﻿table,input_rows,invalid_key_or_time_rows,duplicate_policy,grid_rows,inserted_rows,identical_excess_rows,conflict_bins,conflict_source_rows,off_grid_rows,max_alignment_delay_seconds
+motion,182000,0,field_mask,180000,0,494,1506,3012,0,0.0
+gateway,181631,0,row_mask_gateway_semantics_unconfirmed,179681,46,564,1432,2864,0,0.0

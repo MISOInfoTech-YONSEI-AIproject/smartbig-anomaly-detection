@@ -1,0 +1,5 @@
+profile,features,values_and_masks
+full,28,56
+raw_minimal,3,6
+compact,8,16
+train_nonconstant,26,52

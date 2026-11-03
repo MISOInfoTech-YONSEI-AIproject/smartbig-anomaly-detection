@@ -1,11 +1,14 @@
 {
-  "load_inputs.py": "51313ac71d92e23cfe17980ede005cf3500096d0df67afc67dd78042bb7c4035",
-  "config.json": "b0558786dde45f46f1b9af77476cb53926395c9c1d53f9ab4d8678d5826fe8ac",
+  "load_inputs.py": "dcc54883b7dc61c3d60c96cc4902cf18690f6de81baae5b47e249fb2c830ff01",
+  "config.json": "b2616c89899768c06393b8860b04bde1d1fa9cc660ad6a75f778d66c9b0baa4f",
   "review.py": "9e98e0686013caf77c5111a8c96dd050b7f756768eb567b9f61812dbfee9e323",
-  "pipeline.py": "9c4ab0ed4d5aadb3089767983fc9358548b8a5f95f705376ddecfa45d30ece77",
-  "../notebooks/03_signal_processing_colab_v3.ipynb": "fe0fbae29d8a5e158ee2bc030003677c17c77de6a6d7bd58e56d5e702510f8da",
-  "verify_outputs.py": "7080179b3dd1953d9eb5cbce5824ec06824e25255bd311e2a1335841e3aca72c",
+  "pipeline.py": "84636f4efcdb403295af00114e27b9d7f54889c3bf13d76afff7e99fe59cff68",
+  "../notebooks/03_signal_processing_colab_v3.ipynb": "ab25d270e6cf740e881f91ff6141fbd87e050b63f645ab4f0d81c0d136b0f403",
+  "verify_outputs.py": "4a34e5f0cc9f22f23d59b4126c687112933fabd38adbde71e8389b6029a122dc",
   "filters.py": "eb9f6235cbf998d15543e9c05f9179b21f9a6348c44588f9f01ef394f3078576",
   "tests/test_signal_pipeline.py": "8dbb83d3df16a4d45ddcf3e5aa76cdb87bef815a701fc464b4484307e95db7f9",
-  "../sample_results/signal_v3/notebook_verification.json": "134e2cdd5cd46338de62e56399c11a3191d122c546755d48d222d6c451971c89"
+  "../sample_results/signal_v3/notebook_verification.json": "3db089c579ab4885f5590949ad006aa28a71a9793dcc4a541bab74d00854ddc0",
+  "conflicts.py": "46e378304a0073315fe229b040eb82a94d964035f1931a2a3e3c132dbba3c31c",
+  "quality_audit.py": "d2adb92c3cae8e8c5abfa570c627d4504c0849d13f9a8293bf8216a8c3a60032",
+  "tests/test_conflict_policies.py": "e4233255bc0ac770cfb6bd63536e8074065e51f1fb81b8c6a9301cf3c3302ff7"
 }

@@ -74,3 +74,9 @@ python run_analysis.py --data-dir data/raw --output-dir results_private
 저장소의 `sample_results/`는 공유용 집계이며, 재실행 결과는 지정한 개인 결과 폴더에 생성됩니다. 같은 이름의 그래프·표라도 v2와 v3의 분석 대상과 처리 단계가 다르므로 버전별로 구분합니다.
 
 데이터 명세서의 Markdown은 읽기용, CSV는 프로그램으로 읽기 위한 표이므로 두 형식을 유지합니다. 전체 보고서의 HTML 복사본은 GitHub에서 제외하고 Markdown을 기준으로 관리합니다. 개인 발표 준비 자료와 검토 기록은 공유 폴더에 넣지 않습니다.
+
+## v3.1 추가 결과
+
+기본 설정은 `duplicate_policy: field_mask`, `reject_conflicted_windows: false`입니다. 이전 기준은 별도 JSON에 `{"duplicate_policy":"row_mask","reject_conflicted_windows":true}`를 저장하고 `--config`로 넘깁니다. 비교 결과가 덮어써지지 않도록 `--output-dir`은 다른 폴더로 지정하세요.
+
+전체 실행 시 항목별 충돌 감사, 3가지 창 보존 정책 비교, 특징 가용률, 학습 입력 기준 특징 비교안, 환자 중복 집계가 함께 만들어집니다. `quality_audit.py 결과폴더`로 저장 입력의 집계를 재생성할 수도 있습니다. 원본과 상세 결과는 계속 개인 환경에서만 보관합니다.
