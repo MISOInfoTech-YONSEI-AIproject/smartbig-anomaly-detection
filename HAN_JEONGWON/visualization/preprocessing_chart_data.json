@@ -1,0 +1,61 @@
+{
+  "scope": "Aggregate preprocessing charts only; no patient identifiers exported",
+  "sources": {
+    "sensor_row_processing.csv": "cb121eb3c591575222415f95caee673fe45818e96a3b382f3cf6c5cbb480a33c",
+    "data_quality_indicators.csv": "ff49e020dfaa178e501722050990ea8e1ba474d02a8d6fd4223a67fb17df4509"
+  },
+  "row_processing": [
+    {
+      "dataset": "gateway",
+      "parsed_rows": 181631,
+      "clean_rows": 178203,
+      "equivalent_duplicate_rows_excluded": 564,
+      "conflicting_rows_quarantined": 2864,
+      "conflicting_time_keys": 1432,
+      "clean_retention_rate": 0.9811265698036128
+    },
+    {
+      "dataset": "motion",
+      "parsed_rows": 182000,
+      "clean_rows": 178494,
+      "equivalent_duplicate_rows_excluded": 494,
+      "conflicting_rows_quarantined": 3012,
+      "conflicting_time_keys": 1506,
+      "clean_retention_rate": 0.9807362637362638
+    }
+  ],
+  "quality_indicators": [
+    {
+      "indicator": "motion_movement_missing",
+      "count": 14711,
+      "denominator": 178494,
+      "rate": 0.0824173361569576
+    },
+    {
+      "indicator": "motion_posture_unmapped",
+      "count": 57203,
+      "denominator": 178494,
+      "rate": 0.320475758288794
+    },
+    {
+      "indicator": "gateway_reported_unit_missing",
+      "count": 53507,
+      "denominator": 178203,
+      "rate": 0.300258693736918
+    }
+  ],
+  "checks": [
+    "parsed = clean + excluded duplicates + quarantined conflicts",
+    "retention rate recomputed",
+    "quality rates recomputed with sensor-specific denominators",
+    "independent clean-table row counts matched",
+    "independent row-audit exclusions matched",
+    "independent clean-table missing/unmapped counts matched"
+  ],
+  "limits": [
+    "not clinical accuracy or model performance",
+    "quality indicators can overlap",
+    "upper and lower count scales differ",
+    "remaining quality rows are not necessarily normal"
+  ]
+}
