@@ -46,8 +46,8 @@
   },
   {
     "path": "RESULTS.md",
-    "bytes": 2873,
-    "sha256": "33741f192854fbf97ac6680584078a043703d725eff54f5a3c59b348b155bc20"
+    "bytes": 4946,
+    "sha256": "dd54b9336243f7d58d75ca31bcbd8e5073e890138cf7170a859e0319954d3684"
   },
   {
     "path": "test_signals.py",
@@ -78,5 +78,35 @@
     "path": "examples/signal_processing.png",
     "bytes": 99620,
     "sha256": "34b0608574d29f5dfe5b5c10053814551213f8c72d02c56a1ad930f39841ee36"
+  },
+  {
+    "path": "render_diagnostics.py",
+    "bytes": 9975,
+    "sha256": "64b35c9eed283cf1a7a4c6e61c00987c93266a6a2da2b42746f3065f21e224ea"
+  },
+  {
+    "path": "examples/01_signal_detail.svg",
+    "bytes": 29619,
+    "sha256": "b5a5f5f878ed52eab553ffd6fc57e3429cf2ca2da143b10b03d160ae100c17ec"
+  },
+  {
+    "path": "examples/02_output_availability.svg",
+    "bytes": 12565,
+    "sha256": "e925810e8849d302c98cbbdc754402ef28e795cf06cd08001e00f7c4f038dc29"
+  },
+  {
+    "path": "examples/03_startup_zoom.svg",
+    "bytes": 13076,
+    "sha256": "8ccb19745fce2e2f0471a69d19c441de7371e863a8cf20098a47a8e58669173d"
+  },
+  {
+    "path": "examples/graph_data.json",
+    "bytes": 1958,
+    "sha256": "82a903d7072401000d06a68c7dfbc34b5bca5c259e3531634a056329ade5ce21"
+  },
+  {
+    "path": "examples/GRAPH_GUIDE.md",
+    "bytes": 2748,
+    "sha256": "b1724a4a841c10ebb0df0e2667986a6a21631bf49f8479c7cc5d407e5f864207"
   }
 ]
