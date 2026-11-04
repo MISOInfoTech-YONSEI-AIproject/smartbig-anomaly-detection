@@ -1,0 +1,8 @@
+metric,rows
+all_label_records,5000
+interval_valid,5000
+confirmed_manager,2042
+binary_value_known,5000
+has_observed_point_in_interval,20
+review_candidate,7
+approved_for_training,0

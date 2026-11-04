@@ -42,7 +42,10 @@ def verify(root):
             expected=consensus.mask(expected_mask)
             equal=(a[col].astype('string').fillna('<NA>')==expected.astype('string').fillna('<NA>')).all()
             check(name+'_'+col+'_consensus_preserved',equal)
-        check(name+'_all_source_rows_in_provenance',len(pd.read_csv(root/f'audit/{name}_row_provenance.csv.gz'))==len(orig))
+        valid=orig[keys+[time]].notna().all(axis=1)
+        check(name+'_all_valid_source_rows_in_provenance',len(pd.read_csv(root/f'audit/{name}_row_provenance.csv.gz'))==int(valid.sum()))
+        excluded=pd.read_csv(root/f'audit/{name}_alignment_excluded.csv.gz')
+        check(name+'_excluded_rows_accounted',set(excluded._row_id)==set(orig.loc[~valid,'_row_id']))
     m=pd.read_csv(root/'signals/motion_signals.csv.gz');m['time']=pd.to_datetime(m.time)
     meta=pd.read_csv(root/'model_input/window_metadata.csv.gz');meta['start']=pd.to_datetime(meta.start);meta['end']=pd.to_datetime(meta.end)
     scaler=json.loads((root/'model_input/scaler.json').read_text())
@@ -70,6 +73,29 @@ def verify(root):
         residual='움직임지수__residual_ma3' if col.endswith('__ma3') else 'motion_residual_observed_run'
         ok=m[col].notna() & m[residual].notna()
         check(col+'_plus_residual_restores_original',np.allclose(m.loc[ok,col]+m.loc[ok,residual],m.loc[ok,'움직임지수'],atol=1e-12))
+    dates=pd.read_csv(root/'audit/measurement_date_decisions.csv.gz')
+    cfg=json.loads((root/'config_used.json').read_text())
+    for table in ['motion','gateway']:
+        d=dates.loc[dates.table.eq(table)]
+        parsed=pd.to_datetime(d.parsed_date)
+        orig=pd.read_csv(root/f'normalized/{table}.csv.gz',usecols=['_row_id'])
+        check(table+'_date_rows_accounted',set(d.row_id)==set(orig._row_id) and len(d)==len(orig))
+        check(table+'_accepted_dates_in_sample_month',parsed.dropna().dt.strftime('%Y-%m').eq(cfg['measurement_period']).all())
+        signals=pd.read_csv(root/f'signals/{table}_signals.csv.gz')
+        for col in (['움직임지수'] if table=='motion' else ['c05','c06','c08']):
+            status=signals[col+'__ma3_status'];support=signals[col+'__ma3_support_count']
+            check(table+'_'+col+'_startup_ready_matches_output',np.array_equal(status.eq('ready_3_or_more'),signals[col+'__ma3'].notna()))
+            check(table+'_'+col+'_startup_count_matches_status',np.array_equal(status.eq('warmup_under_3'),support.between(1,2)))
+    lengths=pd.read_csv(root/'summary/window_length_comparison.csv')
+    chosen=lengths.loc[lengths.length_samples.eq(cfg['window_samples'])].set_index('split')
+    for split in ['train','validation','test']:
+        check(split+'_length_comparison_reproduces_export',int(chosen.loc[split,'accepted_windows'])==int(meta.split.eq(split).sum()))
+    selected=json.loads((root/'summary/window_length_decision.json').read_text())
+    recommendation=int(lengths.loc[lengths.split.eq('train')].sort_values(['retained_observations','length_samples'],ascending=[False,True]).iloc[0].length_samples)
+    check('length_recommendation_training_only',selected['recommended_samples']==recommendation)
+    labels=pd.read_csv(root/'audit/label_readiness.csv.gz')
+    check('no_automatic_label_approval',not labels.approved_for_training.any())
+    check('label_candidates_satisfy_all_gates',np.array_equal(labels.review_candidate,labels.interval_valid & labels.confirmed_manager & labels.binary_value_known & labels.has_observed_point_in_interval))
     out=pd.DataFrame(checks);out.to_csv(root/'summary/independent_validation.csv',index=False)
     if not out.passed.all():raise AssertionError(out.loc[~out.passed].to_dict('records'))
     return {'checks':len(out),'passed':int(out.passed.sum())}

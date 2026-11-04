@@ -1,0 +1,13 @@
+table,column,status,rows
+motion,움직임지수,warmup_under_3,126106
+motion,움직임지수,ineligible_or_missing,39429
+motion,움직임지수,ready_3_or_more,14465
+gateway,c05,warmup_under_3,103983
+gateway,c05,ineligible_or_missing,72070
+gateway,c05,ready_3_or_more,3628
+gateway,c06,warmup_under_3,103983
+gateway,c06,ineligible_or_missing,72070
+gateway,c06,ready_3_or_more,3628
+gateway,c08,warmup_under_3,103983
+gateway,c08,ineligible_or_missing,72070
+gateway,c08,ready_3_or_more,3628

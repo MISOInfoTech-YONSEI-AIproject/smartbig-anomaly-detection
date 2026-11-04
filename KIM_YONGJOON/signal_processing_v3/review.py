@@ -127,4 +127,6 @@ def run_review(result):
     ax[2].plot(t,g.motion_residual_observed_run,color='#a15575',lw=1,label='Original minus observed-run MA3');ax[2].set_ylabel('Residual');ax[2].set_xlabel('Minutes since anonymized stream start')
     for a in ax:a.legend(fontsize=8,loc='upper right')
     savefig(fig,figdir/'09_ma_boundary_policy_comparison.png')
-    print('Signal review: 9 figures and comparison tables saved',flush=True)
+    from evidence_figures import evidence_figures
+    evidence_figures(result)
+    print('Signal review: 12 generated figures and comparison tables saved',flush=True)

@@ -1,0 +1,8 @@
+check,passed
+motion_all_existing_signal_columns_unchanged,True
+gateway_all_existing_signal_columns_unchanged,True
+train_all_model_arrays_unchanged,True
+validation_all_model_arrays_unchanged,True
+test_all_model_arrays_unchanged,True
+all_measurement_dates_unchanged,True
+all_measurement_rows_accepted,True

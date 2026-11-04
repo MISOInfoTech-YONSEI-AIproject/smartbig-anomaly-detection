@@ -80,3 +80,9 @@ python run_analysis.py --data-dir data/raw --output-dir results_private
 기본 설정은 `duplicate_policy: field_mask`, `reject_conflicted_windows: false`입니다. 이전 기준은 별도 JSON에 `{"duplicate_policy":"row_mask","reject_conflicted_windows":true}`를 저장하고 `--config`로 넘깁니다. 비교 결과가 덮어써지지 않도록 `--output-dir`은 다른 폴더로 지정하세요.
 
 전체 실행 시 항목별 충돌 감사, 3가지 창 보존 정책 비교, 특징 가용률, 학습 입력 기준 특징 비교안, 환자 중복 집계가 함께 만들어집니다. `quality_audit.py 결과폴더`로 저장 입력의 집계를 재생성할 수도 있습니다. 원본과 상세 결과는 계속 개인 환경에서만 보관합니다.
+
+## v3.2 추가 결과
+
+측정 기간 기본값은 `2026-06`이며 모션 측정일시·게이트웨이 c04에 적용합니다. 현재 샘플에서는 이전 해석과 달라진 날짜가 없습니다. 다른 달의 자료는 `measurement_period`를 변경한 별도 설정으로 실행하고 결과를 다른 폴더에 저장하세요.
+
+`summary/`에는 `measurement_date_summary.csv`, `window_length_comparison.csv`, `window_length_decision.json`, `real_signal_preservation.csv`, `filter_startup_status.csv`, `label_readiness.csv`가 추가됩니다. 상세 날짜·정답 검토 기록은 개인 `audit/`에 저장합니다. 12번 그림은 길이 비교, 13번은 실제 변화량 비교, 14번은 15시점 확대입니다. [해석 안내](quality_evidence.md)

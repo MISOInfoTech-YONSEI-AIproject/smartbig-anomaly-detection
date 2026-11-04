@@ -1,5 +1,7 @@
 {
   "grid_seconds": 60,
+  "measurement_period": "2026-06",
+  "comparison_min_real_fraction": 0.5,
   "window_samples": 30,
   "stride_samples": 30,
   "minimum_real_samples": 15,

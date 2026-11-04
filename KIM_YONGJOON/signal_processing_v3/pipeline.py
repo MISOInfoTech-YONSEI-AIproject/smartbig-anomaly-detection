@@ -14,6 +14,8 @@ from filters import filter_signal, trailing_hampel_flag, observation_age, max_mi
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent))
 import preprocess as base
+from date_policy import normalize_with_period
+from evidence import startup_status, write_evidence
 
 SPECS={
  'motion':{'keys':['환자번호'],'time':'측정일시','seq':'NO','values':['움직임지수'], 'states':['재실','이탈','자세']},
@@ -104,6 +106,9 @@ def process_signals(aligned,name,cfg,plan):
                 allow=g[['재실','이탈','자세']].notna().all(axis=1)
                 filter_x[~allow.to_numpy(bool)]=np.nan
             output=filter_signal(filter_x,boundary,cfg['grid_seconds'])
+            support,status=startup_status(filter_x,boundary)
+            g[col+'__ma3_support_count']=support
+            g[col+'__ma3_status']=status
             for method,z in output.items():g[col+'__'+method]=z
             g[col+'__residual_ma3']=x-output['ma3']
             g[col+'__hampel_candidate']=trailing_hampel_flag(filter_x,boundary)
@@ -250,12 +255,19 @@ def run(data_dir,outdir,config=None):
     root=Path(outdir)
     for d in ['normalized','aligned','signals','audit','summary','model_input','figures']: (root/d).mkdir(parents=True,exist_ok=True)
     raw,layout,manifest=base.read_sources(data_dir)
-    clean,audit,flags=base.normalize(raw,base.DEFAULT)
+    clean,audit,flags,date_detail,date_summary=normalize_with_period(raw,base,cfg)
+    csv(date_detail,root/'audit/measurement_date_decisions.csv.gz')
+    csv(date_summary,root/'summary/measurement_date_summary.csv')
     for name,d in clean.items():csv(d,root/f'normalized/{name}.csv.gz')
     csv(pd.DataFrame([{'table':name,'rows':len(d),'processing':'continuous signal comparison' if name in SPECS else 'format normalization; event/static/label table not smoothed'} for name,d in clean.items()]),root/'summary/table_processing_scope.csv')
     csv(manifest,root/'input_manifest.csv');csv(layout,root/'audit/layout.csv.gz');csv(audit,root/'audit/normalization_changes.csv.gz');csv(flags,root/'audit/normalization_flags.csv.gz')
     aligned={};alignment=[]
     for name in SPECS:
+        spec=SPECS[name]
+        valid=clean[name][spec['keys']+[spec['time']]].notna().all(axis=1)
+        excluded=clean[name].loc[~valid].copy()
+        excluded['_exclusion_reason']='invalid_entity_key_or_measurement_date; see measurement_date_decisions'
+        csv(excluded,root/f'audit/{name}_alignment_excluded.csv.gz')
         a,p,s,o=align_table(clean[name],name,cfg);aligned[name]=a;alignment.append(o)
         fa=field_audit(a,name);csv(fa,root/f'audit/{name}_duplicate_fields.csv.gz')
         csv(fa.groupby(['table','field','reason'],dropna=False).size().rename('bins').reset_index(),root/f'summary/{name}_duplicate_fields.csv')
@@ -289,15 +301,20 @@ def run(data_dir,outdir,config=None):
     coverage=pd.DataFrame({'feature':f.columns,'available_rows':f.notna().sum().to_numpy(),'availability':f.notna().mean().to_numpy(),'enabled_from_train':[scaler['enabled'][c] for c in f]});csv(coverage,root/'summary/feature_coverage.csv')
     dump_json(root/'config_used.json',cfg)
     dump_json(root/'environment.json',{'python':platform.python_version(),'numpy':np.__version__,'pandas':pd.__version__,'scipy':__import__('scipy').__version__})
-    dump_json(root/'code_manifest.json',{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in [Path(base.__file__),HERE/'filters.py',HERE/'pipeline.py',HERE/'review.py',HERE/'load_inputs.py',HERE/'conflicts.py',HERE/'quality_audit.py',HERE/'config.json']})
+    dump_json(root/'code_manifest.json',{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in [Path(base.__file__),*sorted(HERE.glob('*.py')),HERE/'config.json']})
     readiness={'tensor_structure_valid':bool(check.passed.all()),'supervised_labels_ready':False,
       'gateway_semantics_confirmed':False,'input_scope':'motion only; gateway processed separately for exploratory review',
       'default_signal_representation':'raw + causal strict-context MA3/EMA3 + observed-run MA3 + residuals + masks; no observation replacement',
       'shapes':shapes,'checks_passed':int(check.passed.sum()),'checks_total':len(check),
+      'measurement_period':cfg['measurement_period'],
+      'patient_group_split':'Deferred to modeling, per user decision; current chronological split is retained and patient overlap is audited.',
+      'startup_policy':'Under 3 valid consecutive samples is marked warmup; no provisional estimate or gap filling is added.',
+      'label_policy':'Candidate review only; no automatically approved training labels.',
       'remaining':['event labels and timing','gateway channel and unit definitions','device assignment validity','validate filter settings on confirmed events'],
       'modeling_schedule':'After obtaining and confirming usable data; 11/13 paper-submission interim-report deadline per meeting feedback.'}
     from quality_audit import audit_inputs
     audit_inputs(root)
+    write_evidence(root,processed,cfg,clean['history'])
     dump_json(root/'model_readiness.json',readiness)
     if not check.passed.all():raise AssertionError(check.loc[~check.passed].to_dict('records'))
     return {'processed':processed,'features':f,'metadata':meta,'rejected':rejected,'readiness':readiness,'config':cfg,'root':root}

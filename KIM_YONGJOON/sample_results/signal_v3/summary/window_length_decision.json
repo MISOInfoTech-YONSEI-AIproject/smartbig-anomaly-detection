@@ -1,0 +1,10 @@
+{
+  "selection_scope": "training split only; validation/test summaries do not choose settings",
+  "criterion": "maximum retained training observations under identical quality rules; shorter length breaks ties",
+  "recommended_samples": 30,
+  "configured_samples": 30,
+  "configuration_matches_recommendation": true,
+  "minimum_tail_rule": "ceil(length * 0.5); same padding fraction for every candidate",
+  "fixed_controls": "same measurement dates, splits, 30-minute purge, raw values, masks, 80% observed and max missing run 2",
+  "limitations": "retention-based preparation choice, not optimal prediction horizon or model accuracy; raw samples are not downsampled"
+}

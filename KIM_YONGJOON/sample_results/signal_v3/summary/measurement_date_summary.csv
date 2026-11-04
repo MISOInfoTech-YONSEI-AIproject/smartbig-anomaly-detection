@@ -1,0 +1,5 @@
+﻿table,column,sample_period,reason,rows,accepted_rows,changed_from_previous_policy
+motion,측정일시,2026-06,resolved_by_sample_period,25622,25622,0
+motion,측정일시,2026-06,unambiguous_in_period,156378,156378,0
+gateway,c04,2026-06,resolved_by_sample_period,25519,25519,0
+gateway,c04,2026-06,unambiguous_in_period,156112,156112,0
