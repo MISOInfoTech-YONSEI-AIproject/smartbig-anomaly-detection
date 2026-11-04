@@ -1,0 +1,66 @@
+{
+  "scope": "signal processing visualization only; no patient identifiers or timestamps exported",
+  "sources": {
+    "examples/signal_examples.csv": "f80dd1a19272585520ce9f2f4a7bd41d2fd9e4749f642724ae5b5d4816fe8363",
+    "quality/channel_summary.csv": "6634b5e997c46fe827fa767ee8076f955f0a322aaa77901204d3da25e2cf0ee4"
+  },
+  "example_checks": [
+    {
+      "channel": "gateway_channel_1",
+      "samples": 49,
+      "elapsed_minutes": 48,
+      "provisional_samples": 2,
+      "residual_rms": 31.932158990928247
+    },
+    {
+      "channel": "gateway_channel_3",
+      "samples": 49,
+      "elapsed_minutes": 48,
+      "provisional_samples": 2,
+      "residual_rms": 1.0312667532927866
+    }
+  ],
+  "output_partition": [
+    {
+      "channel": "gateway_channel_1",
+      "denominator": 180000,
+      "strict_output": 91736,
+      "provisional_only": 52380,
+      "no_output": 35884
+    },
+    {
+      "channel": "gateway_channel_2",
+      "denominator": 180000,
+      "strict_output": 7414,
+      "provisional_only": 93462,
+      "no_output": 79124
+    },
+    {
+      "channel": "gateway_channel_3",
+      "denominator": 180000,
+      "strict_output": 91736,
+      "provisional_only": 52380,
+      "no_output": 35884
+    },
+    {
+      "channel": "motion",
+      "denominator": 180000,
+      "strict_output": 133993,
+      "provisional_only": 29790,
+      "no_output": 16217
+    }
+  ],
+  "validation": [
+    "example timestamps advance exactly one minute",
+    "one segment per displayed channel",
+    "residual equals raw minus online trend",
+    "strict output absent at provisional samples",
+    "strict plus provisional plus no output equals input rows"
+  ],
+  "limitations": [
+    "unknown channel meaning and unit",
+    "different example segments and independent y scales",
+    "no clinical accuracy claims",
+    "continuous example does not demonstrate missing-gap behavior"
+  ]
+}
