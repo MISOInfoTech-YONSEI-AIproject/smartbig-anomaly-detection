@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg role="img" aria-label="같은 예시 구간 첫 12개 표본의 원본, 초기 추정과 엄격 출력 확대" width="1440" height="650" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1440 650" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="1440" height="650"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-650)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="1440" height="650" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="40" y="601" style="font-family: Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif; font-size: 27px;fill: rgb(9%,16%,23%); stroke:none;" transform="translate(0,1202) scale(1,-1)">필터 시작 구간 확대: 초기 추정과 엄격 출력을 구분</text>
+			<text x="40" y="567" style="font-family: Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif; font-size: 16px;fill: rgb(34%,40%,47%); stroke:none;" transform="translate(0,1134) scale(1,-1)">위 상세 그래프와 같은 구간의 첫 12개 표본만 확대 · 표시 범위 0~11분 · 세로축 범위는 패널별로 다름</text>
+			<path d="M 42,524 L 77,524 Z" style="stroke: rgb(52%,57%,63%); stroke-linecap: butt; stroke-width: 2;"/>
+			<text x="87" y="518" style="font-family: Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif; font-size: 17px;fill: rgb(9%,16%,23%); stroke:none;" transform="translate(0,1036) scale(1,-1)">원본</text>
+			<path d="M 357,524 L 392,524 Z" style="stroke: rgb(13%,37%,60%); stroke-linecap: butt; stroke-width: 2;"/>
+			<text x="402" y="518" style="font-family: Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif; font-size: 17px;fill: rgb(9%,16%,23%); stroke:none;" transform="translate(0,1036) scale(1,-1)">엄격 필터</text>
+			<path d="M 672,524 L 707,524 Z" style="stroke: rgb(70%,47%,12%); stroke-linecap: butt; stroke-width: 2; stroke-dasharray: 7, 4;"/>
+			<text x="717" y="518" style="font-family: Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif; font-size: 17px;fill: rgb(9%,16%,23%); stroke:none;" transform="translate(0,1036) scale(1,-1)">초기 추정 포함 추세</text>
+			<path d="M 987,524 L 1022,524 Z" style="stroke: rgb(25%,50%,32%); stroke-linecap: butt; stroke-width: 2; stroke-dasharray: 3, 4;"/>
+			<text x="1032" y="518" style="font-family: Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif; font-size: 17px;fill: rgb(9%,16%,23%); stroke:none;" transform="translate(0,1036) scale(1,-1)">과거 기준선</text>
+			<text x="115" y="476" style="font-family: Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif; font-size: 19px;fill: rgb(9%,16%,23%); stroke:none;" transform="translate(0,952) scale(1,-1)">gateway_channel_1 / 시작 구간 확대</text>
+			<rect x="115.0" y="181" width="80.45454545454544" height="260" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,94%,84%); fill-rule: evenodd;"/>
+			<path d="M 115,181 L 705,181 Z" style="stroke: rgb(86%,89%,91%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="76.8046875" y="176.0" style="font-family: Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif; font-size: 14px;fill: rgb(34%,40%,47%); stroke:none;" transform="translate(0,352) scale(1,-1)">60.9</text>
+			<path d="M 115,246 L 705,246 Z" style="stroke: rgb(86%,89%,91%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="76.8046875" y="240.9999999999999" style="font-family: Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif; font-size: 14px;fill: rgb(34%,40%,47%); stroke:none;" transform="translate(0,481) scale(1,-1)">63.4</text>
+			<path d="M 115,311 L 705,311 Z" style="stroke: rgb(86%,89%,91%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="76.8046875" y="306.0000000000002" style="font-family: Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif; font-size: 14px;fill: rgb(34%,40%,47%); stroke:none;" transform="translate(0,612) scale(1,-1)">65.9</text>
+			<path d="M 115,376 L 705,376 Z" style="stroke: rgb(86%,89%,91%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="76.8046875" y="371.0000000000001" style="font-family: Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif; font-size: 14px;fill: rgb(34%,40%,47%); stroke:none;" transform="translate(0,742) scale(1,-1)">68.4</text>
+			<path d="M 115,441 L 705,441 Z" style="stroke: rgb(86%,89%,91%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="76.8046875" y="436.0" style="font-family: Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif; font-size: 14px;fill: rgb(34%,40%,47%); stroke:none;" transform="translate(0,872) scale(1,-1)">70.9</text>
+			<path d="M 115,181 L 705,181 Z" style="stroke: rgb(34%,40%,47%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 115,181 L 115,441 Z" style="stroke: rgb(34%,40%,47%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="111.14453125" y="156" style="font-family: Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif; font-size: 14px;fill: rgb(34%,40%,47%); stroke:none;" transform="translate(0,312) scale(1,-1)">0</text>
+			<text x="697.2890625" y="156" style="font-family: Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif; font-size: 14px;fill: rgb(34%,40%,47%); stroke:none;" transform="translate(0,312) scale(1,-1)">11</text>
+			<text x="531.859375" y="133" style="font-family: Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif; font-size: 14px;fill: rgb(34%,40%,47%); stroke:none;" transform="translate(0,266) scale(1,-1)">구간 시작 후 경과 시간 (분)</text>
+			<polyline points="115 391.7292, 168.6364 261.5208, 222.2727 235.4792, 275.9091 357.875, 329.5455 209.4375, 383.1818 376.1042, 436.8182 412.5625, 490.4545 287.5625, 544.0909 378.7083, 597.7273 235.4792, 651.3636 381.3125, 705 251.1042" style="stroke: rgb(52%,57%,63%); stroke-linecap: butt; stroke-width: 1.4; fill: None; fill-rule: evenodd;"/>
+			<polyline points="222.2727 261.5208, 275.9091 261.5208, 329.5455 253.7083, 383.1818 284.9583, 436.8182 312.3021, 490.4545 331.4427, 544.0909 345.6224, 597.7273 328.2044, 651.3636 343.3556, 705 315.6802" style="stroke: rgb(13%,37%,60%); stroke-linecap: butt; stroke-width: 2.3; fill: None; fill-rule: evenodd;"/>
+			<polyline points="115 391.7292, 168.6364 372.1979, 222.2727 338.9948, 275.9091 315.7526, 329.5455 291.6706, 383.1818 311.5319, 436.8182 330.9036, 490.4545 344.4638, 544.0909 354.7371, 597.7273 334.5847, 651.3636 347.8218, 705 318.8065" style="stroke: rgb(70%,47%,12%); stroke-linecap: butt; stroke-width: 2.3; fill: None; fill-rule: evenodd; stroke-dasharray: 7, 4;"/>
+			<polyline points="383.1818 261.5208, 436.8182 309.6979, 490.4545 357.875, 544.0909 322.7187, 597.7273 357.875, 651.3636 322.7187, 705 357.875" style="stroke: rgb(25%,50%,32%); stroke-linecap: butt; stroke-width: 2.3; fill: None; fill-rule: evenodd; stroke-dasharray: 3, 4;"/>
+			<circle cx="115.0" cy="391.72916666666674" r="4.5" style="stroke: rgb(9%,16%,23%); stroke-linecap: butt; stroke-width: 0.6; fill: rgb(70%,47%,12%); fill-rule: evenodd;"/>
+			<circle cx="168.63636363636363" cy="372.19791666666674" r="4.5" style="stroke: rgb(9%,16%,23%); stroke-linecap: butt; stroke-width: 0.6; fill: rgb(70%,47%,12%); fill-rule: evenodd;"/>
+			<text x="815" y="476" style="font-family: Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif; font-size: 19px;fill: rgb(9%,16%,23%); stroke:none;" transform="translate(0,952) scale(1,-1)">gateway_channel_3 / 시작 구간 확대</text>
+			<rect x="815.0" y="181" width="80.4545454545455" height="260" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,94%,84%); fill-rule: evenodd;"/>
+			<path d="M 815,181 L 1405,181 Z" style="stroke: rgb(86%,89%,91%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="776.8046875" y="176.0" style="font-family: Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif; font-size: 14px;fill: rgb(34%,40%,47%); stroke:none;" transform="translate(0,352) scale(1,-1)">14.7</text>
+			<path d="M 815,246 L 1405,246 Z" style="stroke: rgb(86%,89%,91%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="776.8046875" y="240.99999999999997" style="font-family: Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif; font-size: 14px;fill: rgb(34%,40%,47%); stroke:none;" transform="translate(0,481) scale(1,-1)">15.4</text>
+			<path d="M 815,311 L 1405,311 Z" style="stroke: rgb(86%,89%,91%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="776.8046875" y="306.0000000000001" style="font-family: Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif; font-size: 14px;fill: rgb(34%,40%,47%); stroke:none;" transform="translate(0,612) scale(1,-1)">16.2</text>
+			<path d="M 815,376 L 1405,376 Z" style="stroke: rgb(86%,89%,91%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="776.8046875" y="370.9999999999999" style="font-family: Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif; font-size: 14px;fill: rgb(34%,40%,47%); stroke:none;" transform="translate(0,741) scale(1,-1)">17.0</text>
+			<path d="M 815,441 L 1405,441 Z" style="stroke: rgb(86%,89%,91%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="776.8046875" y="436.0" style="font-family: Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif; font-size: 14px;fill: rgb(34%,40%,47%); stroke:none;" transform="translate(0,872) scale(1,-1)">17.7</text>
+			<path d="M 815,181 L 1405,181 Z" style="stroke: rgb(34%,40%,47%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 815,181 L 815,441 Z" style="stroke: rgb(34%,40%,47%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="811.14453125" y="156" style="font-family: Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif; font-size: 14px;fill: rgb(34%,40%,47%); stroke:none;" transform="translate(0,312) scale(1,-1)">0</text>
+			<text x="1397.2890625" y="156" style="font-family: Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif; font-size: 14px;fill: rgb(34%,40%,47%); stroke:none;" transform="translate(0,312) scale(1,-1)">11</text>
+			<text x="1231.859375" y="133" style="font-family: Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif; font-size: 14px;fill: rgb(34%,40%,47%); stroke:none;" transform="translate(0,266) scale(1,-1)">구간 시작 후 경과 시간 (분)</text>
+			<polyline points="815 251.7552, 868.6364 294.0729, 922.2727 404.099, 975.9091 327.9271, 1029.545 311, 1083.182 277.1458, 1136.818 412.5625, 1190.455 378.7083, 1244.091 251.7552, 1297.727 243.2917, 1351.364 412.5625, 1405 209.4375" style="stroke: rgb(52%,57%,63%); stroke-linecap: butt; stroke-width: 1.4; fill: None; fill-rule: evenodd;"/>
+			<polyline points="922.2727 294.0729, 975.9091 304.2292, 1029.545 311.3385, 1083.182 311.237, 1136.818 311.1659, 1190.455 331.4286, 1244.091 345.6125, 1297.727 317.4553, 1351.364 297.7453, 1405 281.4092" style="stroke: rgb(13%,37%,60%); stroke-linecap: butt; stroke-width: 2.3; fill: None; fill-rule: evenodd;"/>
+			<polyline points="815 251.7552, 868.6364 258.1029, 922.2727 268.8939, 975.9091 286.6038, 1029.545 299.0008, 1083.182 302.6006, 1136.818 305.1204, 1190.455 327.1968, 1244.091 342.6502, 1297.727 315.3817, 1351.364 296.2938, 1405 280.3931" style="stroke: rgb(70%,47%,12%); stroke-linecap: butt; stroke-width: 2.3; fill: None; fill-rule: evenodd; stroke-dasharray: 7, 4;"/>
+			<polyline points="1083.182 311, 1136.818 302.5365, 1190.455 311, 1244.091 319.4635, 1297.727 311, 1351.364 302.5365, 1405 311" style="stroke: rgb(25%,50%,32%); stroke-linecap: butt; stroke-width: 2.3; fill: None; fill-rule: evenodd; stroke-dasharray: 3, 4;"/>
+			<circle cx="815.0" cy="251.75520833333343" r="4.5" style="stroke: rgb(9%,16%,23%); stroke-linecap: butt; stroke-width: 0.6; fill: rgb(70%,47%,12%); fill-rule: evenodd;"/>
+			<circle cx="868.6363636363636" cy="258.10286458333337" r="4.5" style="stroke: rgb(9%,16%,23%); stroke-linecap: butt; stroke-width: 0.6; fill: rgb(70%,47%,12%); fill-rule: evenodd;"/>
+			<text x="42" y="88" style="font-family: Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif; font-size: 17px;fill: rgb(9%,16%,23%); stroke:none;" transform="translate(0,176) scale(1,-1)">연한 황색 구간의 원형 표식은 초기 추정입니다. 엄격 경로는 연속 유효 표본 3개가 모인 후 출력합니다.</text>
+			<text x="42" y="50" style="font-family: Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif; font-size: 16px;fill: rgb(34%,40%,47%); stroke:none;" transform="translate(0,100) scale(1,-1)">선이 시작되지 않은 부분은 출력 부재이며 0이 아닙니다. 두 경로의 초기 차이는 이후에도 일부 남을 수 있습니다.</text>
+		</g>
+	</g>
+</svg>
