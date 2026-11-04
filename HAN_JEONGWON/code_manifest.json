@@ -126,8 +126,8 @@
   },
   {
     "path": "README.md",
-    "bytes": 15372,
-    "sha256": "5e6de60f8b53a8088954cbda0d1c2c978ae3aa2240a9ab59ca0ec0b7a58b9fb4"
+    "bytes": 17438,
+    "sha256": "f5ae7d0bff3f9012f933fe2a53d887e7b01b8d5f78a19520e349f2f99a294f83"
   },
   {
     "path": "biosignal_processing/.gitignore",
@@ -243,5 +243,25 @@
     "path": "biosignal_processing/examples/GRAPH_GUIDE.md",
     "bytes": 2748,
     "sha256": "b1724a4a841c10ebb0df0e2667986a6a21631bf49f8479c7cc5d407e5f864207"
+  },
+  {
+    "path": "figures/04_preprocessing_before_after.svg",
+    "bytes": 12549,
+    "sha256": "3af35386629874134d0a896628922bc3c32a9872c881d3ccc809ddd967b7f159"
+  },
+  {
+    "path": "figures/05_quality_context.svg",
+    "bytes": 6962,
+    "sha256": "1dcc54f4c7e4a3733a1b6ea58aa82b4ecf8cb7fe521c980bd3a6149321858caa"
+  },
+  {
+    "path": "visualization/preprocessing_chart_data.json",
+    "bytes": 1964,
+    "sha256": "e72ccff5c5d73fa4a07d9374ab15efa6f832966ad995bda0583dbc14bdafc521"
+  },
+  {
+    "path": "visualization/render_preprocessing_charts.py",
+    "bytes": 7013,
+    "sha256": "fd1c2fcadfaa55bc2f42a58bb8ab1455b6a05b3cc8456eaf4b44d4565c7dfd48"
   }
 ]
