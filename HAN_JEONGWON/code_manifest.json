@@ -126,8 +126,8 @@
   },
   {
     "path": "README.md",
-    "bytes": 13143,
-    "sha256": "35d3f354095b7872cd22887cfe685beb1b49090b9db0707312dd93e24e641aac"
+    "bytes": 15372,
+    "sha256": "5e6de60f8b53a8088954cbda0d1c2c978ae3aa2240a9ab59ca0ec0b7a58b9fb4"
   },
   {
     "path": "biosignal_processing/.gitignore",
@@ -136,8 +136,8 @@
   },
   {
     "path": "biosignal_processing/code_manifest.json",
-    "bytes": 2361,
-    "sha256": "1a6d0b649302a3661d3a3a555b7b796fd3e940c7d2771065b4acec9273782d5e"
+    "bytes": 3306,
+    "sha256": "6393251241189d1e10698649e576f732ae869c9a752b04b52ebc43aeee6b7faa"
   },
   {
     "path": "biosignal_processing/config.json",
@@ -186,8 +186,8 @@
   },
   {
     "path": "biosignal_processing/RESULTS.md",
-    "bytes": 2873,
-    "sha256": "33741f192854fbf97ac6680584078a043703d725eff54f5a3c59b348b155bc20"
+    "bytes": 4946,
+    "sha256": "dd54b9336243f7d58d75ca31bcbd8e5073e890138cf7170a859e0319954d3684"
   },
   {
     "path": "biosignal_processing/test_signals.py",
@@ -213,5 +213,35 @@
     "path": "biosignal_processing/quality/independent_validation.json",
     "bytes": 3189,
     "sha256": "561db8bb602da73a911a63a196a91756c469312ddfc115afcbff9fd59d20665e"
+  },
+  {
+    "path": "biosignal_processing/render_diagnostics.py",
+    "bytes": 9975,
+    "sha256": "64b35c9eed283cf1a7a4c6e61c00987c93266a6a2da2b42746f3065f21e224ea"
+  },
+  {
+    "path": "biosignal_processing/examples/01_signal_detail.svg",
+    "bytes": 29619,
+    "sha256": "b5a5f5f878ed52eab553ffd6fc57e3429cf2ca2da143b10b03d160ae100c17ec"
+  },
+  {
+    "path": "biosignal_processing/examples/02_output_availability.svg",
+    "bytes": 12565,
+    "sha256": "e925810e8849d302c98cbbdc754402ef28e795cf06cd08001e00f7c4f038dc29"
+  },
+  {
+    "path": "biosignal_processing/examples/03_startup_zoom.svg",
+    "bytes": 13076,
+    "sha256": "8ccb19745fce2e2f0471a69d19c441de7371e863a8cf20098a47a8e58669173d"
+  },
+  {
+    "path": "biosignal_processing/examples/graph_data.json",
+    "bytes": 1958,
+    "sha256": "82a903d7072401000d06a68c7dfbc34b5bca5c259e3531634a056329ade5ce21"
+  },
+  {
+    "path": "biosignal_processing/examples/GRAPH_GUIDE.md",
+    "bytes": 2748,
+    "sha256": "b1724a4a841c10ebb0df0e2667986a6a21631bf49f8479c7cc5d407e5f864207"
   }
 ]
