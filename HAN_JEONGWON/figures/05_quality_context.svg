@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg role="img" aria-label="정제 데이터의 결측과 미매핑 비율, 분모 및 각 항목의 처리 방침" width="1440" height="850" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1440 850" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="1440" height="850"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-850)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="1440" height="850" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="42" y="801" style="font-family: Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif; font-size: 28px;fill: rgb(9%,16%,23%); stroke:none;" transform="translate(0,1602) scale(1,-1)">정제 후에도 남겨 둔 결측·미확정 정보</text>
+			<text x="42" y="764" style="font-family: Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif; font-size: 17px;fill: rgb(34%,40%,47%); stroke:none;" transform="translate(0,1528) scale(1,-1)">품질 현황을 표시한 그래프 · 결측·미매핑을 실제 임상 이상으로 확정하지 않음 · 항목이 겹칠 수 있어 합산하지 않음</text>
+			<text x="95" y="666" style="font-family: Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif; font-size: 21px;fill: rgb(9%,16%,23%); stroke:none;" transform="translate(0,1332) scale(1,-1)">motion / 움직임지수 결측</text>
+			<text x="1103.57568359375" y="666" style="font-family: Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif; font-size: 19px;fill: rgb(9%,16%,23%); stroke:none;" transform="translate(0,1332) scale(1,-1)">14,711 / 178,494행 = 8.24%</text>
+			<rect x="95" y="612" width="1250" height="34" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(93%,94%,96%); fill-rule: evenodd;"/>
+			<rect x="95" y="612" width="103.021670196197" height="34" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(13%,37%,60%); fill-rule: evenodd;"/>
+			<text x="95" y="579" style="font-family: Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif; font-size: 17px;fill: rgb(34%,40%,47%); stroke:none;" transform="translate(0,1158) scale(1,-1)">빈칸 유지 · 실제 0과 구분 · 원시 값 보간 없음</text>
+			<text x="95" y="492" style="font-family: Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif; font-size: 21px;fill: rgb(9%,16%,23%); stroke:none;" transform="translate(0,984) scale(1,-1)">motion / 자세 코드 미매핑</text>
+			<text x="1093.11083984375" y="492" style="font-family: Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif; font-size: 19px;fill: rgb(9%,16%,23%); stroke:none;" transform="translate(0,984) scale(1,-1)">57,203 / 178,494행 = 32.05%</text>
+			<rect x="95" y="438" width="1250" height="34" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(93%,94%,96%); fill-rule: evenodd;"/>
+			<rect x="95" y="438" width="400.5946978609925" height="34" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(70%,47%,12%); fill-rule: evenodd;"/>
+			<text x="95" y="405" style="font-family: Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif; font-size: 17px;fill: rgb(34%,40%,47%); stroke:none;" transform="translate(0,810) scale(1,-1)">원문 유지 · 임의 자세 변환 없음 · 기업 코드 정의 확인</text>
+			<text x="95" y="318" style="font-family: Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif; font-size: 21px;fill: rgb(9%,16%,23%); stroke:none;" transform="translate(0,636) scale(1,-1)">gateway / 보고 단위 결측</text>
+			<text x="1093.11083984375" y="318" style="font-family: Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif; font-size: 19px;fill: rgb(9%,16%,23%); stroke:none;" transform="translate(0,636) scale(1,-1)">53,507 / 178,203행 = 30.03%</text>
+			<rect x="95" y="264" width="1250" height="34" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(93%,94%,96%); fill-rule: evenodd;"/>
+			<rect x="95" y="264" width="375.3233671711475" height="34" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(67%,36%,27%); fill-rule: evenodd;"/>
+			<text x="95" y="231" style="font-family: Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif; font-size: 17px;fill: rgb(34%,40%,47%); stroke:none;" transform="translate(0,462) scale(1,-1)">단위 누락 표시 · 채널 의미와 단위의 공식 확인 필요</text>
+			<text x="84.595947265625" y="190" style="font-family: Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif; font-size: 15px;fill: rgb(34%,40%,47%); stroke:none;" transform="translate(0,380) scale(1,-1)">0%</text>
+			<text x="392.965087890625" y="190" style="font-family: Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif; font-size: 15px;fill: rgb(34%,40%,47%); stroke:none;" transform="translate(0,380) scale(1,-1)">25%</text>
+			<text x="705.465087890625" y="190" style="font-family: Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif; font-size: 15px;fill: rgb(34%,40%,47%); stroke:none;" transform="translate(0,380) scale(1,-1)">50%</text>
+			<text x="1017.965087890625" y="190" style="font-family: Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif; font-size: 15px;fill: rgb(34%,40%,47%); stroke:none;" transform="translate(0,380) scale(1,-1)">75%</text>
+			<text x="1326.334228515625" y="190" style="font-family: Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif; font-size: 15px;fill: rgb(34%,40%,47%); stroke:none;" transform="translate(0,380) scale(1,-1)">100%</text>
+			<text x="42" y="132" style="font-family: Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif; font-size: 17px;fill: rgb(9%,16%,23%); stroke:none;" transform="translate(0,264) scale(1,-1)">분모: motion 항목은 정제 motion 전체 178,494행, gateway 항목은 정제 gateway 전체 178,203행입니다.</text>
+			<text x="42" y="91" style="font-family: Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif; font-size: 16px;fill: rgb(34%,40%,47%); stroke:none;" transform="translate(0,182) scale(1,-1)">배경 영역은 해당 표시가 없는 행을 뜻합니다. 나머지 항목까지 정상·확정되었다는 의미는 아닙니다.</text>
+			<text x="42" y="50" style="font-family: Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif; font-size: 17px;fill: rgb(9%,16%,23%); stroke:none;" transform="translate(0,100) scale(1,-1)">전처리는 불확실성을 없앤 것으로 꾸미지 않고, 이후 분석에서 구분할 수 있도록 표시를 보존했습니다.</text>
+		</g>
+	</g>
+</svg>
