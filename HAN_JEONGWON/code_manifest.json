@@ -21,8 +21,8 @@
   },
   {
     "path": "docs/pipeline_guide.md",
-    "bytes": 9543,
-    "sha256": "66f9ba24715f830f3c745f2fc558b8cdb3048b21d0bbc65e879837025ba1312f"
+    "bytes": 6331,
+    "sha256": "2b46af9d8d5915624a5fafc415731b5a538ee9b3ebcfcd3a5dfd8ce96f139fba"
   },
   {
     "path": "docs/preprocessing_decisions.md",
@@ -126,8 +126,8 @@
   },
   {
     "path": "README.md",
-    "bytes": 9309,
-    "sha256": "d735314e9b704f1a227e2fd6fd519aaced8146846f8bbce17e5c95a79bebadf6"
+    "bytes": 13143,
+    "sha256": "35d3f354095b7872cd22887cfe685beb1b49090b9db0707312dd93e24e641aac"
   },
   {
     "path": "biosignal_processing/.gitignore",
