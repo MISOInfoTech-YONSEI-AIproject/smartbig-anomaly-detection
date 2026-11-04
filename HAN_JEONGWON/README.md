@@ -38,7 +38,11 @@
 | gateway | 181,631 | 564 | 2,864 | 178,203 |
 | motion | 182,000 | 494 | 3,012 | 178,494 |
 
-![센서 기록 처리 내역](figures/01_sensor_row_processing.png)
+![센서 기록 정제 전후와 제외·격리 내역](figures/04_preprocessing_before_after.svg)
+
+위 영역은 읽은 행과 정제 후 행을 동일한 축에서 비교합니다. 아래 영역은 전체 행 수에 비해 작게 보이는 **동등 중복 제외·충돌 격리 건수만 다른 축으로 확대**했습니다. 비율의 분모는 각각의 센서에서 읽은 행 수입니다.
+
+**읽은 행 = 정제 후 행 + 동등 중복 초과 제외 행 + 충돌 격리 행**이며, 세 결과는 이 집계에서 겹치지 않습니다. 동등 중복은 같은 값의 초과 행만 제외하고, 값이 다른 충돌은 참값을 선택할 근거가 없어 해당 센서·시각의 기록을 격리했습니다. 보존 비율이 높다는 것을 임상 정확도가 높다는 의미로 해석하지 않습니다.
 
 장비 이벤트 2,559행은 같은 시각에 여러 작업이 존재할 수 있어 보존하고 검토 표시를 했습니다. 자세한 처리 근거는 [전처리 과정](docs/preprocessing_process.md), 수치는 [센서 처리 집계 CSV](sample_results/summary/sensor_row_processing.csv)에 있습니다.
 
@@ -46,7 +50,19 @@
 
 기초 정제 단계에서는 원시 측정값을 보간하거나 평활화하지 않았습니다. 이후 4단계 신호처리는 원본을 유지한 별도 파생 결과로 생성합니다. 빈값과 실제 0을 구별하고, 해석할 수 없는 단위·코드는 미확정 상태로 남겼습니다. 아래 비율은 각 정제 센서 표를 분모로 계산한 품질 현황입니다. 항목끼리 겹칠 수 있어 합산하지 않습니다.
 
-![결측 및 미확정 정보 현황](figures/03_data_quality_indicators.png)
+![정제 후 결측·미확정 정보와 처리 방침](figures/05_quality_context.svg)
+
+각 항목에 **건수 / 해당 센서의 정제 전체 행 수 / 비율 / 처리 방침**을 함께 표시했습니다. 움직임 빈칸은 실제 0과 구분해 보존하고, 자세 미매핑은 원문을 유지하며 기업 코드 정의를 확인할 항목으로 남겼습니다. 보고 단위가 없으면 누락 표시를 유지합니다.
+
+막대의 배경 부분은 해당 항목의 표시가 없는 기록이며, 모든 의미가 확인됐거나 정상인 기록이라는 뜻은 아닙니다. 세 항목은 서로 겹칠 수 있고 분모도 센서별로 다르므로 합산해 전체 오류율을 만들지 않습니다.
+
+수치·출처·검사 범위는 [그래프 근거](visualization/preprocessing_chart_data.json)에 남겼습니다. [재생성 코드](visualization/render_preprocessing_charts.py)는 개인 환경에서 다음과 같이 실행합니다. 추가 시각화 패키지는 pandas와 reportlab입니다.
+
+```bash
+python visualization/render_preprocessing_charts.py --source-dir sample_results/summary --output-dir figures_private
+```
+
+한국어 글꼴은 Windows의 맑은 고딕을 기본으로 사용하며, 다른 환경에서는 `--font-path`로 한국어 TrueType 글꼴을 지정합니다. 원본 상세 행을 읽지 않고 공유된 집계 CSV만 시각화합니다.
 
 Gateway 헤더가 없어 수치 채널 의미를 임의 확정하지 않았습니다. 숫자 자세·성별 코드와 부동시간 단위도 기업 확인이 필요합니다. [품질 현황 CSV](sample_results/summary/data_quality_indicators.csv)와 [데이터 명세](data_dictionary.md)를 함께 확인합니다.
 
@@ -163,6 +179,7 @@ python -m unittest discover -s biosignal_processing -p test_signals.py -v
 | 신호처리 코드·설정 | [처리 코드](biosignal_processing/process_signals.py), [설정](biosignal_processing/config.json) |
 | 정제 단계의 그래프 수치 | [chart_data.json](visualization/chart_data.json) |
 | 공유 파일 체크섬 | [code_manifest.json](code_manifest.json) |
+
 
 
 
