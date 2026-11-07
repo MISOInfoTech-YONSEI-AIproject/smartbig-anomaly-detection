@@ -1,0 +1,153 @@
+{
+  "config_version": 2,
+  "saved_at": "2026-11-07T16:53:22.452406+09:00",
+  "source_csv": "/content/drive/MyDrive/risk_project/data/patient_model_dataset.csv",
+  "prepared_data_path": "/content/drive/MyDrive/risk_project/results/data_inspection_and_preparation/latest/prepared_dataset.parquet",
+  "dataset": {
+    "rows": 180000,
+    "columns": 145,
+    "sort_columns": [
+      "patient_id",
+      "timestamp"
+    ],
+    "timestamp_dtype": "datetime64[ns, UTC+09:00]",
+    "imputation_performed": false,
+    "rows_deleted": false,
+    "new_filters_calculated": false,
+    "existing_features_and_masks_preserved": true
+  },
+  "motion_filter_plan": {
+    "comparison_basis": "observed_run_on_integrated_dataset",
+    "value_column": "motion_index",
+    "mask_column": "motion_index_mask",
+    "valid_mask_value": 1,
+    "require_finite_value": true,
+    "conflict_column": "motion_conflict_motion_index",
+    "require_conflict_zero": true,
+    "boundary_conflict_column": "motion_conflict",
+    "reset_on_conflict_and_next": true,
+    "group_columns": [
+      "patient_id",
+      "split",
+      "sequence_id"
+    ],
+    "expected_interval_seconds": 60,
+    "reset_on_time_gap": true,
+    "reset_on_missing_or_invalid_value": true,
+    "reset_at_state_change": false,
+    "device_column": "device_id",
+    "reset_on_device_change": false,
+    "past_and_current_only": true,
+    "ma_windows": [
+      3,
+      5,
+      7
+    ],
+    "rolling_min_periods": "full_window",
+    "median_window": 3,
+    "ema": {
+      "span": 3,
+      "adjust": false,
+      "min_periods": 3,
+      "reset_per_valid_run": true
+    },
+    "residual_definition": "motion_index - filter_value",
+    "new_column_prefix": "cmp_motion_",
+    "preserve_existing_motion_ma3": true,
+    "numeric_comparison_scope": "훈련 자료에서 원래 값과 모든 신규 필터값이 유효한 공통 시점",
+    "alignment_policy": "기존 통합본의 시각 유지, 추가 올림 및 리샘플링 미수행",
+    "split_policy": "기존 통합본의 split 유지"
+  },
+  "comparison_plan": {
+    "waveform": {
+      "use_existing_ma3": true,
+      "ma3_column": "motion_ma3",
+      "ma3_mask_column": "motion_ma3_mask",
+      "residual_definition": "움직임값과 기존 MA3가 모두 유효한 시점에서 motion_index - motion_ma3",
+      "show_zoom": false
+    },
+    "filter_comparison": {
+      "use_new_filters": true,
+      "outputs": [
+        "수치 표",
+        "막대그래프"
+      ],
+      "final_filter_selected": false,
+      "replace_existing_model_features": false
+    }
+  },
+  "sequence_input_plan": {
+    "length": 30,
+    "stride": null,
+    "stride_status": "통합본의 입력 구성 기준 확인 후 다음 노트북에서 설정",
+    "missing_value_acceptance": "기준별로 집계 예정",
+    "use_existing_features": true
+  },
+  "gateway": {
+    "apply_filters": false,
+    "reason": "각 수치 열의 측정 항목과 단위 열의 대응이 확인되지 않아 보류"
+  },
+  "labels": {
+    "use_for_this_analysis": false,
+    "preserve_columns": true
+  },
+  "reference": {
+    "files_reviewed": [
+      "filters.py",
+      "pipeline.py",
+      "conflicts.py",
+      "config.json"
+    ],
+    "scope": "첨부 코드의 observed_run 필터 계산 방식을 참고하되, 현재 통합본의 관측값·마스크·구간·분할을 유지한다. 원본 파이프라인 전체를 재현하는 작업은 아니다.",
+    "integration_mapping_verified": false
+  },
+  "result_saved_at": "2026-11-07T17:10:22.040160+09:00",
+  "result_dataset": {
+    "path": "/content/drive/MyDrive/risk_project/results/filter_comparison/latest/filter_comparison_dataset.parquet",
+    "rows": 180000,
+    "columns": 158,
+    "new_filters_calculated": true,
+    "filter_columns": [
+      "cmp_motion_ma3",
+      "cmp_motion_ma5",
+      "cmp_motion_ma7",
+      "cmp_motion_ema3",
+      "cmp_motion_median3"
+    ],
+    "residual_columns": [
+      "cmp_motion_residual_ma3",
+      "cmp_motion_residual_ma5",
+      "cmp_motion_residual_ma7",
+      "cmp_motion_residual_ema3",
+      "cmp_motion_residual_median3"
+    ],
+    "existing_features_replaced": false
+  },
+  "comparison_result": {
+    "split": "train",
+    "availability_denominator": "훈련 자료 전체 시점 수",
+    "common_comparison_points": 63339,
+    "adjacent_comparison_pairs": 57384,
+    "waveform_patient_id": "P00734",
+    "waveform_uses_existing_ma3": true,
+    "waveform_residual": "motion_index - motion_ma3",
+    "waveform_patient_selection": "3.1 셀의 환자 선택 설정에 따름",
+    "show_zoom": false,
+    "final_filter_selected": false,
+    "replace_existing_model_features": false,
+    "interpretation": [
+      "원래 값과의 차이는 정답 신호에 대한 오차가 아니다.",
+      "변화량 감소율은 노이즈 제거율이 아니다.",
+      "신규 필터는 동일한 공통 시점에서 수치 비교했다.",
+      "기존 MA3의 계산 기준과 신규 필터의 기준은 구분한다."
+    ]
+  },
+  "output_files": {
+    "dataset": "filter_comparison_dataset.parquet",
+    "metrics_table": "filter_metrics.csv",
+    "waveform_data": "existing_ma3_plot_data.csv",
+    "waveform_figure": "existing_ma3_waveform.png",
+    "metrics_figure": "filter_metrics.png",
+    "config": "comparison_config.json"
+  }
+}
