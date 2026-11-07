@@ -1,0 +1,37 @@
+﻿분할,검사,통과
+train,입력 배열 크기,True
+train,마스크 크기와 자료형,True
+train,입력 자료형과 유한한 수치,True
+train,무효 위치의 입력값 0,True
+train,변수 순서,True
+train,후보 순서,True
+train,라벨 미확정 상태,True
+train,원래 행 번호 대응,True
+train,원래 기록 시각 대응,True
+train,환자·분할·구간 대응,True
+train,유효값 마스크 대응,True
+train,정규화 결과 대응,True
+validation,입력 배열 크기,True
+validation,마스크 크기와 자료형,True
+validation,입력 자료형과 유한한 수치,True
+validation,무효 위치의 입력값 0,True
+validation,변수 순서,True
+validation,후보 순서,True
+validation,라벨 미확정 상태,True
+validation,원래 행 번호 대응,True
+validation,원래 기록 시각 대응,True
+validation,환자·분할·구간 대응,True
+validation,유효값 마스크 대응,True
+validation,정규화 결과 대응,True
+test,입력 배열 크기,True
+test,마스크 크기와 자료형,True
+test,입력 자료형과 유한한 수치,True
+test,무효 위치의 입력값 0,True
+test,변수 순서,True
+test,후보 순서,True
+test,라벨 미확정 상태,True
+test,원래 행 번호 대응,True
+test,원래 기록 시각 대응,True
+test,환자·분할·구간 대응,True
+test,유효값 마스크 대응,True
+test,정규화 결과 대응,True
