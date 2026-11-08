@@ -1,0 +1,871 @@
+﻿window_id,patient_id,split,transformation_type,magnitude,factor,length,generation_seed,status,failure_reason,actual_changed_count,start_position,end_position,direction,transformation_start,transformation_end,feasible_option_count,evaluation_role
+window_0000044,P00008,test,variability_increase,,2.0,10,2686488968,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0000045,P00008,test,variability_increase,,1.5,10,216407485,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0000048,P00008,test,variability_increase,,2.0,5,1429800112,success,,5,21.0,25.0,expand,2026-06-03 11:21:00+09:00,2026-06-03 11:25:00+09:00,4.0,auxiliary
+window_0000115,P00020,test,variability_increase,,2.0,5,1560800732,success,,5,15.0,19.0,expand,2026-06-04 20:30:00+09:00,2026-06-04 20:34:00+09:00,2.0,auxiliary
+window_0000116,P00020,test,isolated_spike,0.15,,1,1045420547,success,,1,21.0,21.0,increase,2026-06-04 21:06:00+09:00,2026-06-04 21:06:00+09:00,38.0,primary
+window_0000117,P00020,test,level_shift,0.2,,5,1800908492,success,,5,11.0,15.0,increase,2026-06-04 21:26:00+09:00,2026-06-04 21:30:00+09:00,12.0,primary
+window_0000136,P00023,test,level_shift,0.3,,5,3316978565,success,,5,12.0,16.0,increase,2026-06-02 13:01:00+09:00,2026-06-02 13:05:00+09:00,17.0,primary
+window_0000137,P00023,test,isolated_spike,0.3,,1,2486524087,success,,1,15.0,15.0,decrease,2026-06-02 13:34:00+09:00,2026-06-02 13:34:00+09:00,44.0,primary
+window_0000138,P00023,test,isolated_spike,0.45,,1,2519062824,success,,1,20.0,20.0,increase,2026-06-02 14:09:00+09:00,2026-06-02 14:09:00+09:00,30.0,primary
+window_0000241,P00041,test,level_shift,0.1,,5,3675054184,success,,5,12.0,16.0,increase,2026-06-06 10:21:00+09:00,2026-06-06 10:25:00+09:00,15.0,primary
+window_0000244,P00041,test,variability_increase,,3.0,10,2829501443,failed,연속 유효 구간 부족,0,,,,,,,auxiliary
+window_0000248,P00042,test,isolated_spike,0.45,,1,3351866075,success,,1,23.0,23.0,increase,2026-06-07 08:25:00+09:00,2026-06-07 08:25:00+09:00,25.0,primary
+window_0000251,P00042,test,level_shift,0.1,,3,2498462228,success,,3,12.0,14.0,increase,2026-06-07 09:44:00+09:00,2026-06-07 09:46:00+09:00,23.0,primary
+window_0000253,P00043,test,level_shift,0.2,,10,1527509336,success,,10,16.0,25.0,increase,2026-06-04 11:58:00+09:00,2026-06-04 12:07:00+09:00,12.0,primary
+window_0000254,P00043,test,isolated_spike,0.45,,1,560060580,success,,1,24.0,24.0,increase,2026-06-04 12:36:00+09:00,2026-06-04 12:36:00+09:00,27.0,primary
+window_0000255,P00043,test,isolated_spike,0.15,,1,76803706,success,,1,7.0,7.0,increase,2026-06-04 12:49:00+09:00,2026-06-04 12:49:00+09:00,38.0,primary
+window_0000282,P00047,test,level_shift,0.2,,5,2686121164,success,,5,8.0,12.0,increase,2026-06-03 07:54:00+09:00,2026-06-03 07:58:00+09:00,4.0,primary
+window_0000373,P00063,test,variability_increase,,3.0,5,695470314,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0000374,P00063,test,isolated_spike,0.3,,1,641093315,success,,1,21.0,21.0,decrease,2026-06-03 12:21:00+09:00,2026-06-03 12:21:00+09:00,36.0,primary
+window_0000378,P00063,test,variability_increase,,2.0,5,367078467,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0000400,P00067,test,level_shift,0.2,,3,2286288393,success,,3,21.0,23.0,increase,2026-06-01 09:57:00+09:00,2026-06-01 09:59:00+09:00,25.0,primary
+window_0000434,P00073,test,level_shift,0.1,,10,3135101321,success,,10,4.0,13.0,increase,2026-06-02 17:37:00+09:00,2026-06-02 17:46:00+09:00,5.0,primary
+window_0000440,P00074,test,isolated_spike,0.45,,1,2900272952,success,,1,13.0,13.0,decrease,2026-06-07 08:26:00+09:00,2026-06-07 08:26:00+09:00,33.0,primary
+window_0000442,P00074,test,isolated_spike,0.45,,1,1199181311,success,,1,16.0,16.0,increase,2026-06-07 09:29:00+09:00,2026-06-07 09:29:00+09:00,29.0,primary
+window_0000443,P00074,test,isolated_spike,0.15,,1,3909612007,success,,1,6.0,6.0,increase,2026-06-07 09:49:00+09:00,2026-06-07 09:49:00+09:00,45.0,primary
+window_0000444,P00074,test,level_shift,0.2,,10,4284267155,success,,10,20.0,29.0,increase,2026-06-07 10:33:00+09:00,2026-06-07 10:42:00+09:00,1.0,primary
+window_0000458,P00077,test,variability_increase,,1.5,5,1360983447,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0000459,P00077,test,level_shift,0.3,,10,880388010,success,,10,19.0,28.0,increase,2026-06-05 07:19:00+09:00,2026-06-05 07:28:00+09:00,8.0,primary
+window_0000461,P00077,test,level_shift,0.3,,10,2258436020,failed,연속 유효 구간 부족,0,,,,,,,primary
+window_0000462,P00077,test,isolated_spike,0.3,,1,1539071192,success,,1,8.0,8.0,increase,2026-06-05 08:38:00+09:00,2026-06-05 08:38:00+09:00,30.0,primary
+window_0000469,P00079,test,variability_increase,,2.0,5,4003097277,success,,5,4.0,8.0,expand,2026-06-04 04:15:00+09:00,2026-06-04 04:19:00+09:00,2.0,auxiliary
+window_0000470,P00079,test,variability_increase,,3.0,5,2683939433,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0000471,P00079,test,level_shift,0.2,,5,2228402313,success,,5,17.0,21.0,decrease,2026-06-04 05:28:00+09:00,2026-06-04 05:32:00+09:00,11.0,primary
+window_0000472,P00079,test,level_shift,0.1,,3,1614337854,success,,3,19.0,21.0,decrease,2026-06-04 06:00:00+09:00,2026-06-04 06:02:00+09:00,39.0,primary
+window_0000525,P00088,test,level_shift,0.1,,10,993003541,success,,10,11.0,20.0,increase,2026-06-06 11:27:00+09:00,2026-06-06 11:36:00+09:00,5.0,primary
+window_0000528,P00088,test,isolated_spike,0.45,,1,3016693143,success,,1,5.0,5.0,increase,2026-06-06 12:51:00+09:00,2026-06-06 12:51:00+09:00,32.0,primary
+window_0000566,P00095,test,level_shift,0.3,,5,3895173112,success,,5,4.0,8.0,increase,2026-06-05 22:42:00+09:00,2026-06-05 22:46:00+09:00,14.0,primary
+window_0000567,P00095,test,isolated_spike,0.15,,1,3567103672,success,,1,27.0,27.0,decrease,2026-06-05 23:35:00+09:00,2026-06-05 23:35:00+09:00,44.0,primary
+window_0000570,P00095,test,level_shift,0.2,,3,3241127905,success,,3,3.0,5.0,increase,2026-06-06 00:41:00+09:00,2026-06-06 00:43:00+09:00,12.0,primary
+window_0000571,P00096,test,variability_increase,,1.5,10,2331742497,failed,연속 유효 구간 부족,0,,,,,,,auxiliary
+window_0000572,P00096,test,variability_increase,,1.5,10,3568823267,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0000573,P00096,test,isolated_spike,0.15,,1,130962856,success,,1,14.0,14.0,decrease,2026-06-07 09:28:00+09:00,2026-06-07 09:28:00+09:00,36.0,primary
+window_0000650,P00109,test,level_shift,0.2,,5,2246979545,success,,5,24.0,28.0,increase,2026-06-02 09:38:00+09:00,2026-06-02 09:42:00+09:00,17.0,primary
+window_0000651,P00109,test,variability_increase,,1.5,10,2935118751,success,,10,17.0,26.0,expand,2026-06-02 10:01:00+09:00,2026-06-02 10:10:00+09:00,8.0,auxiliary
+window_0000652,P00109,test,isolated_spike,0.15,,1,1150538033,success,,1,1.0,1.0,increase,2026-06-02 10:15:00+09:00,2026-06-02 10:15:00+09:00,43.0,primary
+window_0000653,P00109,test,isolated_spike,0.3,,1,668470698,success,,1,26.0,26.0,increase,2026-06-02 11:10:00+09:00,2026-06-02 11:10:00+09:00,31.0,primary
+window_0000695,P00116,test,isolated_spike,0.3,,1,1283337095,success,,1,22.0,22.0,increase,2026-06-07 06:53:00+09:00,2026-06-07 06:53:00+09:00,30.0,primary
+window_0000696,P00116,test,variability_increase,,3.0,10,320055789,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0000715,P00120,test,isolated_spike,0.45,,1,1666735007,success,,1,2.0,2.0,increase,2026-06-07 03:11:00+09:00,2026-06-07 03:11:00+09:00,27.0,primary
+window_0000717,P00120,test,level_shift,0.1,,10,3303637649,success,,10,18.0,27.0,increase,2026-06-07 04:27:00+09:00,2026-06-07 04:36:00+09:00,9.0,primary
+window_0000719,P00120,test,level_shift,0.2,,10,469558551,success,,10,5.0,14.0,increase,2026-06-07 05:14:00+09:00,2026-06-07 05:23:00+09:00,10.0,primary
+window_0000720,P00120,test,isolated_spike,0.3,,1,4271850467,success,,1,18.0,18.0,increase,2026-06-07 05:57:00+09:00,2026-06-07 05:57:00+09:00,34.0,primary
+window_0000723,P00121,test,variability_increase,,1.5,5,3630628047,success,,5,21.0,25.0,expand,2026-06-06 20:34:00+09:00,2026-06-06 20:38:00+09:00,13.0,auxiliary
+window_0000724,P00121,test,variability_increase,,2.0,5,3277553777,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0000725,P00121,test,level_shift,0.1,,3,361264401,success,,3,3.0,5.0,decrease,2026-06-06 21:16:00+09:00,2026-06-06 21:18:00+09:00,27.0,primary
+window_0000805,P00135,test,isolated_spike,0.15,,1,4272965453,success,,1,26.0,26.0,decrease,2026-06-01 10:39:00+09:00,2026-06-01 10:39:00+09:00,28.0,primary
+window_0000806,P00135,test,level_shift,0.3,,5,548458422,success,,5,22.0,26.0,increase,2026-06-01 11:05:00+09:00,2026-06-01 11:09:00+09:00,8.0,primary
+window_0000807,P00135,test,isolated_spike,0.15,,1,47198101,success,,1,24.0,24.0,increase,2026-06-01 11:37:00+09:00,2026-06-01 11:37:00+09:00,38.0,primary
+window_0000809,P00135,test,level_shift,0.2,,10,1440508451,success,,10,1.0,10.0,increase,2026-06-01 12:14:00+09:00,2026-06-01 12:23:00+09:00,2.0,primary
+window_0000831,P00139,test,variability_increase,,2.0,5,437025644,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0000832,P00139,test,level_shift,0.2,,10,2346078272,success,,10,19.0,28.0,increase,2026-06-01 12:51:00+09:00,2026-06-01 13:00:00+09:00,13.0,primary
+window_0000833,P00139,test,variability_increase,,2.0,10,3972464316,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0000843,P00141,test,isolated_spike,0.15,,1,2504838718,success,,1,2.0,2.0,increase,2026-06-01 07:30:00+09:00,2026-06-01 07:30:00+09:00,43.0,primary
+window_0000844,P00141,test,variability_increase,,1.5,10,1439263197,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0000845,P00141,test,level_shift,0.3,,10,3673907259,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,primary
+window_0000846,P00141,test,isolated_spike,0.3,,1,2810047155,success,,1,18.0,18.0,increase,2026-06-01 09:16:00+09:00,2026-06-01 09:16:00+09:00,42.0,primary
+window_0000925,P00155,test,level_shift,0.3,,3,353313778,success,,3,6.0,8.0,increase,2026-06-06 03:57:00+09:00,2026-06-06 03:59:00+09:00,22.0,primary
+window_0000927,P00155,test,level_shift,0.3,,10,2523776275,success,,10,8.0,17.0,increase,2026-06-06 04:59:00+09:00,2026-06-06 05:08:00+09:00,10.0,primary
+window_0000928,P00155,test,variability_increase,,3.0,5,2692579801,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0000930,P00155,test,variability_increase,,2.0,5,2430107055,success,,5,10.0,14.0,expand,2026-06-06 06:31:00+09:00,2026-06-06 06:35:00+09:00,2.0,auxiliary
+window_0000944,P00158,test,isolated_spike,0.3,,1,1487320729,success,,1,18.0,18.0,increase,2026-06-03 16:54:00+09:00,2026-06-03 16:54:00+09:00,29.0,primary
+window_0000967,P00162,test,level_shift,0.2,,3,2988591236,success,,3,19.0,21.0,increase,2026-06-02 20:43:00+09:00,2026-06-02 20:45:00+09:00,24.0,primary
+window_0000970,P00162,test,variability_increase,,3.0,5,1103751007,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0000971,P00162,test,variability_increase,,2.0,10,3147910235,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0000972,P00162,test,variability_increase,,3.0,10,2280970275,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0000973,P00163,test,isolated_spike,0.45,,1,1580726952,success,,1,23.0,23.0,increase,2026-06-05 22:10:00+09:00,2026-06-05 22:10:00+09:00,25.0,primary
+window_0000974,P00163,test,isolated_spike,0.15,,1,821939766,success,,1,27.0,27.0,increase,2026-06-05 22:44:00+09:00,2026-06-05 22:44:00+09:00,33.0,primary
+window_0000975,P00163,test,level_shift,0.1,,5,4232855360,success,,5,5.0,9.0,increase,2026-06-05 22:52:00+09:00,2026-06-05 22:56:00+09:00,12.0,primary
+window_0000977,P00163,test,isolated_spike,0.15,,1,1372656002,success,,1,1.0,1.0,increase,2026-06-05 23:48:00+09:00,2026-06-05 23:48:00+09:00,30.0,primary
+window_0000983,P00164,test,level_shift,0.1,,10,1031264196,success,,10,9.0,18.0,increase,2026-06-01 09:23:00+09:00,2026-06-01 09:32:00+09:00,21.0,primary
+window_0000991,P00166,test,isolated_spike,0.3,,1,970007235,success,,1,24.0,24.0,decrease,2026-06-04 13:01:00+09:00,2026-06-04 13:01:00+09:00,43.0,primary
+window_0000992,P00166,test,isolated_spike,0.45,,1,432302000,success,,1,24.0,24.0,increase,2026-06-04 13:31:00+09:00,2026-06-04 13:31:00+09:00,33.0,primary
+window_0000993,P00166,test,isolated_spike,0.15,,1,2892487870,success,,1,15.0,15.0,increase,2026-06-04 13:52:00+09:00,2026-06-04 13:52:00+09:00,45.0,primary
+window_0000995,P00166,test,level_shift,0.3,,5,1987453070,success,,5,10.0,14.0,increase,2026-06-04 14:47:00+09:00,2026-06-04 14:51:00+09:00,13.0,primary
+window_0000996,P00166,test,level_shift,0.3,,3,4228922796,success,,3,15.0,17.0,increase,2026-06-04 15:22:00+09:00,2026-06-04 15:24:00+09:00,17.0,primary
+window_0001027,P00172,test,level_shift,0.1,,10,960340221,success,,10,7.0,16.0,increase,2026-06-06 16:48:00+09:00,2026-06-06 16:57:00+09:00,4.0,primary
+window_0001029,P00172,test,isolated_spike,0.3,,1,2579638213,success,,1,24.0,24.0,increase,2026-06-06 18:05:00+09:00,2026-06-06 18:05:00+09:00,43.0,primary
+window_0001031,P00172,test,isolated_spike,0.3,,1,1419416993,success,,1,28.0,28.0,increase,2026-06-06 19:09:00+09:00,2026-06-06 19:09:00+09:00,31.0,primary
+window_0001069,P00179,test,variability_increase,,1.5,5,1843402950,success,,5,6.0,10.0,expand,2026-06-01 13:06:00+09:00,2026-06-01 13:10:00+09:00,4.0,auxiliary
+window_0001071,P00179,test,isolated_spike,0.45,,1,680779930,success,,1,11.0,11.0,increase,2026-06-01 14:11:00+09:00,2026-06-01 14:11:00+09:00,31.0,primary
+window_0001099,P00184,test,level_shift,0.1,,5,3354609791,success,,5,12.0,16.0,increase,2026-06-07 22:08:00+09:00,2026-06-07 22:12:00+09:00,14.0,primary
+window_0001101,P00184,test,level_shift,0.3,,5,2860227327,success,,5,25.0,29.0,increase,2026-06-07 23:21:00+09:00,2026-06-07 23:25:00+09:00,11.0,primary
+window_0001104,P00184,test,variability_increase,,1.5,10,249861322,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0001111,P00186,test,variability_increase,,3.0,10,4013591517,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0001115,P00186,test,isolated_spike,0.45,,1,1024188117,success,,1,4.0,4.0,decrease,2026-06-01 06:14:00+09:00,2026-06-01 06:14:00+09:00,36.0,primary
+window_0001117,P00187,test,isolated_spike,0.3,,1,3407967039,success,,1,14.0,14.0,increase,2026-06-07 03:29:00+09:00,2026-06-07 03:29:00+09:00,44.0,primary
+window_0001119,P00187,test,level_shift,0.3,,5,3332716479,success,,5,2.0,6.0,increase,2026-06-07 04:17:00+09:00,2026-06-07 04:21:00+09:00,16.0,primary
+window_0001152,P00192,test,level_shift,0.2,,3,4214928766,success,,3,22.0,24.0,increase,2026-06-06 14:54:00+09:00,2026-06-06 14:56:00+09:00,16.0,primary
+window_0001261,P00211,test,level_shift,0.1,,5,193268722,success,,5,25.0,29.0,increase,2026-06-01 17:02:00+09:00,2026-06-01 17:06:00+09:00,24.0,primary
+window_0001262,P00211,test,level_shift,0.3,,5,1658185433,success,,5,14.0,18.0,increase,2026-06-01 17:21:00+09:00,2026-06-01 17:25:00+09:00,21.0,primary
+window_0001264,P00211,test,variability_increase,,1.5,10,4049121746,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0001291,P00216,test,variability_increase,,2.0,10,3798467841,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0001292,P00216,test,isolated_spike,0.45,,1,1259213638,success,,1,25.0,25.0,increase,2026-06-06 00:58:00+09:00,2026-06-06 00:58:00+09:00,29.0,primary
+window_0001293,P00216,test,variability_increase,,1.5,10,635734991,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0001294,P00216,test,level_shift,0.1,,3,955040935,success,,3,13.0,15.0,decrease,2026-06-06 01:46:00+09:00,2026-06-06 01:48:00+09:00,27.0,primary
+window_0001303,P00218,test,isolated_spike,0.15,,1,3993075611,success,,1,23.0,23.0,increase,2026-06-07 00:14:00+09:00,2026-06-07 00:14:00+09:00,48.0,primary
+window_0001308,P00218,test,variability_increase,,1.5,5,1258750728,success,,5,9.0,13.0,expand,2026-06-07 02:30:00+09:00,2026-06-07 02:34:00+09:00,1.0,auxiliary
+window_0001321,P00221,test,level_shift,0.2,,10,1145725796,success,,10,16.0,25.0,increase,2026-06-05 21:12:00+09:00,2026-06-05 21:21:00+09:00,8.0,primary
+window_0001323,P00221,test,variability_increase,,1.5,5,122092416,success,,5,25.0,29.0,expand,2026-06-05 22:21:00+09:00,2026-06-05 22:25:00+09:00,4.0,auxiliary
+window_0001324,P00221,test,isolated_spike,0.3,,1,1688102624,success,,1,11.0,11.0,increase,2026-06-05 22:37:00+09:00,2026-06-05 22:37:00+09:00,34.0,primary
+window_0001325,P00221,test,level_shift,0.1,,3,3016524101,success,,3,14.0,16.0,increase,2026-06-05 23:10:00+09:00,2026-06-05 23:12:00+09:00,26.0,primary
+window_0001326,P00221,test,variability_increase,,2.0,5,3718282627,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0001400,P00234,test,isolated_spike,0.3,,1,1955367450,success,,1,29.0,29.0,decrease,2026-06-07 01:08:00+09:00,2026-06-07 01:08:00+09:00,29.0,primary
+window_0001401,P00234,test,level_shift,0.2,,5,31110059,success,,5,0.0,4.0,increase,2026-06-07 01:09:00+09:00,2026-06-07 01:13:00+09:00,16.0,primary
+window_0001402,P00234,test,level_shift,0.3,,10,794545529,success,,10,1.0,10.0,increase,2026-06-07 01:40:00+09:00,2026-06-07 01:49:00+09:00,21.0,primary
+window_0001403,P00234,test,isolated_spike,0.3,,1,4146407482,success,,1,27.0,27.0,increase,2026-06-07 02:36:00+09:00,2026-06-07 02:36:00+09:00,32.0,primary
+window_0001434,P00239,test,isolated_spike,0.45,,1,4087244408,success,,1,5.0,5.0,decrease,2026-06-06 04:48:00+09:00,2026-06-06 04:48:00+09:00,27.0,primary
+window_0001447,P00242,test,isolated_spike,0.15,,1,2606904560,success,,1,5.0,5.0,decrease,2026-06-01 04:12:00+09:00,2026-06-01 04:12:00+09:00,49.0,primary
+window_0001449,P00242,test,variability_increase,,2.0,5,3289290269,success,,5,5.0,9.0,expand,2026-06-01 05:12:00+09:00,2026-06-01 05:16:00+09:00,2.0,auxiliary
+window_0001452,P00242,test,level_shift,0.2,,10,3703052692,success,,10,0.0,9.0,increase,2026-06-01 06:37:00+09:00,2026-06-01 06:46:00+09:00,21.0,primary
+window_0001483,P00248,test,isolated_spike,0.45,,1,2192836963,success,,1,1.0,1.0,increase,2026-06-05 12:14:00+09:00,2026-06-05 12:14:00+09:00,29.0,primary
+window_0001485,P00248,test,isolated_spike,0.15,,1,1130741165,success,,1,19.0,19.0,increase,2026-06-05 13:32:00+09:00,2026-06-05 13:32:00+09:00,31.0,primary
+window_0001488,P00248,test,isolated_spike,0.15,,1,281097567,success,,1,14.0,14.0,increase,2026-06-05 14:57:00+09:00,2026-06-05 14:57:00+09:00,38.0,primary
+window_0001498,P00250,test,level_shift,0.1,,3,2921165152,success,,3,16.0,18.0,increase,2026-06-06 23:00:00+09:00,2026-06-06 23:02:00+09:00,44.0,primary
+window_0001499,P00250,test,isolated_spike,0.45,,1,1811636791,success,,1,21.0,21.0,increase,2026-06-06 23:35:00+09:00,2026-06-06 23:35:00+09:00,30.0,primary
+window_0001550,P00259,test,variability_increase,,1.5,10,2210499965,failed,연속 유효 구간 부족,0,,,,,,,auxiliary
+window_0001554,P00259,test,level_shift,0.1,,5,236900824,success,,5,9.0,13.0,increase,2026-06-06 01:54:00+09:00,2026-06-06 01:58:00+09:00,23.0,primary
+window_0001628,P00272,test,level_shift,0.3,,3,1250524945,success,,3,6.0,8.0,increase,2026-06-04 11:24:00+09:00,2026-06-04 11:26:00+09:00,22.0,primary
+window_0001632,P00272,test,variability_increase,,3.0,5,3887316417,success,,5,1.0,5.0,expand,2026-06-04 13:19:00+09:00,2026-06-04 13:23:00+09:00,1.0,auxiliary
+window_0001723,P00288,test,isolated_spike,0.45,,1,4081074020,success,,1,13.0,13.0,increase,2026-06-02 06:16:00+09:00,2026-06-02 06:16:00+09:00,28.0,primary
+window_0001724,P00288,test,variability_increase,,1.5,5,557118300,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0001778,P00297,test,isolated_spike,0.15,,1,4224692546,success,,1,8.0,8.0,increase,2026-06-03 16:47:00+09:00,2026-06-03 16:47:00+09:00,37.0,primary
+window_0001780,P00297,test,isolated_spike,0.3,,1,2978588754,success,,1,14.0,14.0,increase,2026-06-03 17:53:00+09:00,2026-06-03 17:53:00+09:00,30.0,primary
+window_0001867,P00312,test,level_shift,0.2,,10,1149736408,success,,10,11.0,20.0,increase,2026-06-06 12:41:00+09:00,2026-06-06 12:50:00+09:00,2.0,primary
+window_0001870,P00312,test,isolated_spike,0.45,,1,300758875,success,,1,3.0,3.0,increase,2026-06-06 14:03:00+09:00,2026-06-06 14:03:00+09:00,27.0,primary
+window_0001872,P00312,test,variability_increase,,2.0,10,2213696057,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0001927,P00322,test,isolated_spike,0.15,,1,180446195,success,,1,0.0,0.0,increase,2026-06-02 03:07:00+09:00,2026-06-02 03:07:00+09:00,36.0,primary
+window_0001928,P00322,test,variability_increase,,3.0,10,1042856206,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0001930,P00322,test,isolated_spike,0.15,,1,544215618,success,,1,0.0,0.0,increase,2026-06-02 04:37:00+09:00,2026-06-02 04:37:00+09:00,36.0,primary
+window_0001931,P00322,test,level_shift,0.1,,10,1596196462,success,,10,4.0,13.0,increase,2026-06-02 05:11:00+09:00,2026-06-02 05:20:00+09:00,3.0,primary
+window_0001932,P00322,test,isolated_spike,0.3,,1,2462177619,success,,1,24.0,24.0,increase,2026-06-02 06:01:00+09:00,2026-06-02 06:01:00+09:00,27.0,primary
+window_0001942,P00324,test,variability_increase,,3.0,5,3512130402,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0001952,P00326,test,variability_increase,,2.0,10,493859087,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0001954,P00326,test,level_shift,0.1,,10,2645965379,success,,10,20.0,29.0,increase,2026-06-05 06:58:00+09:00,2026-06-05 07:07:00+09:00,6.0,primary
+window_0001955,P00326,test,isolated_spike,0.3,,1,1619517704,success,,1,4.0,4.0,increase,2026-06-05 07:12:00+09:00,2026-06-05 07:12:00+09:00,39.0,primary
+window_0001994,P00333,test,level_shift,0.2,,5,186230584,success,,5,19.0,23.0,increase,2026-06-04 12:21:00+09:00,2026-06-04 12:25:00+09:00,10.0,primary
+window_0001995,P00333,test,level_shift,0.2,,5,3876957407,success,,5,5.0,9.0,increase,2026-06-04 12:37:00+09:00,2026-06-04 12:41:00+09:00,13.0,primary
+window_0001996,P00333,test,variability_increase,,3.0,10,1562728178,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0001997,P00333,test,level_shift,0.1,,3,3897204038,success,,3,7.0,9.0,increase,2026-06-04 13:39:00+09:00,2026-06-04 13:41:00+09:00,34.0,primary
+window_0001998,P00333,test,isolated_spike,0.15,,1,3203925683,success,,1,5.0,5.0,decrease,2026-06-04 14:07:00+09:00,2026-06-04 14:07:00+09:00,35.0,primary
+window_0002035,P00340,test,variability_increase,,2.0,10,2785000727,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0002040,P00340,test,level_shift,0.1,,3,3190303458,success,,3,7.0,9.0,increase,2026-06-06 02:48:00+09:00,2026-06-06 02:50:00+09:00,19.0,primary
+window_0002042,P00341,test,isolated_spike,0.15,,1,1870335490,success,,1,12.0,12.0,decrease,2026-06-07 10:28:00+09:00,2026-06-07 10:28:00+09:00,40.0,primary
+window_0002044,P00341,test,isolated_spike,0.3,,1,1515695166,success,,1,25.0,25.0,increase,2026-06-07 11:41:00+09:00,2026-06-07 11:41:00+09:00,37.0,primary
+window_0002045,P00341,test,variability_increase,,1.5,5,2495338433,success,,5,14.0,18.0,expand,2026-06-07 12:00:00+09:00,2026-06-07 12:04:00+09:00,5.0,auxiliary
+window_0002120,P00354,test,level_shift,0.1,,10,3404479743,success,,10,10.0,19.0,increase,2026-06-06 09:22:00+09:00,2026-06-06 09:31:00+09:00,20.0,primary
+window_0002122,P00354,test,isolated_spike,0.45,,1,2263521101,success,,1,29.0,29.0,increase,2026-06-06 10:41:00+09:00,2026-06-06 10:41:00+09:00,28.0,primary
+window_0002124,P00354,test,isolated_spike,0.3,,1,1115966461,success,,1,0.0,0.0,increase,2026-06-06 11:12:00+09:00,2026-06-06 11:12:00+09:00,30.0,primary
+window_0002138,P00357,test,variability_increase,,1.5,5,3999726812,success,,5,0.0,4.0,expand,2026-06-03 13:02:00+09:00,2026-06-03 13:06:00+09:00,1.0,auxiliary
+window_0002140,P00357,test,variability_increase,,2.0,5,4286334124,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0002141,P00357,test,isolated_spike,0.15,,1,163825853,success,,1,8.0,8.0,increase,2026-06-03 14:40:00+09:00,2026-06-03 14:40:00+09:00,35.0,primary
+window_0002164,P00361,test,variability_increase,,1.5,10,3674360819,failed,연속 유효 구간 부족,0,,,,,,,auxiliary
+window_0002165,P00361,test,level_shift,0.1,,10,54341518,success,,10,12.0,21.0,increase,2026-06-07 15:02:00+09:00,2026-06-07 15:11:00+09:00,6.0,primary
+window_0002166,P00361,test,variability_increase,,3.0,5,586531825,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0002167,P00362,test,variability_increase,,1.5,5,3344204536,success,,5,2.0,6.0,expand,2026-06-01 22:18:00+09:00,2026-06-01 22:22:00+09:00,5.0,auxiliary
+window_0002168,P00362,test,level_shift,0.3,,3,1100747540,success,,3,22.0,24.0,increase,2026-06-01 23:08:00+09:00,2026-06-01 23:10:00+09:00,22.0,primary
+window_0002172,P00362,test,variability_increase,,3.0,10,3301151146,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0002174,P00363,test,variability_increase,,3.0,5,468112134,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0002176,P00363,test,variability_increase,,2.0,10,4136885655,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0002177,P00363,test,isolated_spike,0.45,,1,3611103933,success,,1,9.0,9.0,increase,2026-06-01 15:31:00+09:00,2026-06-01 15:31:00+09:00,29.0,primary
+window_0002178,P00363,test,isolated_spike,0.3,,1,891161816,success,,1,29.0,29.0,increase,2026-06-01 16:21:00+09:00,2026-06-01 16:21:00+09:00,31.0,primary
+window_0002251,P00376,test,level_shift,0.1,,5,1079176937,success,,5,17.0,21.0,increase,2026-06-05 02:05:00+09:00,2026-06-05 02:09:00+09:00,7.0,primary
+window_0002252,P00376,test,isolated_spike,0.3,,1,330937864,success,,1,10.0,10.0,increase,2026-06-05 02:28:00+09:00,2026-06-05 02:28:00+09:00,27.0,primary
+window_0002263,P00378,test,variability_increase,,1.5,5,3652098678,success,,5,1.0,5.0,expand,2026-06-05 15:12:00+09:00,2026-06-05 15:16:00+09:00,4.0,auxiliary
+window_0002265,P00378,test,isolated_spike,0.3,,1,843090970,success,,1,15.0,15.0,increase,2026-06-05 16:26:00+09:00,2026-06-05 16:26:00+09:00,31.0,primary
+window_0002266,P00378,test,isolated_spike,0.3,,1,1746544544,success,,1,8.0,8.0,decrease,2026-06-05 16:49:00+09:00,2026-06-05 16:49:00+09:00,33.0,primary
+window_0002383,P00398,test,level_shift,0.1,,5,2337432088,success,,5,21.0,25.0,increase,2026-06-01 09:41:00+09:00,2026-06-01 09:45:00+09:00,11.0,primary
+window_0002384,P00398,test,variability_increase,,2.0,5,1222929731,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0002387,P00398,test,variability_increase,,1.5,10,3643773249,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0002402,P00401,test,variability_increase,,1.5,10,405247838,failed,연속 유효 구간 부족,0,,,,,,,auxiliary
+window_0002405,P00401,test,level_shift,0.2,,3,1866541489,success,,3,17.0,19.0,decrease,2026-06-07 23:46:00+09:00,2026-06-07 23:48:00+09:00,26.0,primary
+window_0002406,P00401,test,variability_increase,,2.0,5,1840242459,success,,5,16.0,20.0,expand,2026-06-08 00:15:00+09:00,2026-06-08 00:19:00+09:00,2.0,auxiliary
+window_0002461,P00411,test,level_shift,0.1,,5,2481872606,success,,5,11.0,15.0,decrease,2026-06-07 14:36:00+09:00,2026-06-07 14:40:00+09:00,26.0,primary
+window_0002462,P00411,test,level_shift,0.1,,5,1678794976,success,,5,19.0,23.0,increase,2026-06-07 15:14:00+09:00,2026-06-07 15:18:00+09:00,24.0,primary
+window_0002465,P00411,test,isolated_spike,0.45,,1,1539959108,success,,1,24.0,24.0,increase,2026-06-07 16:49:00+09:00,2026-06-07 16:49:00+09:00,31.0,primary
+window_0002466,P00411,test,variability_increase,,1.5,5,1735417867,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0002474,P00413,test,isolated_spike,0.3,,1,3098754279,success,,1,13.0,13.0,increase,2026-06-06 23:47:00+09:00,2026-06-06 23:47:00+09:00,48.0,primary
+window_0002476,P00413,test,isolated_spike,0.45,,1,1992695459,success,,1,15.0,15.0,decrease,2026-06-07 00:49:00+09:00,2026-06-07 00:49:00+09:00,35.0,primary
+window_0002477,P00413,test,variability_increase,,3.0,10,90034014,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0002491,P00416,test,variability_increase,,2.0,10,4221286419,failed,연속 유효 구간 부족,0,,,,,,,auxiliary
+window_0002495,P00416,test,level_shift,0.3,,3,4198075670,success,,3,3.0,5.0,increase,2026-06-02 13:14:00+09:00,2026-06-02 13:16:00+09:00,19.0,primary
+window_0002541,P00424,test,variability_increase,,2.0,5,3351878259,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0002543,P00424,test,level_shift,0.3,,5,2746763936,success,,5,12.0,16.0,increase,2026-06-04 14:13:00+09:00,2026-06-04 14:17:00+09:00,6.0,primary
+window_0002544,P00424,test,variability_increase,,3.0,10,293577076,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0002551,P00426,test,level_shift,0.1,,3,792799655,success,,3,15.0,17.0,increase,2026-06-06 22:53:00+09:00,2026-06-06 22:55:00+09:00,31.0,primary
+window_0002553,P00426,test,level_shift,0.3,,10,505018372,success,,10,12.0,21.0,increase,2026-06-06 23:50:00+09:00,2026-06-06 23:59:00+09:00,5.0,primary
+window_0002555,P00426,test,level_shift,0.2,,5,712237962,success,,5,7.0,11.0,increase,2026-06-07 00:45:00+09:00,2026-06-07 00:49:00+09:00,12.0,primary
+window_0002582,P00431,test,isolated_spike,0.3,,1,1175171799,success,,1,14.0,14.0,decrease,2026-06-05 00:46:00+09:00,2026-06-05 00:46:00+09:00,37.0,primary
+window_0002585,P00431,test,variability_increase,,2.0,10,2044457702,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0002586,P00431,test,isolated_spike,0.15,,1,4100909631,success,,1,23.0,23.0,increase,2026-06-05 02:55:00+09:00,2026-06-05 02:55:00+09:00,48.0,primary
+window_0002623,P00438,test,variability_increase,,2.0,10,1700622886,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0002626,P00438,test,variability_increase,,1.5,5,2194254171,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0002628,P00438,test,variability_increase,,3.0,10,3553288301,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0002638,P00440,test,variability_increase,,1.5,5,3326167792,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0002768,P00462,test,variability_increase,,2.0,10,3950438917,failed,연속 유효 구간 부족,0,,,,,,,auxiliary
+window_0002769,P00462,test,level_shift,0.2,,3,3817160695,success,,3,2.0,4.0,increase,2026-06-05 18:21:00+09:00,2026-06-05 18:23:00+09:00,18.0,primary
+window_0002770,P00462,test,level_shift,0.3,,5,2676211550,success,,5,7.0,11.0,increase,2026-06-05 18:56:00+09:00,2026-06-05 19:00:00+09:00,17.0,primary
+window_0002771,P00462,test,level_shift,0.3,,10,3244341391,success,,10,5.0,14.0,increase,2026-06-05 19:24:00+09:00,2026-06-05 19:33:00+09:00,19.0,primary
+window_0002772,P00462,test,variability_increase,,3.0,5,2486165797,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0002788,P00465,test,variability_increase,,3.0,5,3272264236,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0002810,P00469,test,level_shift,0.2,,3,4095502014,success,,3,5.0,7.0,increase,2026-06-02 02:13:00+09:00,2026-06-02 02:15:00+09:00,25.0,primary
+window_0002812,P00469,test,variability_increase,,3.0,10,2353029162,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0002813,P00469,test,variability_increase,,1.5,5,802530441,success,,5,10.0,14.0,expand,2026-06-02 03:48:00+09:00,2026-06-02 03:52:00+09:00,8.0,auxiliary
+window_0002814,P00469,test,variability_increase,,1.5,10,3218953587,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0002835,P00473,test,variability_increase,,3.0,5,3091453452,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0002836,P00473,test,level_shift,0.3,,3,2868697049,success,,3,5.0,7.0,increase,2026-06-01 13:44:00+09:00,2026-06-01 13:46:00+09:00,25.0,primary
+window_0002837,P00473,test,variability_increase,,3.0,10,4179572601,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0002860,P00477,test,variability_increase,,3.0,5,1490736094,success,,5,14.0,18.0,expand,2026-06-07 10:44:00+09:00,2026-06-07 10:48:00+09:00,1.0,auxiliary
+window_0002899,P00484,test,isolated_spike,0.15,,1,4292331273,success,,1,27.0,27.0,increase,2026-06-05 06:05:00+09:00,2026-06-05 06:05:00+09:00,42.0,primary
+window_0002900,P00484,test,level_shift,0.2,,3,2382417165,success,,3,27.0,29.0,increase,2026-06-05 06:35:00+09:00,2026-06-05 06:37:00+09:00,26.0,primary
+window_0002902,P00484,test,level_shift,0.3,,10,2959461271,success,,10,19.0,28.0,increase,2026-06-05 07:27:00+09:00,2026-06-05 07:36:00+09:00,4.0,primary
+window_0002903,P00484,test,level_shift,0.1,,5,1289833588,success,,5,15.0,19.0,increase,2026-06-05 07:53:00+09:00,2026-06-05 07:57:00+09:00,15.0,primary
+window_0002929,P00489,test,isolated_spike,0.15,,1,3571722575,success,,1,14.0,14.0,decrease,2026-06-06 23:38:00+09:00,2026-06-06 23:38:00+09:00,39.0,primary
+window_0002931,P00489,test,level_shift,0.2,,5,1983615900,success,,5,13.0,17.0,increase,2026-06-07 00:37:00+09:00,2026-06-07 00:41:00+09:00,24.0,primary
+window_0002932,P00489,test,level_shift,0.3,,5,1222521992,success,,5,14.0,18.0,increase,2026-06-07 01:08:00+09:00,2026-06-07 01:12:00+09:00,17.0,primary
+window_0002934,P00489,test,variability_increase,,3.0,5,876312162,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0002966,P00495,test,variability_increase,,3.0,10,1285970650,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0002967,P00495,test,variability_increase,,1.5,5,1168573451,success,,5,10.0,14.0,expand,2026-06-05 13:40:00+09:00,2026-06-05 13:44:00+09:00,5.0,auxiliary
+window_0002997,P00500,test,level_shift,0.2,,3,4160715687,success,,3,9.0,11.0,increase,2026-06-02 06:52:00+09:00,2026-06-02 06:54:00+09:00,19.0,primary
+window_0002999,P00500,test,isolated_spike,0.15,,1,1721119100,success,,1,21.0,21.0,increase,2026-06-02 08:04:00+09:00,2026-06-02 08:04:00+09:00,32.0,primary
+window_0003056,P00510,test,variability_increase,,1.5,10,3199501653,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0003057,P00510,test,level_shift,0.2,,3,4279941322,success,,3,18.0,20.0,increase,2026-06-01 20:56:00+09:00,2026-06-01 20:58:00+09:00,30.0,primary
+window_0003058,P00510,test,isolated_spike,0.3,,1,460761117,success,,1,10.0,10.0,increase,2026-06-01 21:18:00+09:00,2026-06-01 21:18:00+09:00,33.0,primary
+window_0003059,P00510,test,variability_increase,,1.5,5,3377593433,success,,5,25.0,29.0,expand,2026-06-01 22:03:00+09:00,2026-06-01 22:07:00+09:00,5.0,auxiliary
+window_0003097,P00517,test,variability_increase,,2.0,5,2062111150,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0003098,P00517,test,isolated_spike,0.3,,1,403618252,success,,1,3.0,3.0,increase,2026-06-06 14:01:00+09:00,2026-06-06 14:01:00+09:00,30.0,primary
+window_0003099,P00517,test,level_shift,0.1,,5,1531247306,success,,5,9.0,13.0,increase,2026-06-06 14:37:00+09:00,2026-06-06 14:41:00+09:00,12.0,primary
+window_0003100,P00517,test,level_shift,0.3,,3,2899737529,success,,3,12.0,14.0,increase,2026-06-06 15:10:00+09:00,2026-06-06 15:12:00+09:00,18.0,primary
+window_0003101,P00517,test,level_shift,0.3,,3,586065982,success,,3,6.0,8.0,increase,2026-06-06 15:34:00+09:00,2026-06-06 15:36:00+09:00,19.0,primary
+window_0003102,P00517,test,level_shift,0.2,,10,428363334,failed,연속 유효 구간 부족,0,,,,,,,primary
+window_0003170,P00529,test,isolated_spike,0.45,,1,3040496167,success,,1,24.0,24.0,increase,2026-06-07 01:08:00+09:00,2026-06-07 01:08:00+09:00,28.0,primary
+window_0003172,P00529,test,variability_increase,,2.0,5,2715090980,success,,5,12.0,16.0,expand,2026-06-07 01:56:00+09:00,2026-06-07 02:00:00+09:00,4.0,auxiliary
+window_0003173,P00529,test,level_shift,0.1,,3,991444535,success,,3,18.0,20.0,increase,2026-06-07 02:32:00+09:00,2026-06-07 02:34:00+09:00,25.0,primary
+window_0003183,P00531,test,isolated_spike,0.45,,1,3097155664,success,,1,17.0,17.0,increase,2026-06-06 01:20:00+09:00,2026-06-06 01:20:00+09:00,25.0,primary
+window_0003242,P00541,test,isolated_spike,0.15,,1,4755808,success,,1,5.0,5.0,increase,2026-06-05 00:24:00+09:00,2026-06-05 00:24:00+09:00,35.0,primary
+window_0003243,P00541,test,isolated_spike,0.45,,1,3015770758,success,,1,7.0,7.0,increase,2026-06-05 00:56:00+09:00,2026-06-05 00:56:00+09:00,28.0,primary
+window_0003244,P00541,test,variability_increase,,1.5,10,2873558886,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0003247,P00542,test,level_shift,0.3,,10,390108332,failed,연속 유효 구간 부족,0,,,,,,,primary
+window_0003248,P00542,test,isolated_spike,0.3,,1,304662148,success,,1,19.0,19.0,increase,2026-06-01 05:33:00+09:00,2026-06-01 05:33:00+09:00,29.0,primary
+window_0003250,P00542,test,isolated_spike,0.3,,1,3912387155,success,,1,17.0,17.0,decrease,2026-06-01 06:31:00+09:00,2026-06-01 06:31:00+09:00,30.0,primary
+window_0003252,P00542,test,variability_increase,,3.0,5,4185487230,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0003373,P00563,test,isolated_spike,0.15,,1,1836585663,success,,1,14.0,14.0,increase,2026-06-04 13:35:00+09:00,2026-06-04 13:35:00+09:00,39.0,primary
+window_0003374,P00563,test,level_shift,0.2,,10,3931345194,success,,10,16.0,25.0,increase,2026-06-04 14:07:00+09:00,2026-06-04 14:16:00+09:00,6.0,primary
+window_0003375,P00563,test,isolated_spike,0.15,,1,161791765,success,,1,8.0,8.0,increase,2026-06-04 14:29:00+09:00,2026-06-04 14:29:00+09:00,35.0,primary
+window_0003376,P00563,test,variability_increase,,1.5,5,1099109439,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0003469,P00579,test,isolated_spike,0.3,,1,2556253017,success,,1,9.0,9.0,increase,2026-06-07 10:57:00+09:00,2026-06-07 10:57:00+09:00,32.0,primary
+window_0003473,P00579,test,level_shift,0.3,,3,3658709417,success,,3,16.0,18.0,increase,2026-06-07 13:04:00+09:00,2026-06-07 13:06:00+09:00,20.0,primary
+window_0003505,P00585,test,level_shift,0.3,,5,213635681,success,,5,12.0,16.0,increase,2026-06-07 08:23:00+09:00,2026-06-07 08:27:00+09:00,10.0,primary
+window_0003508,P00585,test,isolated_spike,0.45,,1,761478471,success,,1,26.0,26.0,increase,2026-06-07 10:07:00+09:00,2026-06-07 10:07:00+09:00,29.0,primary
+window_0003509,P00585,test,level_shift,0.3,,5,2228164456,success,,5,13.0,17.0,increase,2026-06-07 10:24:00+09:00,2026-06-07 10:28:00+09:00,16.0,primary
+window_0003531,P00589,test,variability_increase,,2.0,10,1395133498,failed,연속 유효 구간 부족,0,,,,,,,auxiliary
+window_0003532,P00589,test,level_shift,0.2,,5,574984289,success,,5,20.0,24.0,increase,2026-06-07 01:28:00+09:00,2026-06-07 01:32:00+09:00,20.0,primary
+window_0003533,P00589,test,level_shift,0.1,,10,1364382365,failed,연속 유효 구간 부족,0,,,,,,,primary
+window_0003534,P00589,test,isolated_spike,0.15,,1,778224689,success,,1,9.0,9.0,increase,2026-06-07 02:17:00+09:00,2026-06-07 02:17:00+09:00,30.0,primary
+window_0003590,P00599,test,level_shift,0.1,,5,3875942903,success,,5,7.0,11.0,increase,2026-06-02 07:15:00+09:00,2026-06-02 07:19:00+09:00,12.0,primary
+window_0003591,P00599,test,isolated_spike,0.45,,1,412882988,success,,1,15.0,15.0,increase,2026-06-02 07:53:00+09:00,2026-06-02 07:53:00+09:00,25.0,primary
+window_0003592,P00599,test,level_shift,0.2,,5,3109078418,success,,5,15.0,19.0,increase,2026-06-02 08:23:00+09:00,2026-06-02 08:27:00+09:00,20.0,primary
+window_0003593,P00599,test,level_shift,0.3,,10,2791594167,success,,10,2.0,11.0,increase,2026-06-02 08:40:00+09:00,2026-06-02 08:49:00+09:00,6.0,primary
+window_0003684,P00614,test,variability_increase,,1.5,5,1317764887,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0003687,P00615,test,variability_increase,,1.5,10,3761843665,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0003689,P00615,test,isolated_spike,0.45,,1,33369779,success,,1,23.0,23.0,increase,2026-06-05 18:12:00+09:00,2026-06-05 18:12:00+09:00,27.0,primary
+window_0003698,P00617,test,variability_increase,,3.0,5,4147560902,success,,5,4.0,8.0,expand,2026-06-03 22:32:00+09:00,2026-06-03 22:36:00+09:00,1.0,auxiliary
+window_0003700,P00617,test,isolated_spike,0.45,,1,1810398036,success,,1,10.0,10.0,increase,2026-06-03 23:38:00+09:00,2026-06-03 23:38:00+09:00,30.0,primary
+window_0003701,P00617,test,level_shift,0.3,,10,2881687488,failed,연속 유효 구간 부족,0,,,,,,,primary
+window_0003702,P00617,test,variability_increase,,3.0,10,2685534166,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0003710,P00619,test,variability_increase,,3.0,5,2213650845,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0003711,P00619,test,variability_increase,,3.0,5,1893129891,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0003714,P00619,test,variability_increase,,3.0,10,1674741939,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0003793,P00633,test,variability_increase,,2.0,5,4147437925,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0003794,P00633,test,variability_increase,,3.0,5,3253268867,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0003797,P00633,test,isolated_spike,0.45,,1,3664470302,success,,1,1.0,1.0,increase,2026-06-06 16:42:00+09:00,2026-06-06 16:42:00+09:00,26.0,primary
+window_0003798,P00633,test,level_shift,0.2,,3,526678177,success,,3,26.0,28.0,decrease,2026-06-06 17:37:00+09:00,2026-06-06 17:39:00+09:00,21.0,primary
+window_0003914,P00653,test,isolated_spike,0.3,,1,3722546281,success,,1,18.0,18.0,increase,2026-06-02 20:38:00+09:00,2026-06-02 20:38:00+09:00,41.0,primary
+window_0003916,P00653,test,isolated_spike,0.15,,1,240228505,success,,1,24.0,24.0,increase,2026-06-02 21:44:00+09:00,2026-06-02 21:44:00+09:00,44.0,primary
+window_0003918,P00653,test,isolated_spike,0.15,,1,2492497526,success,,1,4.0,4.0,increase,2026-06-02 22:24:00+09:00,2026-06-02 22:24:00+09:00,48.0,primary
+window_0003961,P00661,test,variability_increase,,3.0,10,2915820763,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0003962,P00661,test,variability_increase,,3.0,10,2661842752,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0003963,P00661,test,level_shift,0.2,,10,2430174188,success,,10,12.0,21.0,increase,2026-06-03 22:09:00+09:00,2026-06-03 22:18:00+09:00,15.0,primary
+window_0003965,P00661,test,isolated_spike,0.15,,1,2472314448,success,,1,16.0,16.0,decrease,2026-06-03 23:13:00+09:00,2026-06-03 23:13:00+09:00,52.0,primary
+window_0003979,P00664,test,isolated_spike,0.15,,1,4085432949,success,,1,7.0,7.0,increase,2026-06-02 06:40:00+09:00,2026-06-02 06:40:00+09:00,49.0,primary
+window_0003982,P00664,test,variability_increase,,1.5,10,3221145736,success,,10,16.0,25.0,expand,2026-06-02 08:19:00+09:00,2026-06-02 08:28:00+09:00,1.0,auxiliary
+window_0003983,P00664,test,level_shift,0.2,,3,2930957488,success,,3,14.0,16.0,increase,2026-06-02 08:47:00+09:00,2026-06-02 08:49:00+09:00,22.0,primary
+window_0003997,P00667,test,isolated_spike,0.45,,1,2217353668,success,,1,16.0,16.0,increase,2026-06-02 17:57:00+09:00,2026-06-02 17:57:00+09:00,27.0,primary
+window_0003998,P00667,test,level_shift,0.3,,5,3540643877,success,,5,4.0,8.0,increase,2026-06-02 18:15:00+09:00,2026-06-02 18:19:00+09:00,16.0,primary
+window_0004000,P00667,test,isolated_spike,0.45,,1,3272738365,success,,1,16.0,16.0,increase,2026-06-02 19:27:00+09:00,2026-06-02 19:27:00+09:00,28.0,primary
+window_0004001,P00667,test,isolated_spike,0.45,,1,3654562358,success,,1,24.0,24.0,increase,2026-06-02 20:05:00+09:00,2026-06-02 20:05:00+09:00,25.0,primary
+window_0004168,P00695,test,isolated_spike,0.45,,1,1085170201,success,,1,29.0,29.0,increase,2026-06-07 10:41:00+09:00,2026-06-07 10:41:00+09:00,28.0,primary
+window_0004170,P00695,test,isolated_spike,0.45,,1,4067644269,success,,1,13.0,13.0,increase,2026-06-07 11:25:00+09:00,2026-06-07 11:25:00+09:00,27.0,primary
+window_0004231,P00706,test,level_shift,0.2,,3,377467624,success,,3,16.0,18.0,increase,2026-06-03 02:18:00+09:00,2026-06-03 02:20:00+09:00,22.0,primary
+window_0004232,P00706,test,level_shift,0.1,,3,3761359626,success,,3,5.0,7.0,increase,2026-06-03 02:37:00+09:00,2026-06-03 02:39:00+09:00,21.0,primary
+window_0004234,P00706,test,variability_increase,,3.0,10,2298236099,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0004235,P00706,test,isolated_spike,0.3,,1,332707042,success,,1,11.0,11.0,increase,2026-06-03 04:13:00+09:00,2026-06-03 04:13:00+09:00,25.0,primary
+window_0004243,P00708,test,variability_increase,,3.0,5,46336880,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0004244,P00708,test,variability_increase,,2.0,10,46078111,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0004245,P00708,test,variability_increase,,1.5,5,2117887604,success,,5,12.0,16.0,expand,2026-06-03 04:47:00+09:00,2026-06-03 04:51:00+09:00,1.0,auxiliary
+window_0004247,P00708,test,level_shift,0.3,,3,2803884933,success,,3,27.0,29.0,increase,2026-06-03 06:02:00+09:00,2026-06-03 06:04:00+09:00,22.0,primary
+window_0004248,P00708,test,isolated_spike,0.15,,1,2049245167,success,,1,15.0,15.0,increase,2026-06-03 06:20:00+09:00,2026-06-03 06:20:00+09:00,39.0,primary
+window_0004262,P00711,test,isolated_spike,0.3,,1,2823448511,success,,1,17.0,17.0,decrease,2026-06-07 19:00:00+09:00,2026-06-07 19:00:00+09:00,33.0,primary
+window_0004263,P00711,test,isolated_spike,0.45,,1,4144970116,success,,1,7.0,7.0,increase,2026-06-07 19:20:00+09:00,2026-06-07 19:20:00+09:00,28.0,primary
+window_0004264,P00711,test,isolated_spike,0.15,,1,1633266299,success,,1,13.0,13.0,increase,2026-06-07 19:56:00+09:00,2026-06-07 19:56:00+09:00,39.0,primary
+window_0004265,P00711,test,level_shift,0.2,,10,320122671,success,,10,12.0,21.0,increase,2026-06-07 20:25:00+09:00,2026-06-07 20:34:00+09:00,1.0,primary
+window_0004323,P00721,test,level_shift,0.2,,5,1021145593,success,,5,19.0,23.0,increase,2026-06-03 00:55:00+09:00,2026-06-03 00:59:00+09:00,14.0,primary
+window_0004325,P00721,test,isolated_spike,0.15,,1,1681482956,success,,1,27.0,27.0,decrease,2026-06-03 02:03:00+09:00,2026-06-03 02:03:00+09:00,56.0,primary
+window_0004326,P00721,test,isolated_spike,0.15,,1,4289061724,success,,1,19.0,19.0,decrease,2026-06-03 02:25:00+09:00,2026-06-03 02:25:00+09:00,45.0,primary
+window_0004394,P00733,test,isolated_spike,0.45,,1,1899576066,success,,1,25.0,25.0,increase,2026-06-05 02:07:00+09:00,2026-06-05 02:07:00+09:00,27.0,primary
+window_0004395,P00733,test,variability_increase,,2.0,5,3757521489,success,,5,21.0,25.0,expand,2026-06-05 02:33:00+09:00,2026-06-05 02:37:00+09:00,1.0,auxiliary
+window_0004396,P00733,test,isolated_spike,0.3,,1,2082261349,success,,1,10.0,10.0,increase,2026-06-05 02:52:00+09:00,2026-06-05 02:52:00+09:00,29.0,primary
+window_0004397,P00733,test,variability_increase,,1.5,10,3020126539,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0004398,P00733,test,isolated_spike,0.3,,1,4213791375,success,,1,14.0,14.0,increase,2026-06-05 03:56:00+09:00,2026-06-05 03:56:00+09:00,30.0,primary
+window_0004431,P00739,test,isolated_spike,0.45,,1,149438472,success,,1,15.0,15.0,increase,2026-06-06 03:44:00+09:00,2026-06-06 03:44:00+09:00,28.0,primary
+window_0004432,P00739,test,variability_increase,,3.0,10,2414234462,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0004433,P00739,test,level_shift,0.3,,10,4212171049,success,,10,9.0,18.0,increase,2026-06-06 04:38:00+09:00,2026-06-06 04:47:00+09:00,2.0,primary
+window_0004434,P00739,test,isolated_spike,0.45,,1,3598667045,success,,1,15.0,15.0,increase,2026-06-06 05:14:00+09:00,2026-06-06 05:14:00+09:00,30.0,primary
+window_0004437,P00740,test,isolated_spike,0.15,,1,3795403544,success,,1,7.0,7.0,increase,2026-06-07 01:41:00+09:00,2026-06-07 01:41:00+09:00,49.0,primary
+window_0004438,P00740,test,variability_increase,,1.5,10,2267841141,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0004440,P00740,test,variability_increase,,2.0,10,2710962937,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0004471,P00746,test,level_shift,0.2,,5,2886613134,success,,5,7.0,11.0,increase,2026-06-04 08:05:00+09:00,2026-06-04 08:09:00+09:00,17.0,primary
+window_0004472,P00746,test,level_shift,0.3,,3,3865158665,success,,3,1.0,3.0,increase,2026-06-04 08:29:00+09:00,2026-06-04 08:31:00+09:00,20.0,primary
+window_0004474,P00746,test,variability_increase,,2.0,10,1900593017,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0004476,P00746,test,isolated_spike,0.45,,1,3202259526,success,,1,12.0,12.0,increase,2026-06-04 10:40:00+09:00,2026-06-04 10:40:00+09:00,24.0,primary
+window_0004525,P00755,test,variability_increase,,2.0,10,4120669812,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0004526,P00755,test,isolated_spike,0.15,,1,2056109289,success,,1,29.0,29.0,decrease,2026-06-05 16:43:00+09:00,2026-06-05 16:43:00+09:00,51.0,primary
+window_0004527,P00755,test,isolated_spike,0.15,,1,1738664097,success,,1,0.0,0.0,increase,2026-06-05 16:44:00+09:00,2026-06-05 16:44:00+09:00,49.0,primary
+window_0004528,P00755,test,level_shift,0.1,,10,3039631311,success,,10,8.0,17.0,decrease,2026-06-05 17:22:00+09:00,2026-06-05 17:31:00+09:00,23.0,primary
+window_0004529,P00755,test,variability_increase,,3.0,10,1325249809,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0004530,P00755,test,level_shift,0.1,,10,2059007724,success,,10,19.0,28.0,increase,2026-06-05 18:33:00+09:00,2026-06-05 18:42:00+09:00,2.0,primary
+window_0004539,P00757,test,variability_increase,,2.0,10,2509449301,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0004542,P00757,test,isolated_spike,0.15,,1,3818662099,success,,1,26.0,26.0,increase,2026-06-07 07:08:00+09:00,2026-06-07 07:08:00+09:00,32.0,primary
+window_0004543,P00758,test,isolated_spike,0.3,,1,169770500,success,,1,28.0,28.0,increase,2026-06-07 12:00:00+09:00,2026-06-07 12:00:00+09:00,30.0,primary
+window_0004545,P00758,test,variability_increase,,3.0,10,3912938348,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0004546,P00758,test,isolated_spike,0.15,,1,3454177569,success,,1,7.0,7.0,increase,2026-06-07 13:09:00+09:00,2026-06-07 13:09:00+09:00,33.0,primary
+window_0004561,P00761,test,level_shift,0.1,,10,2728488182,success,,10,10.0,19.0,increase,2026-06-06 14:18:00+09:00,2026-06-06 14:27:00+09:00,3.0,primary
+window_0004562,P00761,test,variability_increase,,2.0,10,221837270,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0004563,P00761,test,isolated_spike,0.45,,1,3475194284,success,,1,21.0,21.0,increase,2026-06-06 15:29:00+09:00,2026-06-06 15:29:00+09:00,28.0,primary
+window_0004744,P00791,test,level_shift,0.3,,10,1453590026,failed,연속 유효 구간 부족,0,,,,,,,primary
+window_0004837,P00807,test,level_shift,0.1,,5,436018217,success,,5,17.0,21.0,increase,2026-06-04 00:02:00+09:00,2026-06-04 00:06:00+09:00,19.0,primary
+window_0004840,P00807,test,level_shift,0.3,,3,3830991123,success,,3,19.0,21.0,increase,2026-06-04 01:34:00+09:00,2026-06-04 01:36:00+09:00,23.0,primary
+window_0004856,P00810,test,variability_increase,,2.0,10,706946946,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0004857,P00810,test,variability_increase,,1.5,10,344910669,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0004859,P00810,test,isolated_spike,0.45,,1,2640491339,success,,1,14.0,14.0,increase,2026-06-03 06:12:00+09:00,2026-06-03 06:12:00+09:00,30.0,primary
+window_0004863,P00811,test,variability_increase,,1.5,5,2631651365,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0004865,P00811,test,variability_increase,,3.0,10,3588443934,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0004874,P00813,test,isolated_spike,0.15,,1,3915492052,success,,1,29.0,29.0,increase,2026-06-04 09:37:00+09:00,2026-06-04 09:37:00+09:00,42.0,primary
+window_0004876,P00813,test,variability_increase,,1.5,10,448972996,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0004903,P00818,test,variability_increase,,2.0,5,2166823405,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0004905,P00818,test,variability_increase,,2.0,10,825501267,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0004907,P00818,test,isolated_spike,0.3,,1,4267827325,success,,1,8.0,8.0,increase,2026-06-01 05:52:00+09:00,2026-06-01 05:52:00+09:00,26.0,primary
+window_0004908,P00818,test,level_shift,0.3,,10,2765268963,success,,10,13.0,22.0,increase,2026-06-01 06:27:00+09:00,2026-06-01 06:36:00+09:00,6.0,primary
+window_0004981,P00831,test,variability_increase,,1.5,5,3862696402,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0004982,P00831,test,level_shift,0.3,,3,2143547670,success,,3,5.0,7.0,increase,2026-06-04 20:07:00+09:00,2026-06-04 20:09:00+09:00,22.0,primary
+window_0004983,P00831,test,variability_increase,,2.0,5,4063514660,success,,5,18.0,22.0,expand,2026-06-04 20:50:00+09:00,2026-06-04 20:54:00+09:00,9.0,auxiliary
+window_0004984,P00831,test,level_shift,0.3,,3,2618076577,success,,3,8.0,10.0,decrease,2026-06-04 21:10:00+09:00,2026-06-04 21:12:00+09:00,19.0,primary
+window_0004986,P00831,test,level_shift,0.1,,5,3099186347,success,,5,6.0,10.0,increase,2026-06-04 22:08:00+09:00,2026-06-04 22:12:00+09:00,19.0,primary
+window_0005011,P00836,test,variability_increase,,3.0,5,2108459374,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0005012,P00836,test,isolated_spike,0.3,,1,1378246395,success,,1,0.0,0.0,increase,2026-06-04 08:27:00+09:00,2026-06-04 08:27:00+09:00,28.0,primary
+window_0005014,P00836,test,isolated_spike,0.3,,1,3733150481,success,,1,17.0,17.0,increase,2026-06-04 09:44:00+09:00,2026-06-04 09:44:00+09:00,31.0,primary
+window_0005041,P00841,test,variability_increase,,3.0,5,1192108178,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0005044,P00841,test,isolated_spike,0.3,,1,334478529,success,,1,2.0,2.0,decrease,2026-06-02 22:59:00+09:00,2026-06-02 22:59:00+09:00,37.0,primary
+window_0005059,P00844,test,level_shift,0.2,,10,3914416022,success,,10,12.0,21.0,increase,2026-06-05 01:44:00+09:00,2026-06-05 01:53:00+09:00,14.0,primary
+window_0005061,P00844,test,isolated_spike,0.45,,1,1936735830,success,,1,1.0,1.0,increase,2026-06-05 02:33:00+09:00,2026-06-05 02:33:00+09:00,27.0,primary
+window_0005083,P00848,test,isolated_spike,0.3,,1,273686392,success,,1,4.0,4.0,increase,2026-06-02 07:20:00+09:00,2026-06-02 07:20:00+09:00,33.0,primary
+window_0005125,P00855,test,level_shift,0.3,,3,2041814029,success,,3,6.0,8.0,increase,2026-06-03 07:31:00+09:00,2026-06-03 07:33:00+09:00,18.0,primary
+window_0005129,P00855,test,level_shift,0.2,,10,2519482020,success,,10,9.0,18.0,increase,2026-06-03 09:34:00+09:00,2026-06-03 09:43:00+09:00,1.0,primary
+window_0005252,P00876,test,variability_increase,,2.0,10,2492182343,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0005255,P00876,test,level_shift,0.1,,3,1867277796,success,,3,4.0,6.0,increase,2026-06-07 06:36:00+09:00,2026-06-07 06:38:00+09:00,34.0,primary
+window_0005324,P00888,test,level_shift,0.2,,5,2570698796,success,,5,19.0,23.0,increase,2026-06-07 20:24:00+09:00,2026-06-07 20:28:00+09:00,17.0,primary
+window_0005325,P00888,test,variability_increase,,1.5,10,524585181,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0005347,P00892,test,variability_increase,,1.5,10,3307354311,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0005348,P00892,test,isolated_spike,0.45,,1,1160860505,success,,1,27.0,27.0,increase,2026-06-03 21:32:00+09:00,2026-06-03 21:32:00+09:00,28.0,primary
+window_0005349,P00892,test,isolated_spike,0.3,,1,1845674820,success,,1,19.0,19.0,increase,2026-06-03 21:54:00+09:00,2026-06-03 21:54:00+09:00,26.0,primary
+window_0005350,P00892,test,level_shift,0.2,,3,3514339395,success,,3,6.0,8.0,increase,2026-06-03 22:11:00+09:00,2026-06-03 22:13:00+09:00,24.0,primary
+window_0005351,P00892,test,level_shift,0.1,,3,1796137585,success,,3,9.0,11.0,increase,2026-06-03 22:44:00+09:00,2026-06-03 22:46:00+09:00,23.0,primary
+window_0005352,P00892,test,variability_increase,,2.0,5,1647723430,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0005384,P00898,test,isolated_spike,0.45,,1,84711662,success,,1,3.0,3.0,increase,2026-06-07 04:19:00+09:00,2026-06-07 04:19:00+09:00,28.0,primary
+window_0005385,P00898,test,level_shift,0.2,,5,411431867,success,,5,20.0,24.0,decrease,2026-06-07 05:06:00+09:00,2026-06-07 05:10:00+09:00,17.0,primary
+window_0005386,P00898,test,isolated_spike,0.15,,1,3779634191,success,,1,28.0,28.0,decrease,2026-06-07 05:44:00+09:00,2026-06-07 05:44:00+09:00,45.0,primary
+window_0005387,P00898,test,level_shift,0.1,,3,1152726957,success,,3,14.0,16.0,increase,2026-06-07 06:00:00+09:00,2026-06-07 06:02:00+09:00,39.0,primary
+window_0005389,P00899,test,variability_increase,,1.5,5,1137968272,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0005390,P00899,test,level_shift,0.2,,3,2287232661,success,,3,25.0,27.0,increase,2026-06-02 00:11:00+09:00,2026-06-02 00:13:00+09:00,22.0,primary
+window_0005392,P00899,test,level_shift,0.1,,5,378173367,success,,5,12.0,16.0,increase,2026-06-02 00:58:00+09:00,2026-06-02 01:02:00+09:00,11.0,primary
+window_0005394,P00899,test,isolated_spike,0.15,,1,3356122147,success,,1,9.0,9.0,increase,2026-06-02 01:55:00+09:00,2026-06-02 01:55:00+09:00,31.0,primary
+window_0005401,P00901,test,level_shift,0.1,,3,2150311079,success,,3,26.0,28.0,increase,2026-06-06 19:38:00+09:00,2026-06-06 19:40:00+09:00,26.0,primary
+window_0005405,P00901,test,variability_increase,,2.0,5,4098217970,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0005419,P00904,test,level_shift,0.3,,3,514542001,success,,3,7.0,9.0,increase,2026-06-01 21:28:00+09:00,2026-06-01 21:30:00+09:00,22.0,primary
+window_0005422,P00904,test,level_shift,0.1,,10,2581057691,success,,10,2.0,11.0,increase,2026-06-01 22:53:00+09:00,2026-06-01 23:02:00+09:00,7.0,primary
+window_0005431,P00906,test,isolated_spike,0.3,,1,1658871714,success,,1,10.0,10.0,decrease,2026-06-07 04:01:00+09:00,2026-06-07 04:01:00+09:00,45.0,primary
+window_0005433,P00906,test,level_shift,0.3,,10,3799202277,success,,10,13.0,22.0,increase,2026-06-07 05:04:00+09:00,2026-06-07 05:13:00+09:00,7.0,primary
+window_0005435,P00906,test,variability_increase,,1.5,10,3740419939,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0005436,P00906,test,variability_increase,,2.0,10,1524244782,failed,연속 유효 구간 부족,0,,,,,,,auxiliary
+window_0005507,P00918,test,variability_increase,,2.0,5,584686072,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0005508,P00918,test,variability_increase,,1.5,5,3658537208,success,,5,7.0,11.0,expand,2026-06-02 00:06:00+09:00,2026-06-02 00:10:00+09:00,3.0,auxiliary
+window_0005590,P00932,test,variability_increase,,3.0,5,868698621,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0005599,P00934,test,level_shift,0.2,,5,606123813,success,,5,5.0,9.0,increase,2026-06-07 15:08:00+09:00,2026-06-07 15:12:00+09:00,18.0,primary
+window_0005600,P00934,test,variability_increase,,3.0,10,1768704694,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0005601,P00934,test,level_shift,0.1,,10,2275852615,success,,10,16.0,25.0,increase,2026-06-07 16:19:00+09:00,2026-06-07 16:28:00+09:00,16.0,primary
+window_0005602,P00934,test,level_shift,0.1,,5,1644008414,success,,5,2.0,6.0,increase,2026-06-07 16:35:00+09:00,2026-06-07 16:39:00+09:00,28.0,primary
+window_0005604,P00934,test,isolated_spike,0.3,,1,3381252515,success,,1,29.0,29.0,increase,2026-06-07 18:02:00+09:00,2026-06-07 18:02:00+09:00,28.0,primary
+window_0005605,P00935,test,level_shift,0.1,,5,1395718152,success,,5,8.0,12.0,increase,2026-06-02 10:14:00+09:00,2026-06-02 10:18:00+09:00,6.0,primary
+window_0005635,P00940,test,isolated_spike,0.3,,1,2948689049,success,,1,4.0,4.0,increase,2026-06-01 09:10:00+09:00,2026-06-01 09:10:00+09:00,34.0,primary
+window_0005636,P00940,test,isolated_spike,0.15,,1,2814704416,success,,1,23.0,23.0,decrease,2026-06-01 09:59:00+09:00,2026-06-01 09:59:00+09:00,42.0,primary
+window_0005666,P00945,test,variability_increase,,1.5,10,2226617284,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0005669,P00945,test,variability_increase,,3.0,5,3688351575,success,,5,12.0,16.0,expand,2026-06-07 10:53:00+09:00,2026-06-07 10:57:00+09:00,1.0,auxiliary
+window_0005670,P00945,test,variability_increase,,2.0,5,767437395,success,,5,10.0,14.0,expand,2026-06-07 11:21:00+09:00,2026-06-07 11:25:00+09:00,1.0,auxiliary
+window_0005716,P00953,test,level_shift,0.3,,5,4209750300,success,,5,2.0,6.0,increase,2026-06-03 12:53:00+09:00,2026-06-03 12:57:00+09:00,17.0,primary
+window_0005717,P00953,test,level_shift,0.2,,10,1722792738,success,,10,11.0,20.0,increase,2026-06-03 13:32:00+09:00,2026-06-03 13:41:00+09:00,10.0,primary
+window_0005718,P00953,test,variability_increase,,2.0,10,84750930,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0005720,P00954,test,variability_increase,,1.5,5,2957840771,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0005723,P00954,test,level_shift,0.3,,5,3916051311,success,,5,16.0,20.0,increase,2026-06-01 14:20:00+09:00,2026-06-01 14:24:00+09:00,10.0,primary
+window_0005737,P00957,test,isolated_spike,0.45,,1,4186075778,success,,1,10.0,10.0,increase,2026-06-03 19:54:00+09:00,2026-06-03 19:54:00+09:00,31.0,primary
+window_0005740,P00957,test,level_shift,0.1,,3,1637743926,success,,3,22.0,24.0,increase,2026-06-03 21:36:00+09:00,2026-06-03 21:38:00+09:00,24.0,primary
+window_0005742,P00957,test,isolated_spike,0.15,,1,1734163450,success,,1,4.0,4.0,increase,2026-06-03 22:18:00+09:00,2026-06-03 22:18:00+09:00,42.0,primary
+window_0005821,P00971,test,level_shift,0.2,,10,2761550852,success,,10,7.0,16.0,increase,2026-06-05 02:22:00+09:00,2026-06-05 02:31:00+09:00,11.0,primary
+window_0005823,P00971,test,isolated_spike,0.45,,1,2448884271,success,,1,23.0,23.0,increase,2026-06-05 03:38:00+09:00,2026-06-05 03:38:00+09:00,28.0,primary
+window_0005824,P00971,test,isolated_spike,0.15,,1,379583244,success,,1,8.0,8.0,increase,2026-06-05 03:53:00+09:00,2026-06-05 03:53:00+09:00,36.0,primary
+window_0005826,P00971,test,isolated_spike,0.3,,1,2633615399,success,,1,17.0,17.0,increase,2026-06-05 05:02:00+09:00,2026-06-05 05:02:00+09:00,35.0,primary
+window_0005839,P00974,test,variability_increase,,2.0,5,2116801463,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0005843,P00974,test,isolated_spike,0.3,,1,710600318,success,,1,23.0,23.0,increase,2026-06-05 03:47:00+09:00,2026-06-05 03:47:00+09:00,30.0,primary
+window_0005844,P00974,test,variability_increase,,3.0,10,2588862699,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0005882,P00981,test,level_shift,0.1,,3,999616267,success,,3,20.0,22.0,increase,2026-06-07 17:06:00+09:00,2026-06-07 17:08:00+09:00,23.0,primary
+window_0005885,P00981,test,level_shift,0.1,,10,1936808646,success,,10,17.0,26.0,increase,2026-06-07 18:33:00+09:00,2026-06-07 18:42:00+09:00,11.0,primary
+window_0005886,P00981,test,variability_increase,,1.5,5,148595192,success,,5,10.0,14.0,expand,2026-06-07 18:56:00+09:00,2026-06-07 19:00:00+09:00,4.0,auxiliary
+window_0005893,P00983,test,level_shift,0.3,,10,1874177979,success,,10,8.0,17.0,increase,2026-06-02 12:22:00+09:00,2026-06-02 12:31:00+09:00,3.0,primary
+window_0005894,P00983,test,level_shift,0.3,,5,433446324,success,,5,8.0,12.0,increase,2026-06-02 12:52:00+09:00,2026-06-02 12:56:00+09:00,17.0,primary
+window_0005895,P00983,test,isolated_spike,0.45,,1,3602068946,success,,1,25.0,25.0,increase,2026-06-02 13:39:00+09:00,2026-06-02 13:39:00+09:00,31.0,primary
+window_0005896,P00983,test,isolated_spike,0.45,,1,3923259945,success,,1,23.0,23.0,increase,2026-06-02 14:07:00+09:00,2026-06-02 14:07:00+09:00,28.0,primary
+window_0005900,P00984,test,variability_increase,,3.0,5,3030296928,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0005901,P00984,test,level_shift,0.2,,3,286284900,success,,3,25.0,27.0,increase,2026-06-01 06:39:00+09:00,2026-06-01 06:41:00+09:00,23.0,primary
+window_0005989,P00999,test,isolated_spike,0.3,,1,3870370072,success,,1,27.0,27.0,increase,2026-06-06 07:19:00+09:00,2026-06-06 07:19:00+09:00,38.0,primary
+window_0000004,P00001,validation,isolated_spike,0.3,,1,1329993411,success,,1,5.0,5.0,increase,2026-06-05 16:50:00+09:00,2026-06-05 16:50:00+09:00,28.0,primary
+window_0000005,P00001,validation,isolated_spike,0.45,,1,1122594160,success,,1,27.0,27.0,increase,2026-06-05 17:42:00+09:00,2026-06-05 17:42:00+09:00,29.0,primary
+window_0000020,P00004,validation,isolated_spike,0.45,,1,18150705,success,,1,11.0,11.0,increase,2026-06-06 03:24:00+09:00,2026-06-06 03:24:00+09:00,26.0,primary
+window_0000024,P00004,validation,level_shift,0.3,,10,1946934891,success,,10,12.0,21.0,increase,2026-06-06 05:25:00+09:00,2026-06-06 05:34:00+09:00,10.0,primary
+window_0000050,P00009,validation,level_shift,0.1,,3,1580715664,success,,3,20.0,22.0,decrease,2026-06-07 08:11:00+09:00,2026-06-07 08:13:00+09:00,28.0,primary
+window_0000052,P00009,validation,level_shift,0.1,,3,1933403337,success,,3,26.0,28.0,decrease,2026-06-07 09:17:00+09:00,2026-06-07 09:19:00+09:00,20.0,primary
+window_0000053,P00009,validation,variability_increase,,2.0,5,915496501,success,,5,8.0,12.0,expand,2026-06-07 09:29:00+09:00,2026-06-07 09:33:00+09:00,3.0,auxiliary
+window_0000054,P00009,validation,level_shift,0.1,,3,3182127988,success,,3,7.0,9.0,increase,2026-06-07 09:58:00+09:00,2026-06-07 10:00:00+09:00,22.0,primary
+window_0000129,P00022,validation,isolated_spike,0.15,,1,3786415456,success,,1,11.0,11.0,increase,2026-06-03 10:59:00+09:00,2026-06-03 10:59:00+09:00,31.0,primary
+window_0000130,P00022,validation,isolated_spike,0.45,,1,2808034276,success,,1,16.0,16.0,increase,2026-06-03 11:34:00+09:00,2026-06-03 11:34:00+09:00,29.0,primary
+window_0000148,P00025,validation,level_shift,0.1,,10,2905542652,success,,10,13.0,22.0,increase,2026-06-02 02:29:00+09:00,2026-06-02 02:38:00+09:00,9.0,primary
+window_0000150,P00025,validation,level_shift,0.2,,10,3641121356,success,,10,20.0,29.0,increase,2026-06-02 03:36:00+09:00,2026-06-02 03:45:00+09:00,11.0,primary
+window_0000151,P00026,validation,variability_increase,,3.0,5,4002287812,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0000154,P00026,validation,level_shift,0.1,,3,100793154,success,,3,26.0,28.0,increase,2026-06-02 13:16:00+09:00,2026-06-02 13:18:00+09:00,18.0,primary
+window_0000155,P00026,validation,level_shift,0.2,,3,2726456624,success,,3,17.0,19.0,increase,2026-06-02 13:37:00+09:00,2026-06-02 13:39:00+09:00,19.0,primary
+window_0000301,P00051,validation,variability_increase,,2.0,5,2435920679,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0000303,P00051,validation,level_shift,0.1,,10,3999697970,success,,10,8.0,17.0,increase,2026-06-05 07:08:00+09:00,2026-06-05 07:17:00+09:00,21.0,primary
+window_0000304,P00051,validation,isolated_spike,0.45,,1,3928049519,success,,1,8.0,8.0,increase,2026-06-05 07:38:00+09:00,2026-06-05 07:38:00+09:00,27.0,primary
+window_0000313,P00053,validation,isolated_spike,0.3,,1,164970490,success,,1,6.0,6.0,increase,2026-06-01 17:17:00+09:00,2026-06-01 17:17:00+09:00,27.0,primary
+window_0000314,P00053,validation,level_shift,0.1,,10,1502079123,success,,10,19.0,28.0,increase,2026-06-01 18:00:00+09:00,2026-06-01 18:09:00+09:00,11.0,primary
+window_0000316,P00053,validation,isolated_spike,0.15,,1,1746230853,success,,1,4.0,4.0,increase,2026-06-01 18:45:00+09:00,2026-06-01 18:45:00+09:00,30.0,primary
+window_0000318,P00053,validation,variability_increase,,2.0,5,871377103,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0000328,P00055,validation,level_shift,0.1,,3,1963428195,success,,3,0.0,2.0,increase,2026-06-08 01:20:00+09:00,2026-06-08 01:22:00+09:00,33.0,primary
+window_0000329,P00055,validation,variability_increase,,2.0,10,4117136080,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0000368,P00062,validation,variability_increase,,3.0,5,1805960366,success,,5,13.0,17.0,expand,2026-06-03 22:09:00+09:00,2026-06-03 22:13:00+09:00,2.0,auxiliary
+window_0000369,P00062,validation,isolated_spike,0.15,,1,2400646938,success,,1,12.0,12.0,decrease,2026-06-03 22:38:00+09:00,2026-06-03 22:38:00+09:00,49.0,primary
+window_0000371,P00062,validation,level_shift,0.2,,10,447527118,success,,10,6.0,15.0,increase,2026-06-03 23:32:00+09:00,2026-06-03 23:41:00+09:00,5.0,primary
+window_0000372,P00062,validation,isolated_spike,0.3,,1,1552648938,success,,1,19.0,19.0,increase,2026-06-04 00:15:00+09:00,2026-06-04 00:15:00+09:00,36.0,primary
+window_0000425,P00071,validation,variability_increase,,2.0,5,800483797,success,,5,10.0,14.0,expand,2026-06-04 16:20:00+09:00,2026-06-04 16:24:00+09:00,9.0,auxiliary
+window_0000426,P00071,validation,level_shift,0.1,,5,1496849443,success,,5,22.0,26.0,decrease,2026-06-04 17:02:00+09:00,2026-06-04 17:06:00+09:00,21.0,primary
+window_0000673,P00113,validation,level_shift,0.1,,3,4034439490,success,,3,22.0,24.0,increase,2026-06-07 05:35:00+09:00,2026-06-07 05:37:00+09:00,25.0,primary
+window_0000674,P00113,validation,isolated_spike,0.3,,1,662001242,success,,1,3.0,3.0,increase,2026-06-07 05:46:00+09:00,2026-06-07 05:46:00+09:00,31.0,primary
+window_0000734,P00123,validation,isolated_spike,0.3,,1,1005376762,success,,1,8.0,8.0,decrease,2026-06-06 14:36:00+09:00,2026-06-06 14:36:00+09:00,30.0,primary
+window_0000735,P00123,validation,isolated_spike,0.3,,1,434984086,success,,1,13.0,13.0,increase,2026-06-06 15:11:00+09:00,2026-06-06 15:11:00+09:00,31.0,primary
+window_0000737,P00123,validation,level_shift,0.3,,10,2171789596,success,,10,5.0,14.0,increase,2026-06-06 16:03:00+09:00,2026-06-06 16:12:00+09:00,17.0,primary
+window_0000738,P00123,validation,isolated_spike,0.3,,1,3562465224,success,,1,14.0,14.0,increase,2026-06-06 16:42:00+09:00,2026-06-06 16:42:00+09:00,28.0,primary
+window_0000775,P00130,validation,variability_increase,,1.5,5,3932532959,success,,5,8.0,12.0,expand,2026-06-01 23:01:00+09:00,2026-06-01 23:05:00+09:00,6.0,auxiliary
+window_0000776,P00130,validation,level_shift,0.3,,3,952790305,success,,3,16.0,18.0,increase,2026-06-01 23:39:00+09:00,2026-06-01 23:41:00+09:00,23.0,primary
+window_0000777,P00130,validation,level_shift,0.3,,10,2479018754,success,,10,17.0,26.0,increase,2026-06-02 00:10:00+09:00,2026-06-02 00:19:00+09:00,6.0,primary
+window_0000779,P00130,validation,level_shift,0.1,,10,730453762,success,,10,4.0,13.0,increase,2026-06-02 00:57:00+09:00,2026-06-02 01:06:00+09:00,21.0,primary
+window_0000780,P00130,validation,level_shift,0.2,,10,2639942977,success,,10,3.0,12.0,increase,2026-06-02 01:26:00+09:00,2026-06-02 01:35:00+09:00,4.0,primary
+window_0000811,P00136,validation,isolated_spike,0.3,,1,2587416782,success,,1,6.0,6.0,increase,2026-06-02 19:24:00+09:00,2026-06-02 19:24:00+09:00,28.0,primary
+window_0000812,P00136,validation,isolated_spike,0.45,,1,3002935504,success,,1,4.0,4.0,increase,2026-06-02 19:52:00+09:00,2026-06-02 19:52:00+09:00,28.0,primary
+window_0000847,P00142,validation,isolated_spike,0.3,,1,553115382,success,,1,10.0,10.0,increase,2026-06-03 20:30:00+09:00,2026-06-03 20:30:00+09:00,25.0,primary
+window_0000848,P00142,validation,level_shift,0.3,,3,759097892,success,,3,23.0,25.0,increase,2026-06-03 21:13:00+09:00,2026-06-03 21:15:00+09:00,25.0,primary
+window_0000851,P00142,validation,level_shift,0.2,,10,2888267435,success,,10,3.0,12.0,increase,2026-06-03 22:23:00+09:00,2026-06-03 22:32:00+09:00,1.0,primary
+window_0000852,P00142,validation,isolated_spike,0.3,,1,3469650284,success,,1,14.0,14.0,increase,2026-06-03 23:04:00+09:00,2026-06-03 23:04:00+09:00,26.0,primary
+window_0000853,P00143,validation,level_shift,0.2,,5,1250267624,success,,5,9.0,13.0,increase,2026-06-01 17:30:00+09:00,2026-06-01 17:34:00+09:00,22.0,primary
+window_0000854,P00143,validation,isolated_spike,0.15,,1,4038678911,success,,1,12.0,12.0,increase,2026-06-01 18:03:00+09:00,2026-06-01 18:03:00+09:00,42.0,primary
+window_0000857,P00143,validation,variability_increase,,3.0,10,2507089981,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0000858,P00143,validation,isolated_spike,0.45,,1,1279550395,success,,1,13.0,13.0,increase,2026-06-01 20:04:00+09:00,2026-06-01 20:04:00+09:00,28.0,primary
+window_0000889,P00149,validation,isolated_spike,0.45,,1,441878211,success,,1,28.0,28.0,increase,2026-06-06 13:27:00+09:00,2026-06-06 13:27:00+09:00,29.0,primary
+window_0000893,P00149,validation,isolated_spike,0.3,,1,3860559024,success,,1,9.0,9.0,increase,2026-06-06 15:08:00+09:00,2026-06-06 15:08:00+09:00,32.0,primary
+window_0000895,P00150,validation,level_shift,0.3,,3,1220598857,success,,3,21.0,23.0,increase,2026-06-06 19:51:00+09:00,2026-06-06 19:53:00+09:00,15.0,primary
+window_0000896,P00150,validation,isolated_spike,0.15,,1,954722193,success,,1,9.0,9.0,increase,2026-06-06 20:09:00+09:00,2026-06-06 20:09:00+09:00,31.0,primary
+window_0000897,P00150,validation,isolated_spike,0.45,,1,934944535,success,,1,18.0,18.0,increase,2026-06-06 20:48:00+09:00,2026-06-06 20:48:00+09:00,28.0,primary
+window_0000901,P00151,validation,level_shift,0.3,,5,2508753311,success,,5,11.0,15.0,increase,2026-06-04 04:59:00+09:00,2026-06-04 05:03:00+09:00,7.0,primary
+window_0000905,P00151,validation,variability_increase,,3.0,10,1705539241,failed,연속 유효 구간 부족,0,,,,,,,auxiliary
+window_0000919,P00154,validation,variability_increase,,2.0,10,3551497177,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0000920,P00154,validation,variability_increase,,1.5,10,2657705222,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0000921,P00154,validation,level_shift,0.3,,3,2338696538,success,,3,18.0,20.0,decrease,2026-06-02 05:17:00+09:00,2026-06-02 05:19:00+09:00,25.0,primary
+window_0000923,P00154,validation,isolated_spike,0.15,,1,1323240871,success,,1,22.0,22.0,increase,2026-06-02 06:21:00+09:00,2026-06-02 06:21:00+09:00,47.0,primary
+window_0000924,P00154,validation,isolated_spike,0.3,,1,849040382,success,,1,18.0,18.0,decrease,2026-06-02 06:47:00+09:00,2026-06-02 06:47:00+09:00,42.0,primary
+window_0000931,P00156,validation,isolated_spike,0.3,,1,100348890,success,,1,25.0,25.0,decrease,2026-06-02 01:36:00+09:00,2026-06-02 01:36:00+09:00,42.0,primary
+window_0000934,P00156,validation,level_shift,0.2,,3,644637993,success,,3,2.0,4.0,increase,2026-06-02 02:43:00+09:00,2026-06-02 02:45:00+09:00,35.0,primary
+window_0000936,P00156,validation,isolated_spike,0.15,,1,3774792913,success,,1,15.0,15.0,decrease,2026-06-02 03:56:00+09:00,2026-06-02 03:56:00+09:00,45.0,primary
+window_0000949,P00159,validation,variability_increase,,3.0,5,2567539538,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0000950,P00159,validation,isolated_spike,0.45,,1,1832698452,success,,1,0.0,0.0,increase,2026-06-03 00:37:00+09:00,2026-06-03 00:37:00+09:00,26.0,primary
+window_0000952,P00159,validation,variability_increase,,1.5,5,100068694,success,,5,16.0,20.0,expand,2026-06-03 01:53:00+09:00,2026-06-03 01:57:00+09:00,2.0,auxiliary
+window_0000986,P00165,validation,isolated_spike,0.15,,1,2335037240,success,,1,22.0,22.0,increase,2026-06-04 03:22:00+09:00,2026-06-04 03:22:00+09:00,48.0,primary
+window_0001010,P00169,validation,isolated_spike,0.45,,1,721449147,success,,1,0.0,0.0,increase,2026-06-02 03:21:00+09:00,2026-06-02 03:21:00+09:00,30.0,primary
+window_0001058,P00177,validation,variability_increase,,3.0,10,2680531455,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0001059,P00177,validation,isolated_spike,0.15,,1,3400499682,success,,1,15.0,15.0,increase,2026-06-07 01:00:00+09:00,2026-06-07 01:00:00+09:00,40.0,primary
+window_0001061,P00177,validation,isolated_spike,0.45,,1,458022602,success,,1,10.0,10.0,increase,2026-06-07 01:55:00+09:00,2026-06-07 01:55:00+09:00,29.0,primary
+window_0001153,P00193,validation,isolated_spike,0.45,,1,2825213482,success,,1,27.0,27.0,increase,2026-06-02 00:50:00+09:00,2026-06-02 00:50:00+09:00,28.0,primary
+window_0001157,P00193,validation,variability_increase,,3.0,10,2657431750,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0001178,P00197,validation,variability_increase,,3.0,10,3388313442,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0001181,P00197,validation,variability_increase,,1.5,5,749961965,success,,5,22.0,26.0,expand,2026-06-02 04:24:00+09:00,2026-06-02 04:28:00+09:00,9.0,auxiliary
+window_0001182,P00197,validation,level_shift,0.3,,5,3854065828,success,,5,2.0,6.0,increase,2026-06-02 04:34:00+09:00,2026-06-02 04:38:00+09:00,11.0,primary
+window_0001201,P00201,validation,variability_increase,,3.0,5,3442051905,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0001205,P00201,validation,isolated_spike,0.45,,1,4102595676,success,,1,21.0,21.0,increase,2026-06-05 03:02:00+09:00,2026-06-05 03:02:00+09:00,29.0,primary
+window_0001206,P00201,validation,level_shift,0.2,,10,3243248010,success,,10,17.0,26.0,increase,2026-06-05 03:28:00+09:00,2026-06-05 03:37:00+09:00,6.0,primary
+window_0001208,P00202,validation,variability_increase,,2.0,10,1500144157,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0001209,P00202,validation,variability_increase,,1.5,10,36882151,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0001211,P00202,validation,isolated_spike,0.15,,1,2735147004,success,,1,1.0,1.0,increase,2026-06-04 17:03:00+09:00,2026-06-04 17:03:00+09:00,33.0,primary
+window_0001225,P00205,validation,variability_increase,,2.0,10,83071772,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0001226,P00205,validation,isolated_spike,0.45,,1,3368166376,success,,1,6.0,6.0,increase,2026-06-03 03:00:00+09:00,2026-06-03 03:00:00+09:00,27.0,primary
+window_0001228,P00205,validation,level_shift,0.3,,10,3517376039,success,,10,11.0,20.0,increase,2026-06-03 04:05:00+09:00,2026-06-03 04:14:00+09:00,1.0,primary
+window_0001230,P00205,validation,variability_increase,,2.0,10,2004902498,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0001231,P00206,validation,level_shift,0.1,,10,2399247370,success,,10,15.0,24.0,increase,2026-06-05 17:40:00+09:00,2026-06-05 17:49:00+09:00,13.0,primary
+window_0001234,P00206,validation,level_shift,0.1,,5,761796386,success,,5,10.0,14.0,increase,2026-06-05 19:05:00+09:00,2026-06-05 19:09:00+09:00,19.0,primary
+window_0001236,P00206,validation,variability_increase,,2.0,10,1733291575,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0001244,P00208,validation,level_shift,0.3,,3,1202851235,success,,3,24.0,26.0,increase,2026-06-06 21:14:00+09:00,2026-06-06 21:16:00+09:00,28.0,primary
+window_0001246,P00208,validation,variability_increase,,2.0,5,3769037236,success,,5,7.0,11.0,expand,2026-06-06 21:57:00+09:00,2026-06-06 22:01:00+09:00,3.0,auxiliary
+window_0001247,P00208,validation,level_shift,0.3,,10,300730071,failed,연속 유효 구간 부족,0,,,,,,,primary
+window_0001248,P00208,validation,variability_increase,,1.5,5,2805133115,success,,5,14.0,18.0,expand,2026-06-06 23:04:00+09:00,2026-06-06 23:08:00+09:00,7.0,auxiliary
+window_0001255,P00210,validation,variability_increase,,1.5,10,3751309426,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0001257,P00210,validation,level_shift,0.3,,5,3490188565,success,,5,6.0,10.0,increase,2026-06-04 07:57:00+09:00,2026-06-04 08:01:00+09:00,7.0,primary
+window_0001259,P00210,validation,level_shift,0.2,,3,1511494673,success,,3,3.0,5.0,increase,2026-06-04 08:54:00+09:00,2026-06-04 08:56:00+09:00,24.0,primary
+window_0001260,P00210,validation,level_shift,0.1,,5,2913041193,success,,5,1.0,5.0,increase,2026-06-04 09:22:00+09:00,2026-06-04 09:26:00+09:00,13.0,primary
+window_0001268,P00212,validation,level_shift,0.2,,3,2838660709,success,,3,1.0,3.0,increase,2026-06-04 23:04:00+09:00,2026-06-04 23:06:00+09:00,26.0,primary
+window_0001271,P00212,validation,level_shift,0.2,,10,3889114204,success,,10,1.0,10.0,increase,2026-06-05 00:34:00+09:00,2026-06-05 00:43:00+09:00,10.0,primary
+window_0001272,P00212,validation,variability_increase,,1.5,10,2022338409,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0001280,P00214,validation,variability_increase,,3.0,5,446729118,success,,5,10.0,14.0,expand,2026-06-07 15:46:00+09:00,2026-06-07 15:50:00+09:00,1.0,auxiliary
+window_0001281,P00214,validation,level_shift,0.2,,5,3624973644,success,,5,16.0,20.0,increase,2026-06-07 16:22:00+09:00,2026-06-07 16:26:00+09:00,9.0,primary
+window_0001283,P00214,validation,level_shift,0.3,,3,2237945871,success,,3,4.0,6.0,increase,2026-06-07 17:10:00+09:00,2026-06-07 17:12:00+09:00,25.0,primary
+window_0001284,P00214,validation,level_shift,0.1,,5,233125498,success,,5,15.0,19.0,increase,2026-06-07 17:51:00+09:00,2026-06-07 17:55:00+09:00,11.0,primary
+window_0001509,P00252,validation,variability_increase,,1.5,5,1218745133,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0001510,P00252,validation,variability_increase,,3.0,5,1082347145,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0001511,P00252,validation,level_shift,0.1,,5,1529513944,success,,5,10.0,14.0,increase,2026-06-03 12:22:00+09:00,2026-06-03 12:26:00+09:00,20.0,primary
+window_0001561,P00261,validation,variability_increase,,3.0,10,416108902,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0001563,P00261,validation,isolated_spike,0.3,,1,3519112694,success,,1,0.0,0.0,increase,2026-06-06 21:10:00+09:00,2026-06-06 21:10:00+09:00,38.0,primary
+window_0001564,P00261,validation,variability_increase,,1.5,10,476825705,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0001565,P00261,validation,level_shift,0.1,,5,931610715,success,,5,21.0,25.0,increase,2026-06-06 22:31:00+09:00,2026-06-06 22:35:00+09:00,14.0,primary
+window_0001566,P00261,validation,variability_increase,,2.0,10,22548910,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0001568,P00262,validation,level_shift,0.2,,5,2243435755,success,,5,24.0,28.0,increase,2026-06-03 23:14:00+09:00,2026-06-03 23:18:00+09:00,6.0,primary
+window_0001570,P00262,validation,isolated_spike,0.3,,1,1201516220,success,,1,26.0,26.0,increase,2026-06-04 00:16:00+09:00,2026-06-04 00:16:00+09:00,30.0,primary
+window_0001571,P00262,validation,level_shift,0.3,,5,1355246088,success,,5,24.0,28.0,increase,2026-06-04 00:44:00+09:00,2026-06-04 00:48:00+09:00,21.0,primary
+window_0001572,P00262,validation,variability_increase,,2.0,10,20005973,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0001603,P00268,validation,level_shift,0.3,,3,1911202024,success,,3,12.0,14.0,increase,2026-06-06 10:17:00+09:00,2026-06-06 10:19:00+09:00,18.0,primary
+window_0001604,P00268,validation,variability_increase,,1.5,10,2962351747,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0001605,P00268,validation,isolated_spike,0.45,,1,3983961915,success,,1,24.0,24.0,increase,2026-06-06 11:29:00+09:00,2026-06-06 11:29:00+09:00,27.0,primary
+window_0001639,P00274,validation,isolated_spike,0.3,,1,777110820,success,,1,6.0,6.0,decrease,2026-06-07 15:12:00+09:00,2026-06-07 15:12:00+09:00,42.0,primary
+window_0001640,P00274,validation,isolated_spike,0.45,,1,3902111473,success,,1,8.0,8.0,decrease,2026-06-07 15:44:00+09:00,2026-06-07 15:44:00+09:00,30.0,primary
+window_0001641,P00274,validation,variability_increase,,3.0,10,4115375616,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0001642,P00274,validation,variability_increase,,1.5,5,1294843450,success,,5,4.0,8.0,expand,2026-06-07 16:40:00+09:00,2026-06-07 16:44:00+09:00,3.0,auxiliary
+window_0001659,P00277,validation,level_shift,0.3,,10,2202020555,success,,10,17.0,26.0,increase,2026-06-03 10:27:00+09:00,2026-06-03 10:36:00+09:00,20.0,primary
+window_0001660,P00277,validation,isolated_spike,0.15,,1,3036360751,success,,1,1.0,1.0,increase,2026-06-03 10:41:00+09:00,2026-06-03 10:41:00+09:00,34.0,primary
+window_0001661,P00277,validation,isolated_spike,0.3,,1,583120634,success,,1,6.0,6.0,increase,2026-06-03 11:16:00+09:00,2026-06-03 11:16:00+09:00,27.0,primary
+window_0001662,P00277,validation,isolated_spike,0.3,,1,2865832143,success,,1,8.0,8.0,increase,2026-06-03 11:48:00+09:00,2026-06-03 11:48:00+09:00,28.0,primary
+window_0001663,P00278,validation,variability_increase,,3.0,5,1968043616,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0001665,P00278,validation,level_shift,0.2,,5,1114808038,success,,5,0.0,4.0,increase,2026-06-02 07:25:00+09:00,2026-06-02 07:29:00+09:00,21.0,primary
+window_0001668,P00278,validation,variability_increase,,3.0,10,1728552291,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0001732,P00289,validation,variability_increase,,2.0,5,789614879,success,,5,21.0,25.0,expand,2026-06-07 00:07:00+09:00,2026-06-07 00:11:00+09:00,1.0,auxiliary
+window_0001768,P00295,validation,level_shift,0.2,,3,1808097535,success,,3,8.0,10.0,increase,2026-06-05 17:44:00+09:00,2026-06-05 17:46:00+09:00,16.0,primary
+window_0001769,P00295,validation,isolated_spike,0.45,,1,3282748012,success,,1,13.0,13.0,increase,2026-06-05 18:19:00+09:00,2026-06-05 18:19:00+09:00,28.0,primary
+window_0001807,P00302,validation,variability_increase,,1.5,5,756365546,success,,5,7.0,11.0,expand,2026-06-03 09:17:00+09:00,2026-06-03 09:21:00+09:00,1.0,auxiliary
+window_0001832,P00306,validation,level_shift,0.3,,5,711536150,success,,5,12.0,16.0,increase,2026-06-06 15:53:00+09:00,2026-06-06 15:57:00+09:00,11.0,primary
+window_0001833,P00306,validation,level_shift,0.1,,3,4021540257,success,,3,5.0,7.0,increase,2026-06-06 16:16:00+09:00,2026-06-06 16:18:00+09:00,22.0,primary
+window_0001862,P00311,validation,level_shift,0.3,,3,1737770920,success,,3,6.0,8.0,increase,2026-06-06 02:01:00+09:00,2026-06-06 02:03:00+09:00,20.0,primary
+window_0001864,P00311,validation,isolated_spike,0.45,,1,3965997532,success,,1,24.0,24.0,increase,2026-06-06 03:19:00+09:00,2026-06-06 03:19:00+09:00,28.0,primary
+window_0001866,P00311,validation,level_shift,0.3,,10,1138645152,success,,10,7.0,16.0,increase,2026-06-06 04:02:00+09:00,2026-06-06 04:11:00+09:00,1.0,primary
+window_0001888,P00315,validation,variability_increase,,2.0,5,1382892492,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0001889,P00315,validation,level_shift,0.3,,10,1806735836,success,,10,14.0,23.0,increase,2026-06-02 04:55:00+09:00,2026-06-02 05:04:00+09:00,2.0,primary
+window_0001890,P00315,validation,level_shift,0.3,,10,3801268020,success,,10,7.0,16.0,increase,2026-06-02 05:18:00+09:00,2026-06-02 05:27:00+09:00,2.0,primary
+window_0001900,P00317,validation,isolated_spike,0.45,,1,48466014,success,,1,28.0,28.0,increase,2026-06-05 08:15:00+09:00,2026-06-05 08:15:00+09:00,32.0,primary
+window_0001901,P00317,validation,isolated_spike,0.15,,1,3979442324,success,,1,13.0,13.0,decrease,2026-06-05 08:30:00+09:00,2026-06-05 08:30:00+09:00,46.0,primary
+window_0001910,P00319,validation,variability_increase,,1.5,5,372755049,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0001913,P00319,validation,level_shift,0.1,,5,3328703386,success,,5,25.0,29.0,increase,2026-06-06 02:22:00+09:00,2026-06-06 02:26:00+09:00,8.0,primary
+window_0001987,P00332,validation,level_shift,0.2,,10,2441759242,success,,10,16.0,25.0,increase,2026-06-07 10:54:00+09:00,2026-06-07 11:03:00+09:00,17.0,primary
+window_0001990,P00332,validation,level_shift,0.3,,3,1927342149,success,,3,24.0,26.0,increase,2026-06-07 12:32:00+09:00,2026-06-07 12:34:00+09:00,20.0,primary
+window_0001991,P00332,validation,level_shift,0.1,,10,1692017403,success,,10,0.0,9.0,increase,2026-06-07 12:38:00+09:00,2026-06-07 12:47:00+09:00,1.0,primary
+window_0001992,P00332,validation,level_shift,0.2,,5,2430359222,success,,5,24.0,28.0,increase,2026-06-07 13:32:00+09:00,2026-06-07 13:36:00+09:00,16.0,primary
+window_0002050,P00342,validation,variability_increase,,2.0,10,2398504926,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0002052,P00342,validation,level_shift,0.3,,5,3492900180,success,,5,9.0,13.0,increase,2026-06-06 11:27:00+09:00,2026-06-06 11:31:00+09:00,17.0,primary
+window_0002077,P00347,validation,variability_increase,,1.5,10,835072072,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0002078,P00347,validation,level_shift,0.3,,10,1038431758,success,,10,0.0,9.0,increase,2026-06-05 13:05:00+09:00,2026-06-05 13:14:00+09:00,6.0,primary
+window_0002079,P00347,validation,isolated_spike,0.45,,1,2056752223,success,,1,13.0,13.0,increase,2026-06-05 13:48:00+09:00,2026-06-05 13:48:00+09:00,29.0,primary
+window_0002081,P00347,validation,isolated_spike,0.3,,1,3193564358,success,,1,14.0,14.0,increase,2026-06-05 14:49:00+09:00,2026-06-05 14:49:00+09:00,32.0,primary
+window_0002089,P00349,validation,level_shift,0.2,,10,193411693,success,,10,0.0,9.0,increase,2026-06-02 11:07:00+09:00,2026-06-02 11:16:00+09:00,1.0,primary
+window_0002090,P00349,validation,isolated_spike,0.3,,1,2994926327,success,,1,3.0,3.0,increase,2026-06-02 11:40:00+09:00,2026-06-02 11:40:00+09:00,26.0,primary
+window_0002091,P00349,validation,level_shift,0.2,,5,1407701004,success,,5,13.0,17.0,increase,2026-06-02 12:20:00+09:00,2026-06-02 12:24:00+09:00,9.0,primary
+window_0002107,P00352,validation,level_shift,0.3,,5,1876242728,success,,5,10.0,14.0,increase,2026-06-04 12:13:00+09:00,2026-06-04 12:17:00+09:00,21.0,primary
+window_0002109,P00352,validation,level_shift,0.3,,5,270291075,success,,5,24.0,28.0,increase,2026-06-04 13:27:00+09:00,2026-06-04 13:31:00+09:00,21.0,primary
+window_0002110,P00352,validation,level_shift,0.3,,5,3690030411,success,,5,3.0,7.0,increase,2026-06-04 13:36:00+09:00,2026-06-04 13:40:00+09:00,11.0,primary
+window_0002111,P00352,validation,isolated_spike,0.15,,1,1736342928,success,,1,6.0,6.0,increase,2026-06-04 14:09:00+09:00,2026-06-04 14:09:00+09:00,42.0,primary
+window_0002112,P00352,validation,level_shift,0.1,,10,1786980339,success,,10,14.0,23.0,increase,2026-06-04 14:47:00+09:00,2026-06-04 14:56:00+09:00,11.0,primary
+window_0002126,P00355,validation,isolated_spike,0.15,,1,1450087912,success,,1,9.0,9.0,increase,2026-06-01 22:05:00+09:00,2026-06-01 22:05:00+09:00,44.0,primary
+window_0002129,P00355,validation,variability_increase,,2.0,5,1502978818,success,,5,11.0,15.0,expand,2026-06-01 23:37:00+09:00,2026-06-01 23:41:00+09:00,1.0,auxiliary
+window_0002221,P00371,validation,variability_increase,,3.0,10,1454312725,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0002223,P00371,validation,isolated_spike,0.15,,1,1962133611,success,,1,14.0,14.0,decrease,2026-06-04 20:30:00+09:00,2026-06-04 20:30:00+09:00,38.0,primary
+window_0002224,P00371,validation,isolated_spike,0.3,,1,1741009241,success,,1,28.0,28.0,increase,2026-06-04 21:14:00+09:00,2026-06-04 21:14:00+09:00,34.0,primary
+window_0002225,P00371,validation,isolated_spike,0.15,,1,77912630,success,,1,19.0,19.0,increase,2026-06-04 21:35:00+09:00,2026-06-04 21:35:00+09:00,35.0,primary
+window_0002226,P00371,validation,isolated_spike,0.3,,1,994598076,success,,1,25.0,25.0,increase,2026-06-04 22:11:00+09:00,2026-06-04 22:11:00+09:00,31.0,primary
+window_0002238,P00373,validation,isolated_spike,0.15,,1,1641916545,success,,1,12.0,12.0,increase,2026-06-06 14:36:00+09:00,2026-06-06 14:36:00+09:00,45.0,primary
+window_0002239,P00374,validation,isolated_spike,0.45,,1,3836730388,success,,1,12.0,12.0,increase,2026-06-05 15:36:00+09:00,2026-06-05 15:36:00+09:00,28.0,primary
+window_0002242,P00374,validation,variability_increase,,3.0,5,2068570071,success,,5,9.0,13.0,expand,2026-06-05 17:03:00+09:00,2026-06-05 17:07:00+09:00,1.0,auxiliary
+window_0002243,P00374,validation,variability_increase,,3.0,5,1095465566,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0002244,P00374,validation,level_shift,0.2,,3,785823868,success,,3,7.0,9.0,increase,2026-06-05 18:01:00+09:00,2026-06-05 18:03:00+09:00,19.0,primary
+window_0002296,P00383,validation,variability_increase,,1.5,5,2786487770,success,,5,17.0,21.0,expand,2026-06-03 20:02:00+09:00,2026-06-03 20:06:00+09:00,3.0,auxiliary
+window_0002298,P00383,validation,isolated_spike,0.45,,1,598462539,success,,1,16.0,16.0,increase,2026-06-03 21:01:00+09:00,2026-06-03 21:01:00+09:00,29.0,primary
+window_0002299,P00384,validation,level_shift,0.3,,3,2568235751,success,,3,19.0,21.0,increase,2026-06-01 20:40:00+09:00,2026-06-01 20:42:00+09:00,22.0,primary
+window_0002301,P00384,validation,level_shift,0.2,,3,3017306696,success,,3,14.0,16.0,increase,2026-06-01 21:35:00+09:00,2026-06-01 21:37:00+09:00,22.0,primary
+window_0002302,P00384,validation,variability_increase,,2.0,5,1115535816,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0002303,P00384,validation,isolated_spike,0.45,,1,3907350568,success,,1,13.0,13.0,increase,2026-06-01 22:34:00+09:00,2026-06-01 22:34:00+09:00,27.0,primary
+window_0002304,P00384,validation,variability_increase,,1.5,10,719808965,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0002336,P00390,validation,isolated_spike,0.15,,1,28916662,success,,1,16.0,16.0,decrease,2026-06-04 04:34:00+09:00,2026-06-04 04:34:00+09:00,48.0,primary
+window_0002337,P00390,validation,isolated_spike,0.15,,1,1868921995,success,,1,20.0,20.0,increase,2026-06-04 05:08:00+09:00,2026-06-04 05:08:00+09:00,45.0,primary
+window_0002340,P00390,validation,variability_increase,,2.0,5,2844336919,success,,5,25.0,29.0,expand,2026-06-04 06:43:00+09:00,2026-06-04 06:47:00+09:00,3.0,auxiliary
+window_0002346,P00391,validation,variability_increase,,2.0,5,1743178721,success,,5,11.0,15.0,expand,2026-06-02 22:02:00+09:00,2026-06-02 22:06:00+09:00,2.0,auxiliary
+window_0002407,P00402,validation,isolated_spike,0.3,,1,3372983119,success,,1,28.0,28.0,increase,2026-06-02 11:28:00+09:00,2026-06-02 11:28:00+09:00,43.0,primary
+window_0002410,P00402,validation,isolated_spike,0.15,,1,1057281060,success,,1,6.0,6.0,increase,2026-06-02 12:36:00+09:00,2026-06-02 12:36:00+09:00,50.0,primary
+window_0002411,P00402,validation,level_shift,0.1,,10,2004953079,success,,10,4.0,13.0,increase,2026-06-02 13:04:00+09:00,2026-06-02 13:13:00+09:00,18.0,primary
+window_0002449,P00409,validation,isolated_spike,0.15,,1,1506179042,success,,1,28.0,28.0,decrease,2026-06-04 16:00:00+09:00,2026-06-04 16:00:00+09:00,40.0,primary
+window_0002649,P00442,validation,level_shift,0.2,,5,213135502,success,,5,7.0,11.0,increase,2026-06-05 02:04:00+09:00,2026-06-05 02:08:00+09:00,15.0,primary
+window_0002651,P00442,validation,isolated_spike,0.3,,1,13239695,success,,1,4.0,4.0,increase,2026-06-05 03:01:00+09:00,2026-06-05 03:01:00+09:00,34.0,primary
+window_0002659,P00444,validation,isolated_spike,0.3,,1,2295599542,success,,1,4.0,4.0,increase,2026-06-06 15:52:00+09:00,2026-06-06 15:52:00+09:00,27.0,primary
+window_0002660,P00444,validation,variability_increase,,2.0,10,1288106004,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0002661,P00444,validation,variability_increase,,1.5,5,3000528347,success,,5,3.0,7.0,expand,2026-06-06 16:51:00+09:00,2026-06-06 16:55:00+09:00,2.0,auxiliary
+window_0002662,P00444,validation,level_shift,0.3,,3,2530662012,success,,3,17.0,19.0,increase,2026-06-06 17:35:00+09:00,2026-06-06 17:37:00+09:00,23.0,primary
+window_0002697,P00450,validation,level_shift,0.1,,3,4251958135,success,,3,9.0,11.0,decrease,2026-06-05 12:00:00+09:00,2026-06-05 12:02:00+09:00,28.0,primary
+window_0002698,P00450,validation,level_shift,0.1,,10,4067859124,success,,10,7.0,16.0,increase,2026-06-05 12:28:00+09:00,2026-06-05 12:37:00+09:00,9.0,primary
+window_0002700,P00450,validation,variability_increase,,1.5,10,1138731596,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0002709,P00452,validation,isolated_spike,0.3,,1,4021112640,success,,1,15.0,15.0,increase,2026-06-02 07:48:00+09:00,2026-06-02 07:48:00+09:00,31.0,primary
+window_0002710,P00452,validation,isolated_spike,0.3,,1,2289522308,success,,1,24.0,24.0,increase,2026-06-02 08:27:00+09:00,2026-06-02 08:27:00+09:00,33.0,primary
+window_0002719,P00454,validation,level_shift,0.2,,10,1018811718,success,,10,8.0,17.0,increase,2026-06-04 13:03:00+09:00,2026-06-04 13:12:00+09:00,10.0,primary
+window_0002721,P00454,validation,isolated_spike,0.15,,1,3495270509,success,,1,1.0,1.0,decrease,2026-06-04 13:56:00+09:00,2026-06-04 13:56:00+09:00,40.0,primary
+window_0002723,P00454,validation,level_shift,0.1,,3,1181272766,success,,3,9.0,11.0,increase,2026-06-04 15:04:00+09:00,2026-06-04 15:06:00+09:00,28.0,primary
+window_0002724,P00454,validation,isolated_spike,0.3,,1,3998950654,success,,1,4.0,4.0,increase,2026-06-04 15:29:00+09:00,2026-06-04 15:29:00+09:00,29.0,primary
+window_0002744,P00458,validation,variability_increase,,3.0,5,3448042438,success,,5,13.0,17.0,expand,2026-06-07 15:56:00+09:00,2026-06-07 16:00:00+09:00,2.0,auxiliary
+window_0002745,P00458,validation,level_shift,0.3,,10,3058655739,success,,10,17.0,26.0,increase,2026-06-07 16:30:00+09:00,2026-06-07 16:39:00+09:00,12.0,primary
+window_0002747,P00458,validation,variability_increase,,1.5,5,3529722665,success,,5,8.0,12.0,expand,2026-06-07 17:21:00+09:00,2026-06-07 17:25:00+09:00,2.0,auxiliary
+window_0002748,P00458,validation,variability_increase,,2.0,10,1218918817,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0002755,P00460,validation,isolated_spike,0.3,,1,3825800943,success,,1,12.0,12.0,increase,2026-06-02 08:13:00+09:00,2026-06-02 08:13:00+09:00,29.0,primary
+window_0002756,P00460,validation,isolated_spike,0.45,,1,3857935473,success,,1,17.0,17.0,increase,2026-06-02 08:48:00+09:00,2026-06-02 08:48:00+09:00,29.0,primary
+window_0002757,P00460,validation,isolated_spike,0.15,,1,2032661654,success,,1,13.0,13.0,increase,2026-06-02 09:14:00+09:00,2026-06-02 09:14:00+09:00,30.0,primary
+window_0002758,P00460,validation,variability_increase,,1.5,5,415748737,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0002759,P00460,validation,isolated_spike,0.15,,1,1076497316,success,,1,9.0,9.0,increase,2026-06-02 10:10:00+09:00,2026-06-02 10:10:00+09:00,34.0,primary
+window_0002869,P00479,validation,variability_increase,,3.0,10,1760188936,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0002870,P00479,validation,variability_increase,,2.0,10,3039322506,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0002871,P00479,validation,isolated_spike,0.15,,1,1126396766,success,,1,14.0,14.0,decrease,2026-06-01 16:18:00+09:00,2026-06-01 16:18:00+09:00,34.0,primary
+window_0002872,P00479,validation,isolated_spike,0.45,,1,3725263208,success,,1,4.0,4.0,increase,2026-06-01 16:38:00+09:00,2026-06-01 16:38:00+09:00,26.0,primary
+window_0002917,P00487,validation,level_shift,0.3,,3,1697102627,success,,3,17.0,19.0,increase,2026-06-03 04:46:00+09:00,2026-06-03 04:48:00+09:00,25.0,primary
+window_0002918,P00487,validation,variability_increase,,2.0,5,2428701540,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0002920,P00487,validation,variability_increase,,1.5,10,1968280212,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0002921,P00487,validation,variability_increase,,2.0,10,3315717472,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0002922,P00487,validation,isolated_spike,0.15,,1,3399389811,success,,1,1.0,1.0,decrease,2026-06-03 07:00:00+09:00,2026-06-03 07:00:00+09:00,36.0,primary
+window_0003021,P00504,validation,isolated_spike,0.3,,1,3931434546,success,,1,1.0,1.0,increase,2026-06-02 06:24:00+09:00,2026-06-02 06:24:00+09:00,36.0,primary
+window_0003023,P00504,validation,variability_increase,,2.0,5,3783612942,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0003024,P00504,validation,variability_increase,,3.0,5,4129569927,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0003085,P00515,validation,level_shift,0.1,,5,2334491000,success,,5,13.0,17.0,increase,2026-06-02 17:55:00+09:00,2026-06-02 17:59:00+09:00,23.0,primary
+window_0003086,P00515,validation,level_shift,0.2,,5,3099240553,success,,5,23.0,27.0,increase,2026-06-02 18:35:00+09:00,2026-06-02 18:39:00+09:00,12.0,primary
+window_0003088,P00515,validation,isolated_spike,0.3,,1,58708205,success,,1,14.0,14.0,increase,2026-06-02 19:26:00+09:00,2026-06-02 19:26:00+09:00,34.0,primary
+window_0003089,P00515,validation,isolated_spike,0.3,,1,1093332981,success,,1,7.0,7.0,increase,2026-06-02 19:49:00+09:00,2026-06-02 19:49:00+09:00,34.0,primary
+window_0003114,P00519,validation,isolated_spike,0.15,,1,3328410009,success,,1,14.0,14.0,increase,2026-06-03 19:41:00+09:00,2026-06-03 19:41:00+09:00,46.0,primary
+window_0003121,P00521,validation,isolated_spike,0.3,,1,2466101838,success,,1,25.0,25.0,increase,2026-06-01 04:41:00+09:00,2026-06-01 04:41:00+09:00,31.0,primary
+window_0003122,P00521,validation,variability_increase,,1.5,10,2180716353,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0003124,P00521,validation,level_shift,0.2,,3,1859651022,success,,3,17.0,19.0,increase,2026-06-01 06:03:00+09:00,2026-06-01 06:05:00+09:00,19.0,primary
+window_0003127,P00522,validation,isolated_spike,0.15,,1,1176813193,success,,1,23.0,23.0,increase,2026-06-03 04:31:00+09:00,2026-06-03 04:31:00+09:00,36.0,primary
+window_0003141,P00524,validation,isolated_spike,0.15,,1,253473030,success,,1,24.0,24.0,decrease,2026-06-06 15:23:00+09:00,2026-06-06 15:23:00+09:00,33.0,primary
+window_0003144,P00524,validation,variability_increase,,2.0,5,3634659396,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0003164,P00528,validation,isolated_spike,0.45,,1,2419757740,success,,1,10.0,10.0,increase,2026-06-03 05:07:00+09:00,2026-06-03 05:07:00+09:00,28.0,primary
+window_0003167,P00528,validation,isolated_spike,0.45,,1,1416079456,success,,1,27.0,27.0,increase,2026-06-03 06:54:00+09:00,2026-06-03 06:54:00+09:00,27.0,primary
+window_0003301,P00551,validation,variability_increase,,1.5,5,3856740315,success,,5,12.0,16.0,expand,2026-06-06 06:34:00+09:00,2026-06-06 06:38:00+09:00,8.0,auxiliary
+window_0003302,P00551,validation,variability_increase,,3.0,5,3916177497,success,,5,21.0,25.0,expand,2026-06-06 07:13:00+09:00,2026-06-06 07:17:00+09:00,1.0,auxiliary
+window_0003303,P00551,validation,level_shift,0.3,,5,2168495363,success,,5,16.0,20.0,increase,2026-06-06 07:38:00+09:00,2026-06-06 07:42:00+09:00,13.0,primary
+window_0003306,P00551,validation,level_shift,0.3,,3,2496562115,success,,3,21.0,23.0,increase,2026-06-06 09:13:00+09:00,2026-06-06 09:15:00+09:00,21.0,primary
+window_0003337,P00557,validation,isolated_spike,0.45,,1,2829180100,success,,1,9.0,9.0,increase,2026-06-03 23:39:00+09:00,2026-06-03 23:39:00+09:00,27.0,primary
+window_0003339,P00557,validation,level_shift,0.3,,5,54184742,success,,5,16.0,20.0,increase,2026-06-04 00:46:00+09:00,2026-06-04 00:50:00+09:00,14.0,primary
+window_0003341,P00557,validation,level_shift,0.2,,10,2511472966,success,,10,18.0,27.0,increase,2026-06-04 01:48:00+09:00,2026-06-04 01:57:00+09:00,11.0,primary
+window_0003342,P00557,validation,variability_increase,,1.5,5,144860829,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0003349,P00559,validation,isolated_spike,0.45,,1,1952584201,success,,1,22.0,22.0,increase,2026-06-01 07:57:00+09:00,2026-06-01 07:57:00+09:00,26.0,primary
+window_0003350,P00559,validation,isolated_spike,0.15,,1,2023710281,success,,1,21.0,21.0,increase,2026-06-01 08:26:00+09:00,2026-06-01 08:26:00+09:00,26.0,primary
+window_0003351,P00559,validation,level_shift,0.3,,10,3625827282,failed,연속 유효 구간 부족,0,,,,,,,primary
+window_0003353,P00559,validation,isolated_spike,0.15,,1,1204776141,success,,1,0.0,0.0,increase,2026-06-01 09:35:00+09:00,2026-06-01 09:35:00+09:00,28.0,primary
+window_0003354,P00559,validation,level_shift,0.2,,10,214827434,failed,연속 유효 구간 부족,0,,,,,,,primary
+window_0003355,P00560,validation,level_shift,0.3,,10,510346740,success,,10,7.0,16.0,increase,2026-06-04 21:30:00+09:00,2026-06-04 21:39:00+09:00,10.0,primary
+window_0003356,P00560,validation,isolated_spike,0.15,,1,1938874236,success,,1,12.0,12.0,increase,2026-06-04 22:05:00+09:00,2026-06-04 22:05:00+09:00,37.0,primary
+window_0003357,P00560,validation,level_shift,0.1,,3,3247889529,success,,3,14.0,16.0,increase,2026-06-04 22:37:00+09:00,2026-06-04 22:39:00+09:00,33.0,primary
+window_0003409,P00569,validation,isolated_spike,0.15,,1,1583936428,success,,1,12.0,12.0,increase,2026-06-01 17:55:00+09:00,2026-06-01 17:55:00+09:00,40.0,primary
+window_0003412,P00569,validation,variability_increase,,1.5,5,2312026982,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0003414,P00569,validation,variability_increase,,3.0,10,1008086424,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0003458,P00577,validation,level_shift,0.1,,3,4198924093,success,,3,4.0,6.0,increase,2026-06-06 01:27:00+09:00,2026-06-06 01:29:00+09:00,21.0,primary
+window_0003460,P00577,validation,variability_increase,,3.0,10,1418197244,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0003475,P00580,validation,level_shift,0.3,,5,3539283693,success,,5,10.0,14.0,increase,2026-06-06 17:20:00+09:00,2026-06-06 17:24:00+09:00,15.0,primary
+window_0003482,P00581,validation,level_shift,0.1,,5,2948194645,success,,5,12.0,16.0,increase,2026-06-04 11:42:00+09:00,2026-06-04 11:46:00+09:00,12.0,primary
+window_0003488,P00582,validation,variability_increase,,1.5,10,3726306958,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0003489,P00582,validation,isolated_spike,0.3,,1,1631248596,success,,1,4.0,4.0,increase,2026-06-04 00:19:00+09:00,2026-06-04 00:19:00+09:00,28.0,primary
+window_0003492,P00582,validation,isolated_spike,0.15,,1,1033874779,success,,1,23.0,23.0,increase,2026-06-04 02:08:00+09:00,2026-06-04 02:08:00+09:00,31.0,primary
+window_0003565,P00595,validation,variability_increase,,2.0,5,3610491161,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0003579,P00597,validation,isolated_spike,0.15,,1,1017823545,success,,1,28.0,28.0,increase,2026-06-04 15:22:00+09:00,2026-06-04 15:22:00+09:00,40.0,primary
+window_0003580,P00597,validation,isolated_spike,0.45,,1,1849859878,success,,1,26.0,26.0,decrease,2026-06-04 15:50:00+09:00,2026-06-04 15:50:00+09:00,30.0,primary
+window_0003581,P00597,validation,isolated_spike,0.15,,1,1259496833,success,,1,9.0,9.0,increase,2026-06-04 16:03:00+09:00,2026-06-04 16:03:00+09:00,44.0,primary
+window_0003596,P00600,validation,level_shift,0.1,,3,2844696195,success,,3,19.0,21.0,increase,2026-06-03 16:19:00+09:00,2026-06-03 16:21:00+09:00,18.0,primary
+window_0003597,P00600,validation,variability_increase,,2.0,5,279273921,success,,5,4.0,8.0,expand,2026-06-03 16:34:00+09:00,2026-06-03 16:38:00+09:00,1.0,auxiliary
+window_0003607,P00602,validation,variability_increase,,2.0,5,3624413984,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0003608,P00602,validation,isolated_spike,0.3,,1,14133769,success,,1,22.0,22.0,increase,2026-06-01 10:59:00+09:00,2026-06-01 10:59:00+09:00,41.0,primary
+window_0003612,P00602,validation,isolated_spike,0.3,,1,3599489287,success,,1,2.0,2.0,increase,2026-06-01 12:39:00+09:00,2026-06-01 12:39:00+09:00,39.0,primary
+window_0003644,P00608,validation,variability_increase,,2.0,10,1532149378,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0003646,P00608,validation,variability_increase,,1.5,10,3732822971,success,,10,20.0,29.0,expand,2026-06-01 16:20:00+09:00,2026-06-01 16:29:00+09:00,1.0,auxiliary
+window_0003725,P00621,validation,variability_increase,,3.0,10,4059184969,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0003729,P00622,validation,variability_increase,,3.0,5,975874804,success,,5,6.0,10.0,expand,2026-06-02 11:46:00+09:00,2026-06-02 11:50:00+09:00,1.0,auxiliary
+window_0003731,P00622,validation,variability_increase,,2.0,10,341674221,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0003732,P00622,validation,isolated_spike,0.3,,1,1135255541,success,,1,22.0,22.0,increase,2026-06-02 13:32:00+09:00,2026-06-02 13:32:00+09:00,33.0,primary
+window_0003781,P00631,validation,isolated_spike,0.15,,1,1931356211,success,,1,2.0,2.0,increase,2026-06-04 21:09:00+09:00,2026-06-04 21:09:00+09:00,38.0,primary
+window_0003782,P00631,validation,variability_increase,,2.0,10,2320209651,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0003783,P00631,validation,isolated_spike,0.45,,1,273167884,success,,1,16.0,16.0,increase,2026-06-04 22:23:00+09:00,2026-06-04 22:23:00+09:00,29.0,primary
+window_0003784,P00631,validation,level_shift,0.1,,10,2872098304,success,,10,12.0,21.0,increase,2026-06-04 22:49:00+09:00,2026-06-04 22:58:00+09:00,5.0,primary
+window_0003812,P00636,validation,level_shift,0.2,,3,1608192957,success,,3,25.0,27.0,increase,2026-06-05 03:28:00+09:00,2026-06-05 03:30:00+09:00,24.0,primary
+window_0003814,P00636,validation,level_shift,0.2,,3,880342900,success,,3,14.0,16.0,increase,2026-06-05 04:17:00+09:00,2026-06-05 04:19:00+09:00,22.0,primary
+window_0003815,P00636,validation,isolated_spike,0.45,,1,2416625339,success,,1,21.0,21.0,increase,2026-06-05 04:54:00+09:00,2026-06-05 04:54:00+09:00,30.0,primary
+window_0003816,P00636,validation,variability_increase,,3.0,5,1574632912,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0003859,P00644,validation,level_shift,0.3,,5,1593234646,success,,5,16.0,20.0,increase,2026-06-07 06:05:00+09:00,2026-06-07 06:09:00+09:00,10.0,primary
+window_0003861,P00644,validation,variability_increase,,3.0,10,3551545873,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0003862,P00644,validation,level_shift,0.2,,3,2487362309,success,,3,4.0,6.0,increase,2026-06-07 07:23:00+09:00,2026-06-07 07:25:00+09:00,17.0,primary
+window_0003863,P00644,validation,isolated_spike,0.45,,1,3893523465,success,,1,7.0,7.0,increase,2026-06-07 07:56:00+09:00,2026-06-07 07:56:00+09:00,31.0,primary
+window_0003884,P00648,validation,level_shift,0.2,,10,1452358602,success,,10,0.0,9.0,increase,2026-06-05 06:16:00+09:00,2026-06-05 06:25:00+09:00,15.0,primary
+window_0003885,P00648,validation,variability_increase,,2.0,10,724752291,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0003939,P00657,validation,level_shift,0.2,,5,2065222373,success,,5,6.0,10.0,increase,2026-06-04 19:02:00+09:00,2026-06-04 19:06:00+09:00,16.0,primary
+window_0003942,P00657,validation,variability_increase,,2.0,5,2580212962,success,,5,11.0,15.0,expand,2026-06-04 20:37:00+09:00,2026-06-04 20:41:00+09:00,3.0,auxiliary
+window_0004004,P00668,validation,variability_increase,,1.5,5,1792432523,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0004005,P00668,validation,variability_increase,,2.0,5,3690258683,success,,5,5.0,9.0,expand,2026-06-06 22:33:00+09:00,2026-06-06 22:37:00+09:00,5.0,auxiliary
+window_0004111,P00686,validation,isolated_spike,0.15,,1,716734633,success,,1,19.0,19.0,decrease,2026-06-01 19:17:00+09:00,2026-06-01 19:17:00+09:00,47.0,primary
+window_0004114,P00686,validation,isolated_spike,0.3,,1,663252695,success,,1,22.0,22.0,increase,2026-06-01 20:50:00+09:00,2026-06-01 20:50:00+09:00,37.0,primary
+window_0004115,P00686,validation,isolated_spike,0.45,,1,2594434801,success,,1,12.0,12.0,increase,2026-06-01 21:10:00+09:00,2026-06-01 21:10:00+09:00,33.0,primary
+window_0004116,P00686,validation,variability_increase,,3.0,10,2253987165,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0004148,P00692,validation,level_shift,0.2,,5,4293214729,success,,5,11.0,15.0,increase,2026-06-07 13:38:00+09:00,2026-06-07 13:42:00+09:00,17.0,primary
+window_0004149,P00692,validation,variability_increase,,3.0,5,3517917013,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0004150,P00692,validation,level_shift,0.2,,10,467378209,success,,10,13.0,22.0,increase,2026-06-07 14:40:00+09:00,2026-06-07 14:49:00+09:00,6.0,primary
+window_0004207,P00702,validation,variability_increase,,2.0,10,1822960263,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0004255,P00710,validation,variability_increase,,3.0,10,828861686,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0004257,P00710,validation,isolated_spike,0.15,,1,1002213871,success,,1,27.0,27.0,decrease,2026-06-06 07:24:00+09:00,2026-06-06 07:24:00+09:00,49.0,primary
+window_0004258,P00710,validation,variability_increase,,2.0,10,1231177098,failed,연속 유효 구간 부족,0,,,,,,,auxiliary
+window_0004260,P00710,validation,variability_increase,,1.5,10,3012741401,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0004309,P00719,validation,isolated_spike,0.15,,1,2076328658,success,,1,29.0,29.0,decrease,2026-06-03 21:57:00+09:00,2026-06-03 21:57:00+09:00,35.0,primary
+window_0004310,P00719,validation,variability_increase,,3.0,5,839794697,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0004311,P00719,validation,level_shift,0.1,,10,3426314074,success,,10,14.0,23.0,increase,2026-06-03 22:42:00+09:00,2026-06-03 22:51:00+09:00,5.0,primary
+window_0004312,P00719,validation,isolated_spike,0.3,,1,2848789170,success,,1,23.0,23.0,increase,2026-06-03 23:21:00+09:00,2026-06-03 23:21:00+09:00,34.0,primary
+window_0004314,P00719,validation,variability_increase,,2.0,5,1849394417,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0004339,P00724,validation,variability_increase,,3.0,10,1903275348,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0004340,P00724,validation,variability_increase,,1.5,10,2793061863,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0004342,P00724,validation,isolated_spike,0.15,,1,1582972317,success,,1,13.0,13.0,decrease,2026-06-05 04:02:00+09:00,2026-06-05 04:02:00+09:00,39.0,primary
+window_0004343,P00724,validation,level_shift,0.2,,5,793896518,success,,5,9.0,13.0,increase,2026-06-05 04:28:00+09:00,2026-06-05 04:32:00+09:00,12.0,primary
+window_0004344,P00724,validation,variability_increase,,2.0,10,3166382239,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0004351,P00726,validation,level_shift,0.1,,5,2117766374,success,,5,25.0,29.0,increase,2026-06-01 12:03:00+09:00,2026-06-01 12:07:00+09:00,17.0,primary
+window_0004352,P00726,validation,variability_increase,,3.0,5,1740038054,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0004354,P00726,validation,level_shift,0.3,,5,922118136,success,,5,16.0,20.0,increase,2026-06-01 13:24:00+09:00,2026-06-01 13:28:00+09:00,16.0,primary
+window_0004355,P00726,validation,isolated_spike,0.3,,1,3130312927,success,,1,24.0,24.0,increase,2026-06-01 14:02:00+09:00,2026-06-01 14:02:00+09:00,29.0,primary
+window_0004579,P00764,validation,variability_increase,,3.0,5,2454624346,success,,5,17.0,21.0,expand,2026-06-06 20:38:00+09:00,2026-06-06 20:42:00+09:00,2.0,auxiliary
+window_0004580,P00764,validation,isolated_spike,0.3,,1,1800880556,success,,1,19.0,19.0,increase,2026-06-06 21:10:00+09:00,2026-06-06 21:10:00+09:00,34.0,primary
+window_0004582,P00764,validation,isolated_spike,0.45,,1,912122804,success,,1,25.0,25.0,increase,2026-06-06 22:16:00+09:00,2026-06-06 22:16:00+09:00,28.0,primary
+window_0004583,P00764,validation,level_shift,0.2,,3,3448450181,success,,3,21.0,23.0,increase,2026-06-06 22:42:00+09:00,2026-06-06 22:44:00+09:00,29.0,primary
+window_0004584,P00764,validation,level_shift,0.3,,10,3252016567,success,,10,20.0,29.0,increase,2026-06-06 23:11:00+09:00,2026-06-06 23:20:00+09:00,3.0,primary
+window_0004604,P00768,validation,variability_increase,,3.0,10,3485573651,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0004606,P00768,validation,isolated_spike,0.3,,1,220344026,success,,1,29.0,29.0,increase,2026-06-06 07:20:00+09:00,2026-06-06 07:20:00+09:00,30.0,primary
+window_0004607,P00768,validation,level_shift,0.1,,10,1341738422,success,,10,8.0,17.0,increase,2026-06-06 07:29:00+09:00,2026-06-06 07:38:00+09:00,10.0,primary
+window_0004608,P00768,validation,isolated_spike,0.3,,1,2843645117,success,,1,13.0,13.0,increase,2026-06-06 08:04:00+09:00,2026-06-06 08:04:00+09:00,32.0,primary
+window_0004627,P00772,validation,variability_increase,,1.5,10,1740448383,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0004628,P00772,validation,variability_increase,,3.0,10,3433744021,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0004629,P00772,validation,level_shift,0.1,,5,2892929974,success,,5,7.0,11.0,decrease,2026-06-04 10:40:00+09:00,2026-06-04 10:44:00+09:00,10.0,primary
+window_0004630,P00772,validation,variability_increase,,1.5,10,3027678329,failed,연속 유효 구간 부족,0,,,,,,,auxiliary
+window_0004632,P00772,validation,level_shift,0.3,,3,3930623339,success,,3,1.0,3.0,increase,2026-06-04 12:04:00+09:00,2026-06-04 12:06:00+09:00,13.0,primary
+window_0004705,P00785,validation,variability_increase,,3.0,10,774958,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0004709,P00785,validation,variability_increase,,3.0,5,785260738,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0004753,P00793,validation,level_shift,0.3,,10,3202185938,success,,10,16.0,25.0,increase,2026-06-05 17:38:00+09:00,2026-06-05 17:47:00+09:00,13.0,primary
+window_0004755,P00793,validation,isolated_spike,0.45,,1,488406085,success,,1,23.0,23.0,increase,2026-06-05 18:45:00+09:00,2026-06-05 18:45:00+09:00,35.0,primary
+window_0004758,P00793,validation,level_shift,0.2,,10,3260130756,success,,10,8.0,17.0,increase,2026-06-05 20:00:00+09:00,2026-06-05 20:09:00+09:00,5.0,primary
+window_0004783,P00798,validation,variability_increase,,3.0,5,168237023,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0004785,P00798,validation,isolated_spike,0.15,,1,2495300115,success,,1,16.0,16.0,decrease,2026-06-02 04:14:00+09:00,2026-06-02 04:14:00+09:00,33.0,primary
+window_0004786,P00798,validation,level_shift,0.2,,3,595687467,success,,3,4.0,6.0,increase,2026-06-02 04:32:00+09:00,2026-06-02 04:34:00+09:00,19.0,primary
+window_0004792,P00799,validation,variability_increase,,1.5,5,3560491691,success,,5,22.0,26.0,expand,2026-06-02 23:52:00+09:00,2026-06-02 23:56:00+09:00,7.0,auxiliary
+window_0004793,P00799,validation,variability_increase,,2.0,5,2194653208,success,,5,9.0,13.0,expand,2026-06-03 00:09:00+09:00,2026-06-03 00:13:00+09:00,2.0,auxiliary
+window_0004794,P00799,validation,variability_increase,,1.5,5,4228965966,success,,5,4.0,8.0,expand,2026-06-03 00:34:00+09:00,2026-06-03 00:38:00+09:00,4.0,auxiliary
+window_0004867,P00812,validation,variability_increase,,2.0,5,3764461917,success,,5,25.0,29.0,expand,2026-06-01 22:05:00+09:00,2026-06-01 22:09:00+09:00,1.0,auxiliary
+window_0004868,P00812,validation,variability_increase,,3.0,10,3617921319,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0004869,P00812,validation,isolated_spike,0.45,,1,2647699853,success,,1,12.0,12.0,increase,2026-06-01 22:52:00+09:00,2026-06-01 22:52:00+09:00,29.0,primary
+window_0004870,P00812,validation,variability_increase,,1.5,5,307192590,success,,5,13.0,17.0,expand,2026-06-01 23:23:00+09:00,2026-06-01 23:27:00+09:00,9.0,auxiliary
+window_0004871,P00812,validation,level_shift,0.2,,10,2478383411,success,,10,16.0,25.0,increase,2026-06-01 23:56:00+09:00,2026-06-02 00:05:00+09:00,11.0,primary
+window_0004909,P00819,validation,level_shift,0.2,,3,3197337152,success,,3,13.0,15.0,increase,2026-06-06 10:11:00+09:00,2026-06-06 10:13:00+09:00,22.0,primary
+window_0004913,P00819,validation,variability_increase,,2.0,10,1878396228,failed,연속 유효 구간 부족,0,,,,,,,auxiliary
+window_0004934,P00823,validation,level_shift,0.2,,5,863484612,success,,5,19.0,23.0,increase,2026-06-02 22:30:00+09:00,2026-06-02 22:34:00+09:00,16.0,primary
+window_0004935,P00823,validation,variability_increase,,1.5,10,1398204656,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0004938,P00823,validation,variability_increase,,3.0,10,2428737259,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0004968,P00828,validation,isolated_spike,0.45,,1,3020955107,success,,1,5.0,5.0,increase,2026-06-02 08:08:00+09:00,2026-06-02 08:08:00+09:00,29.0,primary
+window_0005103,P00851,validation,variability_increase,,2.0,5,2638188742,success,,5,7.0,11.0,expand,2026-06-04 00:45:00+09:00,2026-06-04 00:49:00+09:00,10.0,auxiliary
+window_0005105,P00851,validation,isolated_spike,0.45,,1,1580680205,success,,1,18.0,18.0,decrease,2026-06-04 01:56:00+09:00,2026-06-04 01:56:00+09:00,27.0,primary
+window_0005143,P00858,validation,isolated_spike,0.45,,1,456700736,success,,1,11.0,11.0,increase,2026-06-02 03:53:00+09:00,2026-06-02 03:53:00+09:00,27.0,primary
+window_0005145,P00858,validation,variability_increase,,1.5,10,59358900,failed,연속 유효 구간 부족,0,,,,,,,auxiliary
+window_0005146,P00858,validation,isolated_spike,0.15,,1,3074856076,success,,1,26.0,26.0,increase,2026-06-02 05:38:00+09:00,2026-06-02 05:38:00+09:00,41.0,primary
+window_0005148,P00858,validation,level_shift,0.1,,3,1467831967,success,,3,8.0,10.0,increase,2026-06-02 06:20:00+09:00,2026-06-02 06:22:00+09:00,29.0,primary
+window_0005180,P00864,validation,isolated_spike,0.45,,1,1469189882,success,,1,13.0,13.0,decrease,2026-06-01 23:14:00+09:00,2026-06-01 23:14:00+09:00,30.0,primary
+window_0005181,P00864,validation,isolated_spike,0.45,,1,2699009505,success,,1,28.0,28.0,decrease,2026-06-01 23:59:00+09:00,2026-06-01 23:59:00+09:00,29.0,primary
+window_0005182,P00864,validation,level_shift,0.3,,10,2107875127,success,,10,20.0,29.0,increase,2026-06-02 00:21:00+09:00,2026-06-02 00:30:00+09:00,7.0,primary
+window_0005184,P00864,validation,isolated_spike,0.3,,1,1134046060,success,,1,10.0,10.0,decrease,2026-06-02 01:11:00+09:00,2026-06-02 01:11:00+09:00,37.0,primary
+window_0005222,P00871,validation,level_shift,0.2,,5,3047314934,success,,5,10.0,14.0,increase,2026-06-05 08:51:00+09:00,2026-06-05 08:55:00+09:00,21.0,primary
+window_0005223,P00871,validation,level_shift,0.1,,3,4133450456,success,,3,6.0,8.0,increase,2026-06-05 09:17:00+09:00,2026-06-05 09:19:00+09:00,32.0,primary
+window_0005242,P00874,validation,level_shift,0.1,,3,4072055061,success,,3,7.0,9.0,increase,2026-06-02 08:10:00+09:00,2026-06-02 08:12:00+09:00,37.0,primary
+window_0005244,P00874,validation,isolated_spike,0.15,,1,3256591360,success,,1,27.0,27.0,increase,2026-06-02 09:30:00+09:00,2026-06-02 09:30:00+09:00,46.0,primary
+window_0005294,P00883,validation,level_shift,0.1,,5,4179823724,success,,5,10.0,14.0,decrease,2026-06-06 04:28:00+09:00,2026-06-06 04:32:00+09:00,38.0,primary
+window_0005299,P00884,validation,level_shift,0.1,,5,3592368596,success,,5,19.0,23.0,increase,2026-06-06 23:11:00+09:00,2026-06-06 23:15:00+09:00,14.0,primary
+window_0005301,P00884,validation,level_shift,0.2,,3,972745281,success,,3,20.0,22.0,increase,2026-06-07 00:12:00+09:00,2026-06-07 00:14:00+09:00,27.0,primary
+window_0005302,P00884,validation,variability_increase,,1.5,10,3330995885,failed,연속 유효 구간 부족,0,,,,,,,auxiliary
+window_0005303,P00884,validation,variability_increase,,1.5,10,1209790044,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0005308,P00885,validation,isolated_spike,0.3,,1,1350943484,success,,1,23.0,23.0,increase,2026-06-05 12:05:00+09:00,2026-06-05 12:05:00+09:00,37.0,primary
+window_0005309,P00885,validation,level_shift,0.3,,3,2066651539,success,,3,27.0,29.0,increase,2026-06-05 12:39:00+09:00,2026-06-05 12:41:00+09:00,25.0,primary
+window_0005336,P00890,validation,variability_increase,,1.5,10,1687877615,failed,연속 유효 구간 부족,0,,,,,,,auxiliary
+window_0005337,P00890,validation,level_shift,0.2,,10,3447624301,success,,10,12.0,21.0,increase,2026-06-03 04:38:00+09:00,2026-06-03 04:47:00+09:00,17.0,primary
+window_0005338,P00890,validation,variability_increase,,1.5,5,3217304305,success,,5,19.0,23.0,expand,2026-06-03 05:15:00+09:00,2026-06-03 05:19:00+09:00,6.0,auxiliary
+window_0005340,P00890,validation,variability_increase,,3.0,5,564730987,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0005398,P00900,validation,level_shift,0.2,,3,1894311089,success,,3,13.0,15.0,increase,2026-06-02 19:16:00+09:00,2026-06-02 19:18:00+09:00,17.0,primary
+window_0005400,P00900,validation,variability_increase,,1.5,10,917282471,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0005437,P00907,validation,isolated_spike,0.45,,1,999790136,success,,1,8.0,8.0,increase,2026-06-06 15:34:00+09:00,2026-06-06 15:34:00+09:00,35.0,primary
+window_0005439,P00907,validation,isolated_spike,0.3,,1,2353032200,success,,1,26.0,26.0,increase,2026-06-06 16:52:00+09:00,2026-06-06 16:52:00+09:00,36.0,primary
+window_0005440,P00907,validation,level_shift,0.2,,5,1956075686,success,,5,21.0,25.0,increase,2026-06-06 17:17:00+09:00,2026-06-06 17:21:00+09:00,14.0,primary
+window_0005534,P00923,validation,isolated_spike,0.3,,1,132077474,success,,1,9.0,9.0,increase,2026-06-05 06:45:00+09:00,2026-06-05 06:45:00+09:00,30.0,primary
+window_0005536,P00923,validation,variability_increase,,1.5,10,2465948314,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0005549,P00925,validation,variability_increase,,2.0,10,3431102147,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0005563,P00928,validation,level_shift,0.1,,5,2762325777,success,,5,23.0,27.0,increase,2026-06-01 11:04:00+09:00,2026-06-01 11:08:00+09:00,26.0,primary
+window_0005571,P00929,validation,level_shift,0.1,,10,1159444181,success,,10,9.0,18.0,increase,2026-06-07 03:49:00+09:00,2026-06-07 03:58:00+09:00,21.0,primary
+window_0005574,P00929,validation,variability_increase,,1.5,5,4034960575,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0005611,P00936,validation,isolated_spike,0.45,,1,1699921328,success,,1,21.0,21.0,increase,2026-06-05 08:31:00+09:00,2026-06-05 08:31:00+09:00,28.0,primary
+window_0005612,P00936,validation,level_shift,0.1,,3,2192550595,success,,3,4.0,6.0,increase,2026-06-05 08:44:00+09:00,2026-06-05 08:46:00+09:00,26.0,primary
+window_0005613,P00936,validation,variability_increase,,1.5,5,2912978762,success,,5,4.0,8.0,expand,2026-06-05 09:14:00+09:00,2026-06-05 09:18:00+09:00,1.0,auxiliary
+window_0005614,P00936,validation,isolated_spike,0.15,,1,2333564326,success,,1,27.0,27.0,increase,2026-06-05 10:07:00+09:00,2026-06-05 10:07:00+09:00,26.0,primary
+window_0005616,P00936,validation,level_shift,0.1,,5,712011718,success,,5,23.0,27.0,increase,2026-06-05 11:03:00+09:00,2026-06-05 11:07:00+09:00,21.0,primary
+window_0005623,P00938,validation,variability_increase,,1.5,5,3462327018,success,,5,9.0,13.0,expand,2026-06-06 00:56:00+09:00,2026-06-06 01:00:00+09:00,2.0,auxiliary
+window_0005626,P00938,validation,isolated_spike,0.15,,1,559107834,success,,1,26.0,26.0,decrease,2026-06-06 02:43:00+09:00,2026-06-06 02:43:00+09:00,45.0,primary
+window_0005627,P00938,validation,variability_increase,,2.0,10,3418069767,failed,연속 유효 구간 부족,0,,,,,,,auxiliary
+window_0005731,P00956,validation,level_shift,0.2,,5,3208785861,success,,5,19.0,23.0,increase,2026-06-04 10:06:00+09:00,2026-06-04 10:10:00+09:00,11.0,primary
+window_0005732,P00956,validation,variability_increase,,3.0,10,1613370770,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0005733,P00956,validation,level_shift,0.3,,3,2916726402,success,,3,27.0,29.0,increase,2026-06-04 11:14:00+09:00,2026-06-04 11:16:00+09:00,24.0,primary
+window_0005735,P00956,validation,isolated_spike,0.15,,1,938951142,success,,1,6.0,6.0,increase,2026-06-04 11:53:00+09:00,2026-06-04 11:53:00+09:00,46.0,primary
+window_0005833,P00973,validation,isolated_spike,0.45,,1,2424188873,success,,1,1.0,1.0,increase,2026-06-05 09:54:00+09:00,2026-06-05 09:54:00+09:00,25.0,primary
+window_0005834,P00973,validation,level_shift,0.2,,5,980264967,success,,5,18.0,22.0,increase,2026-06-05 10:41:00+09:00,2026-06-05 10:45:00+09:00,16.0,primary
+window_0005836,P00973,validation,level_shift,0.1,,5,1937928234,success,,5,4.0,8.0,increase,2026-06-05 11:27:00+09:00,2026-06-05 11:31:00+09:00,10.0,primary
+window_0005838,P00973,validation,variability_increase,,3.0,5,3425782563,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0005845,P00975,validation,isolated_spike,0.45,,1,836669818,success,,1,23.0,23.0,increase,2026-06-02 04:08:00+09:00,2026-06-02 04:08:00+09:00,29.0,primary
+window_0005850,P00975,validation,level_shift,0.1,,10,1020653951,success,,10,16.0,25.0,increase,2026-06-02 06:31:00+09:00,2026-06-02 06:40:00+09:00,2.0,primary
+window_0005869,P00979,validation,variability_increase,,1.5,5,3662863458,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0005871,P00979,validation,level_shift,0.1,,10,3358856412,success,,10,12.0,21.0,increase,2026-06-02 10:39:00+09:00,2026-06-02 10:48:00+09:00,18.0,primary
+window_0005873,P00979,validation,isolated_spike,0.15,,1,3602999706,success,,1,12.0,12.0,increase,2026-06-02 11:39:00+09:00,2026-06-02 11:39:00+09:00,30.0,primary
+window_0005887,P00982,validation,variability_increase,,3.0,5,2145122432,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0005888,P00982,validation,level_shift,0.3,,5,2066710449,success,,5,25.0,29.0,increase,2026-06-01 00:57:00+09:00,2026-06-01 01:01:00+09:00,17.0,primary
+window_0005890,P00982,validation,variability_increase,,3.0,10,3371587285,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0005892,P00982,validation,isolated_spike,0.45,,1,1168069298,success,,1,28.0,28.0,increase,2026-06-01 03:00:00+09:00,2026-06-01 03:00:00+09:00,29.0,primary
+window_0005905,P00985,validation,level_shift,0.1,,10,917693992,success,,10,7.0,16.0,increase,2026-06-01 00:55:00+09:00,2026-06-01 01:04:00+09:00,21.0,primary
+window_0005906,P00985,validation,isolated_spike,0.45,,1,4027195260,success,,1,5.0,5.0,increase,2026-06-01 01:23:00+09:00,2026-06-01 01:23:00+09:00,27.0,primary
+window_0005909,P00985,validation,variability_increase,,3.0,5,2516193187,failed,범위·실제 변화 조건을 만족하는 위치 없음,0,,,,,,,auxiliary
+window_0005978,P00997,validation,level_shift,0.3,,5,986776833,success,,5,18.0,22.0,increase,2026-06-05 09:29:00+09:00,2026-06-05 09:33:00+09:00,20.0,primary
+window_0005979,P00997,validation,isolated_spike,0.3,,1,2382442072,success,,1,14.0,14.0,increase,2026-06-05 09:55:00+09:00,2026-06-05 09:55:00+09:00,34.0,primary
+window_0005980,P00997,validation,variability_increase,,2.0,10,2716244131,success,,10,10.0,19.0,expand,2026-06-05 10:21:00+09:00,2026-06-05 10:30:00+09:00,2.0,auxiliary
+window_0005981,P00997,validation,variability_increase,,2.0,5,2411874676,success,,5,24.0,28.0,expand,2026-06-05 11:05:00+09:00,2026-06-05 11:09:00+09:00,3.0,auxiliary

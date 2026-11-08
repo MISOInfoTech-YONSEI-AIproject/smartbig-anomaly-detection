@@ -1,0 +1,65 @@
+{
+  "status": "inference_module_verified",
+  "model_selection_status": "provisional_selection",
+  "model_name": "autoencoder",
+  "feature_columns": [
+    "motion_index",
+    "motion_ma3",
+    "motion_residual_ma3",
+    "motion_delta1"
+  ],
+  "window_length": 30,
+  "raw_input_dtype": "float64",
+  "model_input_dtype": "float32",
+  "raw_input_stage": "파생 변수 계산 완료·표준화 전",
+  "mask_true_means": "valid",
+  "invalid_scaled_fill_value": 0.0,
+  "score_method": "observed_mse_without_artificial_hiding",
+  "threshold": 0.0732409656047821,
+  "threshold_operator": ">=",
+  "unscorable_policy": "score_and_prediction_missing",
+  "clinical_risk_probability": false,
+  "ready_for_operational_use": false,
+  "improvement_required": true,
+  "test_evaluated": false,
+  "artifacts": {
+    "selection_config": {
+      "path": "/content/drive/MyDrive/risk_project/results/model_comparison/latest/selection_config.json",
+      "sha256": "9eb82e60b58bc695d94e1d79119df0f2881a74604e9a73ba30cfaf8c967b6f14"
+    },
+    "model_config": {
+      "path": "/content/drive/MyDrive/risk_project/results/ai_models/autoencoder/latest/model_config.json",
+      "sha256": "0ecf5d97576ee0cbf155b17345a8400f1613725b77f78dc0504b4e873766ac4e"
+    },
+    "model_weights": {
+      "path": "/content/drive/MyDrive/risk_project/results/ai_models/autoencoder/latest/model_weights.pt",
+      "sha256": "443a8429920539111c9f454369597c262b83aa6e10d0669e79ec341deedbf164"
+    },
+    "normalization_config": {
+      "path": "/content/drive/MyDrive/risk_project/results/evaluation_dataset/latest/normalization_config.json",
+      "sha256": "14088b20a4199d8b335cda510aa5fb2888759d710338eb5def51170dc40cc8cf"
+    },
+    "recovery_config": {
+      "path": "/content/drive/MyDrive/risk_project/results/evaluation_dataset/precision_recovery/latest/recovery_config.json",
+      "sha256": "a85c42b0fa5ba5fd0e59167b75ccd70ae4491b73fb6d73d5ab5388d5313aba23"
+    },
+    "validation_results": {
+      "path": "/content/drive/MyDrive/risk_project/results/inference_pipeline/latest/validation_inference.csv",
+      "sha256": "e8950432795f310c96da4221e86cad819bcfb5d874ee0660dd18edce534c26a2"
+    },
+    "inference_module": {
+      "path": "/content/drive/MyDrive/risk_project/results/inference_pipeline/latest/movement_inference.py",
+      "sha256": "c851d4089bd52fe74441f2ce2d439e4a1ef1059452489894c598ab29d424b371"
+    }
+  },
+  "verification": {
+    "split": "validation",
+    "window_count": 648,
+    "standardized_input_exact_match": true,
+    "score_max_absolute_difference": 0.0,
+    "prediction_exact_match": true,
+    "independent_module_verified": true,
+    "independent_module_device": "cuda",
+    "independent_score_max_difference": 0.0
+  }
+}

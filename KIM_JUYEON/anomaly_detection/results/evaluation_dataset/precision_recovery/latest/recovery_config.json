@@ -1,0 +1,14 @@
+{
+  "status": "validation_raw_precision_recovered",
+  "split": "validation",
+  "raw_dtype": "float64",
+  "scaled_input_exact_match": true,
+  "source_validation": {
+    "path": "/content/drive/MyDrive/risk_project/results/evaluation_dataset/latest/validation_evaluation.npz",
+    "sha256": "1e032781e91f5bd447b0041ff6f8f77aedd0f84ec60e7580b334b8abc2c7900e"
+  },
+  "recovered_array": {
+    "path": "/content/drive/MyDrive/risk_project/results/evaluation_dataset/precision_recovery/latest/validation_raw_float64.npz",
+    "sha256": "3ab58bf7bb048b42cb866187bbb255503d10e830c2933b05c0688528507cbc45"
+  }
+}
