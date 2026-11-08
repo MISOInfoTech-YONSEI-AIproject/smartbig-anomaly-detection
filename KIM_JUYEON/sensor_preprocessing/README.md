@@ -394,7 +394,7 @@
 
 ## 8. 결과 파일 확인 방법
 
-- 코드: sensor_processing 폴더의 노트북 4개
+- 코드: KIM_JUYEON/sensor_preprocessing 폴더의 노트북 4개
 - 결과: results 폴더 내 단계별 latest 폴더
 - 아래 경로는 현재 문서 기준
 
