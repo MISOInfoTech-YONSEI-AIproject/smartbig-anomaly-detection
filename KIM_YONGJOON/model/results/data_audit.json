@@ -1,0 +1,133 @@
+{
+  "purpose": "next-minute motion prediction; absolute error is anomaly candidate score, not clinical risk",
+  "source_commit": "149d3e4b6ba6a841bb4464cfc8a25ddc0c78733a",
+  "features": [
+    "motion_index",
+    "motion_ma3",
+    "motion_residual_ma3",
+    "motion_delta1",
+    "immobility_raw",
+    "presence",
+    "exit_flag",
+    "posture_supine",
+    "posture_left_lateral",
+    "posture_right_lateral",
+    "posture_prone",
+    "posture_sitting",
+    "posture_standing"
+  ],
+  "context_length": 30,
+  "prediction_length": 1,
+  "selection": "existing criterion_2_passed; never filter by target value",
+  "target": "next observed motion_index within same patient/sequence/split, exactly +60 sec",
+  "normalization": "reuse teammate selected-train-only external standardizer; HF internal scaling disabled for neural models",
+  "mask_adapter": "13 standardized values + 13 validity flags; invalid positions sanitized before all calls",
+  "metric_selection": "validation RMSE; MAE secondary; held-out test reported only after configuration/seed selection",
+  "seeds": [
+    7,
+    17,
+    37
+  ],
+  "max_epochs": 20,
+  "early_stopping_patience": 4,
+  "learning_rate": 0.001,
+  "batch_size": 64,
+  "neural_loss": "MSE on observed future motion only",
+  "risk_label_used": false,
+  "clinical_precision_recall_f1": "unavailable without independently reviewed labels",
+  "stats": {
+    "train": {
+      "original_selected_windows": 4106,
+      "no_next_in_sequence": 691,
+      "unobserved_target": 318,
+      "forecast_windows": 3097,
+      "patients": 700,
+      "input_shape": [
+        3097,
+        30,
+        13
+      ]
+    },
+    "validation": {
+      "original_selected_windows": 865,
+      "no_next_in_sequence": 146,
+      "unobserved_target": 75,
+      "forecast_windows": 644,
+      "patients": 150,
+      "input_shape": [
+        644,
+        30,
+        13
+      ]
+    },
+    "test": {
+      "original_selected_windows": 877,
+      "no_next_in_sequence": 145,
+      "unobserved_target": 60,
+      "forecast_windows": 672,
+      "patients": 150,
+      "input_shape": [
+        672,
+        30,
+        13
+      ]
+    }
+  },
+  "checks": {
+    "row_ids_unique": true,
+    "labels_all_unknown": true,
+    "patient_id_split_isolation": true,
+    "device_id_split_isolation": true,
+    "split_group_id_split_isolation": true,
+    "scaler_fit_rows_exist_unique_train": true,
+    "train_only_center_motion_index": true,
+    "train_only_scale_motion_index": true,
+    "train_only_center_motion_ma3": true,
+    "train_only_scale_motion_ma3": true,
+    "train_only_center_motion_residual_ma3": true,
+    "train_only_scale_motion_residual_ma3": true,
+    "train_only_center_motion_delta1": true,
+    "train_only_scale_motion_delta1": true,
+    "train_only_center_immobility_raw": true,
+    "train_only_scale_immobility_raw": true,
+    "train_feature_order": true,
+    "train_shape": true,
+    "train_row_ids": true,
+    "train_split": true,
+    "train_mask_matches_source": true,
+    "train_values_match_scaler_and_source": true,
+    "train_zero_placeholder": true,
+    "train_labels_not_invented": true,
+    "train_contiguous_rows": true,
+    "train_minute_steps": true,
+    "train_target_outside_context": true,
+    "validation_feature_order": true,
+    "validation_shape": true,
+    "validation_row_ids": true,
+    "validation_split": true,
+    "validation_mask_matches_source": true,
+    "validation_values_match_scaler_and_source": true,
+    "validation_zero_placeholder": true,
+    "validation_labels_not_invented": true,
+    "validation_contiguous_rows": true,
+    "validation_minute_steps": true,
+    "validation_target_outside_context": true,
+    "test_feature_order": true,
+    "test_shape": true,
+    "test_row_ids": true,
+    "test_split": true,
+    "test_mask_matches_source": true,
+    "test_values_match_scaler_and_source": true,
+    "test_zero_placeholder": true,
+    "test_labels_not_invented": true,
+    "test_contiguous_rows": true,
+    "test_minute_steps": true,
+    "test_target_outside_context": true
+  },
+  "passed": 49,
+  "source_array_sha256": {
+    "train": "24de9ff01b55611b6d368981a1c45a7052b498f577276d11d843fb52130b06c3",
+    "validation": "1fcaac35c159fe4b1ec13ce37b3e92a79a4d6b07a438283280bb65fcca93ed54",
+    "test": "f3325471974d7bc9be3f052858617f7cc341cf67c867fd1c023acd75f2b644f9"
+  }
+}

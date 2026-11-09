@@ -1,0 +1,29 @@
+{
+  "selected_hf_model": "patchtst",
+  "validation_rmse_by_hf_model": {
+    "patchtsmixer": 0.16408531864484152,
+    "patchtst": 0.16284427543481192,
+    "chronos2small": 0.17041676329816496
+  },
+  "best_baseline_by_validation": "context_mean",
+  "criterion": "mean validation RMSE across three training seeds; Chronos zero-shot deterministic median",
+  "risk_model_validated": false,
+  "clinical_labels_available": false,
+  "risk_threshold": null,
+  "seed": 17,
+  "checkpoint": "models/patchtst_seed17",
+  "test_rmse_difference_vs_baseline": 0.00048257410526275635,
+  "test_patient_bootstrap_rmse_difference_95pct_interval": [
+    -0.0010237853974103927,
+    0.0018710087984800318
+  ],
+  "bootstrap": {
+    "resamples": 2000,
+    "unit": "patient",
+    "patients": 150,
+    "negative_means_hf_better": true,
+    "limitation": "exploratory patient bootstrap, not clinical validation or multiple-comparison adjusted"
+  },
+  "baseline_improvement_demonstrated": false,
+  "adoption_scope": "research prototype; retain the simple baseline, no clinical risk decision or automatic alert"
+}

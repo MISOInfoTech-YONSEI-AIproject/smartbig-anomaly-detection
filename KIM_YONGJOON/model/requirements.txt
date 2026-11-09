@@ -1,0 +1,10 @@
+# Verified with Python 3.12 on macOS ARM64; Linux execution not tested.
+numpy==2.3.5
+pandas==2.2.3
+torch==2.6.0
+transformers==4.57.1
+chronos-forecasting==2.3.2
+scikit-learn==1.9.1
+scipy==1.18.1
+pyarrow==19.0.1
+safetensors==0.8.0

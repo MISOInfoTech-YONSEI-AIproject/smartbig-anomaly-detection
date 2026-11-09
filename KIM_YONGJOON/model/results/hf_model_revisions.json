@@ -1,0 +1,57 @@
+[
+  {
+    "model_id": "ibm-granite/granite-timeseries-patchtsmixer",
+    "revision": "90dc5a88d45f032b7dceefb5d814ca2af54f2ff9",
+    "license": "apache-2.0",
+    "safetensors": {
+      "parameters": {
+        "F32": 196144
+      },
+      "total": 196144
+    }
+  },
+  {
+    "model_id": "ibm-granite/granite-timeseries-patchtst",
+    "revision": "7fe295d8bc8fbac8041b60ab351882634165517f",
+    "license": "apache-2.0",
+    "safetensors": {
+      "parameters": {
+        "F32": 616032
+      },
+      "total": 616032
+    }
+  },
+  {
+    "model_id": "autogluon/chronos-2-small",
+    "revision": "ddec01313e50b6bc58ebaa92ede81bc24a3d9f9a",
+    "license": "apache-2.0",
+    "safetensors": {
+      "parameters": {
+        "F32": 27934624
+      },
+      "total": 27934624
+    }
+  },
+  {
+    "model_id": "AutonLab/MOMENT-1-small",
+    "revision": "411e288267f82cce86296dbe4d6c8bc533cc162f",
+    "license": "mit",
+    "safetensors": {
+      "parameters": {
+        "F32": 37901512
+      },
+      "total": 37901512
+    }
+  },
+  {
+    "model_id": "huggingface/time-series-transformer-tourism-monthly",
+    "revision": "2a40ad41f6ffe61e7bef6099b08c6c2fce36ac35",
+    "license": "mit",
+    "safetensors": {
+      "parameters": {
+        "F32": 30537
+      },
+      "total": 30537
+    }
+  }
+]

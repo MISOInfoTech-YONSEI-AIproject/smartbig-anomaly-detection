@@ -1,0 +1,34 @@
+{
+  "model": "autogluon/chronos-2-small",
+  "revision": "ddec01313e50b6bc58ebaa92ede81bc24a3d9f9a",
+  "mode": "zero-shot; no fine-tuning",
+  "context_length": 30,
+  "prediction_length": 1,
+  "past_covariates": 12,
+  "future_covariates": 0,
+  "cross_learning": false,
+  "missing_values": "NaN; externally standardized inputs inverted before inference",
+  "point_forecast": "0.5 quantile (median); official predict_quantiles also calls this mean",
+  "parameters": 27934624,
+  "metrics": {
+    "validation": {
+      "rmse": 0.17041676329816496,
+      "mae": 0.11896728133787128,
+      "n": 644
+    },
+    "test": {
+      "rmse": 0.16869653906319132,
+      "mae": 0.1228459530592166,
+      "n": 672
+    }
+  },
+  "seconds": {
+    "validation": 4.927070624951739,
+    "test": 4.787161958985962
+  },
+  "checks": {
+    "no_cross_patient_batch_influence": true,
+    "finite_predictions": true
+  },
+  "cpu_single_window_ms": 18.411550007294863
+}

@@ -1,0 +1,15 @@
+{
+  "status": "not_evaluated",
+  "reason": "reviewed_risk_labels_unavailable",
+  "input_windows": 5848,
+  "reviewed_labels": 0,
+  "precision": null,
+  "recall": null,
+  "f1": null,
+  "true_positive": null,
+  "true_negative": null,
+  "false_positive": null,
+  "false_negative": null,
+  "threshold": null,
+  "normal_label_imputed": false
+}

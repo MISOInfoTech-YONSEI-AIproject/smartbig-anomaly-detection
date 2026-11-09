@@ -1,0 +1,59 @@
+{
+  "scope": "Shape/mask/finite-output checks; these are not clinical or trained model performance.",
+  "patchtsmixer": {
+    "input_shape": [
+      4,
+      30,
+      13
+    ],
+    "adapted_channels": 26,
+    "prediction_shape": [
+      4
+    ],
+    "parameters": 18641,
+    "finite": true
+  },
+  "patchtst": {
+    "input_shape": [
+      4,
+      30,
+      13
+    ],
+    "adapted_channels": 26,
+    "prediction_shape": [
+      4
+    ],
+    "parameters": 17633,
+    "finite": true
+  },
+  "time_series_transformer_default_30_context": {
+    "rejected": true,
+    "reason": "lags cannot go further than history length, found lag 1 while history length is only 30"
+  },
+  "time_series_transformer_adjusted": {
+    "context_length": 29,
+    "lags_sequence": [
+      1
+    ],
+    "past_length": 30,
+    "input_size": 1,
+    "prediction_sample_shape": [
+      4,
+      8,
+      1
+    ],
+    "finite": true,
+    "limitation": "univariate random-weight forward only; no training or comparative score claimed"
+  },
+  "moment_mask": {
+    "source": "official momentfm/utils/masking.py",
+    "default_patch_len": 8,
+    "unmodified_30_steps_patch_count": 3,
+    "unmodified_uncovered_steps": 6,
+    "all_channels_valid_step_fraction": 0.4278467893600464,
+    "all_channels_valid_full_patch_fraction_without_padding": 0.0020703934133052826,
+    "all_channels_valid_full_patch_fraction_padded32": 0.001552795059978962,
+    "motion_only_valid_full_patch_fraction_without_padding": 0.49327123165130615,
+    "limitation": "mask utility executed only; no MOMENT backbone training or predictions"
+  }
+}

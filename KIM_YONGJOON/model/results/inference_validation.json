@@ -1,0 +1,24 @@
+{
+  "passed": 18,
+  "checks": {
+    "valid_window_forecast": true,
+    "no_future_no_anomaly_score": true,
+    "no_clinical_label_or_threshold": true,
+    "checkpoint_matches_saved_test_prediction": true,
+    "masked_placeholder_invariance": true,
+    "raw_and_standardized_inputs_match": true,
+    "next_observed_error_matches_formula": true,
+    "missing_next_target_not_zero_score": true,
+    "all_missing_insufficient": true,
+    "three_missing_motion_steps_insufficient": true,
+    "under_24_motion_steps_insufficient": true,
+    "wrong_feature_order_rejected": true,
+    "wrong_shape_rejected": true,
+    "nonbinary_mask_rejected": true,
+    "observed_nan_rejected": true,
+    "nonconsecutive_timestamp_rejected": true,
+    "wrong_target_time_rejected": true,
+    "observed_missing_target_rejected": true
+  },
+  "scope": "Input/output and artifact consistency; no normal/abnormal clinical classification tested"
+}
