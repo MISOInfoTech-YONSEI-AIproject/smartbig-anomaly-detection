@@ -1,0 +1,49 @@
+{
+  "name": "max_absolute_standardized_value",
+  "feature_columns": [
+    "motion_index",
+    "motion_ma3",
+    "motion_residual_ma3",
+    "motion_delta1"
+  ],
+  "window_length": 30,
+  "aggregation": "maximum_over_valid_times_and_features",
+  "use_absolute_value": true,
+  "threshold": 2.429065704345703,
+  "threshold_operator": ">=",
+  "threshold_selection_split": "validation",
+  "threshold_selection_scope": "primary",
+  "threshold_selection_metric": "minimum_total_fp",
+  "threshold_selection_recall_min": 0.5,
+  "threshold_selection_recall_scope": "each_primary_transformation_type",
+  "threshold_tie_break": [
+    "maximum_threshold"
+  ],
+  "zero_division_value": 0,
+  "config_version": 1,
+  "saved_at_kst": "2026-11-09T22:17:00.020159+09:00",
+  "status": "validation_complete_test_pending",
+  "input_scale": "existing_train_standardization",
+  "invalid_positions": "excluded_using_feature_mask",
+  "higher_score_means": "higher_pattern_atypicality",
+  "primary_transformation_types": [
+    "isolated_spike",
+    "level_shift"
+  ],
+  "clinical_ground_truth": false,
+  "test_evaluated": false,
+  "source_fingerprints": {
+    "dataset_config": {
+      "path": "/content/drive/MyDrive/risk_project/results/evaluation_dataset/latest/dataset_config.json",
+      "sha256": "ca97f2705f13176cdca4bf08a6dcb93b8b21bc8a5ba8b702c44a8a572922dd72"
+    },
+    "validation_array": {
+      "path": "/content/drive/MyDrive/risk_project/results/evaluation_dataset/latest/validation_evaluation.npz",
+      "sha256": "1e032781e91f5bd447b0041ff6f8f77aedd0f84ec60e7580b334b8abc2c7900e"
+    },
+    "validation_metadata": {
+      "path": "/content/drive/MyDrive/risk_project/results/evaluation_dataset/latest/validation_metadata.csv",
+      "sha256": "a624bbe1f2936d5505c395acd25cfd4c7cf500ed7b12e7f89008324f30832874"
+    }
+  }
+}

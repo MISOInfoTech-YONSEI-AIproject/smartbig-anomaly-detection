@@ -1,0 +1,20 @@
+{
+  "selected_model": "rule_baseline",
+  "feature_columns": [
+    "motion_index",
+    "motion_ma3",
+    "motion_residual_ma3",
+    "motion_delta1"
+  ],
+  "window_length": 30,
+  "normalization_config_path": "results/evaluation_dataset/latest/normalization_config.json",
+  "selection_config_path": "results/model_comparison/balanced/selection_config.json",
+  "input_scale": "existing_train_standardization",
+  "score_method": "max_absolute_standardized_value",
+  "invalid_positions": "excluded_using_feature_mask",
+  "threshold": 2.2392446994781494,
+  "threshold_operator": ">=",
+  "threshold_selection_split": "validation",
+  "test_evaluated": true,
+  "evaluation_scope": "controlled_transformation"
+}

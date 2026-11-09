@@ -1,0 +1,23 @@
+{
+  "selected_model": "rule_baseline",
+  "selection_split": "validation",
+  "selection_scope": "primary_pooled",
+  "selection_metric": "minimum_max_of_fpr_and_fnr",
+  "selection_tie_break": "minimum_fnr",
+  "threshold": 2.2392446994781494,
+  "threshold_operator": ">=",
+  "model_config": {
+    "path": "/content/drive/MyDrive/risk_project/results/rule_baseline/balanced/baseline_config.json",
+    "sha256": "df5a676a0c99c40730c508446c619dc45d51a1e62d4993a5b004ebd3b27b014f"
+  },
+  "validation_metrics": {
+    "true_positive_count": 161,
+    "false_positive_count": 125,
+    "false_negative_count": 124,
+    "false_positive_rate_percent": 43.85964912280702,
+    "false_negative_rate_percent": 43.50877192982456,
+    "recall_percent": 56.49122807017544,
+    "max_error_rate_percent": 43.85964912280702
+  },
+  "test_evaluated": false
+}

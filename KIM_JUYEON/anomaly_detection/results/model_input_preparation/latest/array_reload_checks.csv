@@ -1,0 +1,4 @@
+﻿분할,배열 항목 일치,모든 배열값 일치,후보 수·순서 일치,통과
+train,True,True,True,True
+validation,True,True,True,True
+test,True,True,True,True

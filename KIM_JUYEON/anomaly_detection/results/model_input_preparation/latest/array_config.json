@@ -1,0 +1,95 @@
+{
+  "source_dataset": "/content/drive/MyDrive/risk_project/results/sequence_input_checks/latest/sequence_checked_dataset.parquet",
+  "source_windows": "/content/drive/MyDrive/risk_project/results/sequence_input_checks/latest/window_metadata.csv",
+  "selection_column": "criterion_2_passed",
+  "window_length": 30,
+  "feature_columns": [
+    "motion_index",
+    "motion_ma3",
+    "motion_residual_ma3",
+    "motion_delta1",
+    "immobility_raw",
+    "presence",
+    "exit_flag",
+    "posture_supine",
+    "posture_left_lateral",
+    "posture_right_lateral",
+    "posture_prone",
+    "posture_sitting",
+    "posture_standing"
+  ],
+  "mask_columns": [
+    "motion_index_mask",
+    "motion_ma3_mask",
+    "motion_residual_ma3_mask",
+    "motion_delta1_mask",
+    "immobility_raw_mask",
+    "presence_mask",
+    "exit_flag_mask",
+    "posture_supine_mask",
+    "posture_left_lateral_mask",
+    "posture_right_lateral_mask",
+    "posture_prone_mask",
+    "posture_sitting_mask",
+    "posture_standing_mask"
+  ],
+  "array_axes": [
+    "candidate",
+    "time_step",
+    "feature"
+  ],
+  "input_dtype": "float32",
+  "feature_mask_dtype": "bool",
+  "feature_mask_true_means": "valid",
+  "invalid_input_fill_value": 0.0,
+  "normalization_fit_split": "train",
+  "normalization_config_file": "normalization_config.json",
+  "normalization_parameters_file": "normalization_parameters.csv",
+  "normalization_fit_rows_file": "normalization_fit_rows.csv",
+  "label_status": "unconfirmed",
+  "unknown_label_value": -1,
+  "label_mask_all_false": true,
+  "timestamp_format": "ISO 8601 with timezone",
+  "array_keys": [
+    "X",
+    "feature_mask",
+    "y",
+    "label_mask",
+    "window_ids",
+    "row_ids",
+    "timestamps",
+    "feature_names"
+  ],
+  "splits": {
+    "train": {
+      "candidate_count": 4106,
+      "shape": [
+        4106,
+        30,
+        13
+      ],
+      "array_file": "train_arrays.npz",
+      "metadata_file": "train_windows.csv"
+    },
+    "validation": {
+      "candidate_count": 865,
+      "shape": [
+        865,
+        30,
+        13
+      ],
+      "array_file": "validation_arrays.npz",
+      "metadata_file": "validation_windows.csv"
+    },
+    "test": {
+      "candidate_count": 877,
+      "shape": [
+        877,
+        30,
+        13
+      ],
+      "array_file": "test_arrays.npz",
+      "metadata_file": "test_windows.csv"
+    }
+  }
+}
