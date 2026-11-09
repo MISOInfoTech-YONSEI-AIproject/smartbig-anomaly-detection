@@ -69,11 +69,6 @@
 
 [검증 비교표](results/model_comparison/balanced/validation_comparison.csv) · [최종 평가표](results/inference_pipeline/balanced/test_primary_metrics.csv) · [추론 코드](results/inference_pipeline/balanced/rule_inference.py)
 
-## 한계
-
-- **평가 범위** — 센서 기록에 직접 넣은 변화를 찾아내는지 평가함. 실제 환자의 위험 여부를 확인할 자료가 부족해, 실제 위험 상황을 얼마나 잘 찾는지는 확인하지 못함
-- **경보 기준** — 이번 실험에서는 변화를 넣지 않은 구간의 46.67%에서 경보가 울렸고, 변화를 넣은 구간의 42.11%를 놓침. 현장에 적용하려면 실제 기록에서 하루 경보 건수와 놓친 위험 사례를 별도로 확인해야 함
-
 | 단계 | 노트북 | 주요 결과 |
 | --- | --- | --- |
 | 01 목표·파형 검토 | [탐지 목표와 평가 설계](01_detection_goal_and_evaluation.ipynb) | [설계 설정](results/detection_goal_and_evaluation/latest/design_config.json) |
@@ -82,3 +77,8 @@
 | 04 AI 후보 | [비지도·자기지도 모델](04_ai_models.ipynb) | [Isolation Forest 설정](results/ai_models/isolation_forest/balanced/model_config.json) · [Conv1D 설정](results/ai_models/conv1d_autoencoder/balanced/model_config.json) |
 | 05 모델 선택 | [Validation 비교](05_model_comparison_and_selection.ipynb) | [비교표](results/model_comparison/balanced/validation_comparison.csv) · [선택 설정](results/model_comparison/balanced/selection_config.json) |
 | 06 최종 평가 | [Test 평가·추론](06_inference_pipeline.ipynb) | [주 평가표](results/inference_pipeline/balanced/test_primary_metrics.csv) · [유형별 평가표](results/inference_pipeline/balanced/test_type_metrics.csv) · [추론 코드](results/inference_pipeline/balanced/rule_inference.py) |
+
+## 한계
+
+- **평가 범위** — 센서 기록에 직접 넣은 변화를 찾아내는지 평가함. 실제 환자의 위험 여부를 확인할 자료가 부족해, 실제 위험 상황을 얼마나 잘 찾는지는 확인하지 못함
+- **경보 기준** — 이번 실험에서는 변화를 넣지 않은 구간의 46.67%에서 경보가 울렸고, 변화를 넣은 구간의 42.11%를 놓침. 현장에 적용하려면 실제 기록에서 하루 경보 건수와 놓친 위험 사례를 별도로 확인해야 함
