@@ -1,0 +1,84 @@
+{
+  "model_name": "masked_denoising_autoencoder",
+  "feature_columns": [
+    "motion_index",
+    "motion_ma3",
+    "motion_residual_ma3",
+    "motion_delta1"
+  ],
+  "window_length": 30,
+  "hidden_dim": 64,
+  "latent_dim": 16,
+  "learning_rate": 0.001,
+  "weight_decay": 1e-05,
+  "batch_size": 128,
+  "max_epochs": 100,
+  "patience": 10,
+  "min_delta": 1e-05,
+  "training_hide_probability": 0.1,
+  "loss": "mean_per_window_observed_mse",
+  "score_method": "observed_mse_without_artificial_hiding",
+  "seed": 42,
+  "threshold": 0.0732409656047821,
+  "test_evaluated": false,
+  "torch_version": "2.14.1+cu130",
+  "training_device": "cuda",
+  "completed_epochs": 98,
+  "best_epoch": 88,
+  "best_original_validation_loss": 0.35077989170317014,
+  "training_seconds": 13.88646216899997,
+  "early_stopped": true,
+  "best_weights_restored": true,
+  "threshold_operator": ">=",
+  "threshold_selection_split": "validation",
+  "threshold_selection_scope": "primary",
+  "threshold_selection_metric": "equal_weight_mean_type_f1",
+  "threshold_tie_break": [
+    "minimum_total_fp",
+    "maximum_threshold"
+  ],
+  "zero_division_value": 0,
+  "validation_primary_mean_f1": 0.6787968546140555,
+  "validation_scoring_seconds": 0.021385300000019924,
+  "clinical_ground_truth": false,
+  "saved_at_kst": "2026-11-09T06:06:31.435311+09:00",
+  "status": "validation_complete_test_pending",
+  "model_class": "MaskedAutoencoder",
+  "architecture_version": 1,
+  "weights_file": "model_weights.pt",
+  "feature_count": 4,
+  "input_mask_usage": "concatenate_values_and_mask",
+  "hidden_activation": "relu",
+  "output_activation": "linear",
+  "inference_artificial_hiding": false,
+  "primary_transformation_types": [
+    "isolated_spike",
+    "level_shift"
+  ],
+  "source_fingerprints": {
+    "dataset_config": {
+      "path": "/content/drive/MyDrive/risk_project/results/evaluation_dataset/latest/dataset_config.json",
+      "sha256": "ca97f2705f13176cdca4bf08a6dcb93b8b21bc8a5ba8b702c44a8a572922dd72"
+    },
+    "train_array": {
+      "path": "/content/drive/MyDrive/risk_project/results/model_input_preparation/latest/train_arrays.npz",
+      "sha256": "24de9ff01b55611b6d368981a1c45a7052b498f577276d11d843fb52130b06c3"
+    },
+    "original_validation_array": {
+      "path": "/content/drive/MyDrive/risk_project/results/model_input_preparation/latest/validation_arrays.npz",
+      "sha256": "1fcaac35c159fe4b1ec13ce37b3e92a79a4d6b07a438283280bb65fcca93ed54"
+    },
+    "evaluation_validation_array": {
+      "path": "/content/drive/MyDrive/risk_project/results/evaluation_dataset/latest/validation_evaluation.npz",
+      "sha256": "1e032781e91f5bd447b0041ff6f8f77aedd0f84ec60e7580b334b8abc2c7900e"
+    },
+    "validation_metadata": {
+      "path": "/content/drive/MyDrive/risk_project/results/evaluation_dataset/latest/validation_metadata.csv",
+      "sha256": "a624bbe1f2936d5505c395acd25cfd4c7cf500ed7b12e7f89008324f30832874"
+    },
+    "normalization_config": {
+      "path": "/content/drive/MyDrive/risk_project/results/evaluation_dataset/latest/normalization_config.json",
+      "sha256": "14088b20a4199d8b335cda510aa5fb2888759d710338eb5def51170dc40cc8cf"
+    }
+  }
+}
