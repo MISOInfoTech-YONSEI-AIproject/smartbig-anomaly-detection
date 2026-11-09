@@ -66,6 +66,7 @@
 - **코드 확인** — 저장한 추론 코드에 같은 평가 구간 630개를 다시 넣었을 때, 기존과 동일한 점수와 경보 결과가 나오는지 확인
 
 ![최종 평가의 전체 및 변형 유형별 오탐률과 미탐률](results/inference_pipeline/figures/test_error_rates.png)
+*그림은 검증(Validation)에서 정한 경보 기준을 최종 평가(Test) 자료에 적용한 결과다. 주 평가 전체의 오탐률은 46.67%, 미탐률은 42.11%이며, 그래프에는 소수점 첫째 자리까지 표시했다.*
 
 [검증 비교표](results/model_comparison/balanced/validation_comparison.csv) · [최종 평가표](results/inference_pipeline/balanced/test_primary_metrics.csv) · [추론 코드](results/inference_pipeline/balanced/rule_inference.py)
 
