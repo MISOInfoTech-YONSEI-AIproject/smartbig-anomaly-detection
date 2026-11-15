@@ -1,0 +1,11 @@
+{
+  "source_sha256": "ea1a8474467ffb6064c563673f27c02ffe7fc80e08006693e6ff2299b937c96d",
+  "source_records": 5000,
+  "source_confirmed": 4052,
+  "matched_confirmed_records": 107,
+  "matched_patients": 26,
+  "matched_unique_item_judgments": 107,
+  "date_semantics": "same_patient_local_calendar_date_daily_label_assumption_from_user",
+  "clinical_model_fitted": false,
+  "model_selection_uses_these_labels": false
+}

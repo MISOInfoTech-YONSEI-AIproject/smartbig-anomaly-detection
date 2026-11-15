@@ -1,0 +1,30 @@
+{
+  "review_date": "2026-11-15",
+  "data_assertions": 21,
+  "feature_unit_tests": 8,
+  "saved_inference_checks": 13,
+  "batch_invariance_checks": 17,
+  "figure_count": 10,
+  "model_families": 9,
+  "configurations": 23,
+  "markdown_links_checked": true,
+  "metric_arithmetic_checked": true,
+  "unchanged_input_fingerprints": 11,
+  "source_commit": "d46f467c06c48c130e730ff289b02cb1f7aa1b06",
+  "latest_team_review_commit": "46b37bda3455c66a062cfba124b4446c09e7e098",
+  "clinical_risk_performance_evaluated": false,
+  "linux_execution_verified": false,
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "torch": "2.6.0",
+    "pyod": "3.6.8",
+    "numba": "0.68.1",
+    "llvmlite": "0.50.0",
+    "joblib": "1.6.0",
+    "pyarrow": "19.0.1",
+    "matplotlib": "3.10.3"
+  }
+}

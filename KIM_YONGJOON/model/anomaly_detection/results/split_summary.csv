@@ -1,0 +1,4 @@
+split,patients,groups,rows,windows
+train,700,689,126000,4106
+validation,150,148,27000,865
+test,150,148,27000,877

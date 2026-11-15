@@ -1,0 +1,82 @@
+{
+  "checks": [
+    {
+      "check": "batch_single_reproduction_0",
+      "passed": true,
+      "score_difference": 2.220446049250313e-16
+    },
+    {
+      "check": "batch_single_reproduction_1",
+      "passed": true,
+      "score_difference": 8.881784197001252e-16
+    },
+    {
+      "check": "batch_single_reproduction_5",
+      "passed": true,
+      "score_difference": 2.220446049250313e-16
+    },
+    {
+      "check": "batch_single_reproduction_17",
+      "passed": true,
+      "score_difference": 0.0
+    },
+    {
+      "check": "batch_single_reproduction_100",
+      "passed": true,
+      "score_difference": 0.0
+    },
+    {
+      "check": "batch_single_reproduction_876",
+      "passed": true,
+      "score_difference": 1.7763568394002505e-15
+    },
+    {
+      "check": "missing_window_abstention",
+      "passed": true
+    },
+    {
+      "check": "sparse_window_abstention",
+      "passed": true
+    },
+    {
+      "check": "irregular_time",
+      "passed": true
+    },
+    {
+      "check": "invalid_mask",
+      "passed": true
+    },
+    {
+      "check": "nonfinite_observation",
+      "passed": true
+    },
+    {
+      "check": "future_history",
+      "passed": true
+    },
+    {
+      "check": "other_patient_history",
+      "passed": true
+    }
+  ],
+  "passed": 13,
+  "synthetic_example": {
+    "status": "scored",
+    "anomaly_score": 2.9618679789079887,
+    "review_flag": true,
+    "threshold": 2.687607466480926,
+    "valid_observations": 30,
+    "maximum_missing_run": 0,
+    "clinical_risk": null,
+    "risk_categories": {
+      "excretion": "not_assessed",
+      "pressure_injury": "not_assessed",
+      "fall_exit": "not_assessed",
+      "respiration": "not_assessed",
+      "sleep": "not_assessed"
+    },
+    "score_time": "2025-12-31T15:29:00+00:00",
+    "personal_baseline_available": false
+  },
+  "risk_classification_tested": false
+}

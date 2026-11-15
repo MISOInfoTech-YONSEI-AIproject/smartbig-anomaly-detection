@@ -1,0 +1,22 @@
+check,passed,detail
+unique_patient_timestamp,True,180000
+one_minute_spacing,True,{60.0: 179000}
+180_observations_each,True,{180: 1000}
+split_disjoint_patient_id,True,0
+split_disjoint_device_id,True,0
+split_disjoint_split_group_id,True,0
+train_quality_gate,True,4106
+train_no_row_repeat,True,123180
+train_window_spacing,True,4106
+train_raw_array_consistency,True,motion only
+validation_quality_gate,True,865
+validation_no_row_repeat,True,25950
+validation_window_spacing,True,865
+validation_raw_array_consistency,True,motion only
+test_quality_gate,True,877
+test_no_row_repeat,True,26310
+test_window_spacing,True,877
+test_raw_array_consistency,True,motion only
+train_validation_rows_disjoint,True,0
+train_test_rows_disjoint,True,0
+validation_test_rows_disjoint,True,0

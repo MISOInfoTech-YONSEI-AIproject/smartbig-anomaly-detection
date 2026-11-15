@@ -1,0 +1,63 @@
+{
+  "rows": 180000,
+  "columns": 159,
+  "patients": 1000,
+  "groups": 985,
+  "selected_windows": 5848,
+  "total_candidate_windows": 6000,
+  "all_rows_risk_unknown": true,
+  "motion_value_range": [
+    0.0,
+    1.0
+  ],
+  "train_lag1_median": -0.0021436131711333236,
+  "train_shuffled_lag1_median": -0.014193963868899085,
+  "measurement_elapsed_minutes_per_patient": 179,
+  "source_manifest": [
+    {
+      "path": "KIM_JUYEON/sensor_preprocessing/results/sequence_input_checks/latest/sequence_checked_dataset.parquet",
+      "sha256": "6e481334ded1754679065f181f4318b12101b20594e682b4cf697934a1e1f349"
+    },
+    {
+      "path": "KIM_JUYEON/sensor_preprocessing/results/model_input_preparation/latest/train_arrays.npz",
+      "sha256": "24de9ff01b55611b6d368981a1c45a7052b498f577276d11d843fb52130b06c3"
+    },
+    {
+      "path": "KIM_JUYEON/sensor_preprocessing/results/model_input_preparation/latest/train_windows.csv",
+      "sha256": "4ebb40af4db1ed1264d77c7ae9d771260edae8d511b40e02a8da2356e9c2d572"
+    },
+    {
+      "path": "KIM_JUYEON/sensor_preprocessing/results/model_input_preparation/latest/validation_arrays.npz",
+      "sha256": "1fcaac35c159fe4b1ec13ce37b3e92a79a4d6b07a438283280bb65fcca93ed54"
+    },
+    {
+      "path": "KIM_JUYEON/sensor_preprocessing/results/model_input_preparation/latest/validation_windows.csv",
+      "sha256": "77651b033b99de5de6ff1a51926e233b76a34afcf88b866569ae7b18d9262464"
+    },
+    {
+      "path": "KIM_JUYEON/sensor_preprocessing/results/model_input_preparation/latest/test_arrays.npz",
+      "sha256": "f3325471974d7bc9be3f052858617f7cc341cf67c867fd1c023acd75f2b644f9"
+    },
+    {
+      "path": "KIM_JUYEON/sensor_preprocessing/results/model_input_preparation/latest/test_windows.csv",
+      "sha256": "acb6bd6577c7eb6bb647fb46e525cb57cfa05304c96ca9e442ff9085a1849176"
+    },
+    {
+      "path": "KIM_JUYEON/anomaly_detection/results/evaluation_dataset/latest/validation_evaluation.npz",
+      "sha256": "1e032781e91f5bd447b0041ff6f8f77aedd0f84ec60e7580b334b8abc2c7900e"
+    },
+    {
+      "path": "KIM_JUYEON/anomaly_detection/results/evaluation_dataset/latest/validation_metadata.csv",
+      "sha256": "a624bbe1f2936d5505c395acd25cfd4c7cf500ed7b12e7f89008324f30832874"
+    },
+    {
+      "path": "KIM_JUYEON/anomaly_detection/results/evaluation_dataset/latest/test_evaluation.npz",
+      "sha256": "6a15f9a3c5b4528d46de299c09dbca62ff6ac3d622c68ecc92da9399773856f3"
+    },
+    {
+      "path": "KIM_JUYEON/anomaly_detection/results/evaluation_dataset/latest/test_metadata.csv",
+      "sha256": "ebd96d4ce146d69f87ca371a75c77b409543a3e0dbccc9488901e152629ff84f"
+    }
+  ],
+  "assertions_passed": 21
+}

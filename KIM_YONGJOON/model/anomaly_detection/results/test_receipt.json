@@ -1,0 +1,6 @@
+{
+  "selection_sha256": "aac0de016785164396f87c8ffd51d5e532e5bb8d34497e09a4f553a872092641",
+  "test_tuning": false,
+  "python": "3.12.14",
+  "platform": "macOS-27.0.1-arm64-arm-64bit"
+}

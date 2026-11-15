@@ -1,0 +1,167 @@
+{
+  "created_on": "2026-11-14",
+  "source_commit": "d46f467c06c48c130e730ff289b02cb1f7aa1b06",
+  "fit": "unmodified_train_only_not_confirmed_normal",
+  "evaluation": "existing_Juyeon_paired_controlled_transformations",
+  "primary_types": [
+    "isolated_spike",
+    "level_shift"
+  ],
+  "selection": [
+    "maximum_macro_recall_at_validation_background_05",
+    "maximum_macro_AUROC",
+    "configuration_id"
+  ],
+  "threshold": "validation_original_and_each_primary_background_alarm_rate_at_most_0.05",
+  "secondary_threshold": "validation_minimum_max_background_alarm_rate_and_miss_rate",
+  "seeds": [
+    7,
+    17,
+    37
+  ],
+  "ensemble": "mean_native_anomaly_score_across_seeds",
+  "clinical_evaluation": false,
+  "test_reuse": "existing_test_previously_reported_by_team_not_new_external_holdout",
+  "time_unit": "30_one_minute_observations_end_of_window_score",
+  "feature_fit": "train_only",
+  "configurations": [
+    {
+      "id": "rule_original",
+      "model": "rule",
+      "features": "legacy28",
+      "param": 0
+    },
+    {
+      "id": "iforest_128",
+      "model": "iforest",
+      "features": "temporal",
+      "param": 128
+    },
+    {
+      "id": "iforest_256",
+      "model": "iforest",
+      "features": "temporal",
+      "param": 256
+    },
+    {
+      "id": "lof_20",
+      "model": "lof",
+      "features": "temporal",
+      "param": 20
+    },
+    {
+      "id": "lof_50",
+      "model": "lof",
+      "features": "temporal",
+      "param": 50
+    },
+    {
+      "id": "knn_10",
+      "model": "knn",
+      "features": "temporal",
+      "param": 10
+    },
+    {
+      "id": "knn_30",
+      "model": "knn",
+      "features": "temporal",
+      "param": 30
+    },
+    {
+      "id": "ocsvm_scale",
+      "model": "ocsvm",
+      "features": "temporal",
+      "param": "scale"
+    },
+    {
+      "id": "ocsvm_0.01",
+      "model": "ocsvm",
+      "features": "temporal",
+      "param": 0.01
+    },
+    {
+      "id": "pca_0.7",
+      "model": "pca",
+      "features": "temporal",
+      "param": 0.7
+    },
+    {
+      "id": "pca_0.9",
+      "model": "pca",
+      "features": "temporal",
+      "param": 0.9
+    },
+    {
+      "id": "dif_20",
+      "model": "dif",
+      "features": "temporal",
+      "param": 20
+    },
+    {
+      "id": "dif_50",
+      "model": "dif",
+      "features": "temporal",
+      "param": 50
+    },
+    {
+      "id": "masked_mlp_mean",
+      "model": "masked_mlp",
+      "features": "temporal",
+      "param": "mean"
+    },
+    {
+      "id": "masked_mlp_top20",
+      "model": "masked_mlp",
+      "features": "temporal",
+      "param": "top20"
+    },
+    {
+      "id": "masked_conv_mean",
+      "model": "masked_conv",
+      "features": "temporal",
+      "param": "mean"
+    },
+    {
+      "id": "masked_conv_top20",
+      "model": "masked_conv",
+      "features": "temporal",
+      "param": "top20"
+    },
+    {
+      "id": "iforest_distribution",
+      "model": "iforest",
+      "features": "distribution",
+      "param": 256
+    },
+    {
+      "id": "iforest_quality",
+      "model": "iforest",
+      "features": "quality",
+      "param": 256
+    },
+    {
+      "id": "iforest_context",
+      "model": "iforest",
+      "features": "context",
+      "param": 256
+    },
+    {
+      "id": "iforest_legacy28",
+      "model": "iforest",
+      "features": "legacy28",
+      "param": 256
+    },
+    {
+      "id": "iforest_personal",
+      "model": "iforest",
+      "features": "personal",
+      "param": 256
+    },
+    {
+      "id": "knn_personal",
+      "model": "knn",
+      "features": "personal",
+      "param": 10
+    }
+  ]
+}

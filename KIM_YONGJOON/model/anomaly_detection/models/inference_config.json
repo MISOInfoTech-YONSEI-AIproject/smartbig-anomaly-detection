@@ -1,0 +1,20 @@
+{
+  "model": "knn",
+  "configuration": "knn_personal",
+  "features": "personal",
+  "threshold": 2.687607466480926,
+  "threshold_operator": ">=",
+  "model_files": [
+    "knn_personal_seed7.joblib"
+  ],
+  "output": "review_candidate_only",
+  "clinical_risk_probability": false,
+  "window_length": 30,
+  "interval_seconds": 60,
+  "minimum_observed": 24,
+  "maximum_missing_run": 2,
+  "personal_history_minutes": 60,
+  "personal_history_minimum_observed": 24,
+  "threshold_role": "experimental_background_alarm_budget_5pct_not_clinical",
+  "risk_categories": "not_assessed"
+}

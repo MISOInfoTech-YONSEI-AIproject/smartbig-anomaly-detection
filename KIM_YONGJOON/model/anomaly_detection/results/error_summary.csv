@@ -1,0 +1,10 @@
+evaluation_role,paired_transformation_type,error,windows
+auxiliary,variability_increase,alarm_on_unmodified,1
+auxiliary,variability_increase,correct_experimental_label,30
+auxiliary,variability_increase,missed_injection,29
+primary,isolated_spike,alarm_on_unmodified,8
+primary,isolated_spike,correct_experimental_label,150
+primary,isolated_spike,missed_injection,134
+primary,level_shift,alarm_on_unmodified,5
+primary,level_shift,correct_experimental_label,163
+primary,level_shift,missed_injection,110
