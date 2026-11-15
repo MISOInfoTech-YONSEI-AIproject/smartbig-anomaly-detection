@@ -29,12 +29,15 @@
 
 ![30시점 구간 특징 8개의 스피어만 순위 상관](results/feature_review/latest/window_feature_correlations.png)
 
-**검증 후보는 기존 8개 특징 LOF다.** 주 평가에서 오탐률 41.40%, 미탐률 41.05%로 두 오류율 중 큰 값이 다섯 방법 가운데 가장 낮았다. 팀 공통 모델과 임계값을 확정한 뒤 Test 평가를 진행한다.
+- **검증 후보는 기존 8개 특징 LOF** 주 평가에서 오탐률 41.40%, 미탐률 **41.05%**로, 두 오류율 중 큰 값이 다섯 방법 가운데 가장 낮음
+- 팀 공통 모델과 임계값 확정 후 Test 평가 진행
 
 ## 후보 모델과 검증 결과
 
-단일 급증 144쌍과 수준 변화 141쌍을 주 평가에 사용했다. 변동 폭 증가 39쌍은 주 평가에서 고른 임계값을 적용해 별도로 집계했다. 이상 점수가 임계값 이상이면 경보로 판정했다. 임계값은 오탐률과 미탐률 중 큰 값이 최소가 되는 지점을 선택했다.
-
+- 단일 급증 144쌍과 수준 변화 141쌍을 주 평가에 사용
+- 변동 폭 증가 39쌍에는 주 평가에서 정한 임계값을 적용해 별도 집계
+- 이상 점수가 임계값 이상인 구간을 경보로 판정
+- 오탐률과 미탐률 중 더 큰 값이 가장 낮아지는 지점을 방법별 임계값으로 선택
 ![다섯 방법의 주 평가 오탐률과 미탐률 비교](results/model_comparison/latest/validation_model_error_rates.png)
 
 | 방법 | 구간 점수 | 오탐률 | 미탐률 | 두 오류율 중 큰 값 |
@@ -45,7 +48,7 @@
 | Conv1D Autoencoder | 가린 시점의 평균 제곱 복원 오차 | 47.72% | 47.37% | 47.72% |
 | PatchTST | 가린 5시점 패치의 평균 제곱 복원 오차 | 43.16% | 43.16% | 43.16% |
 
-임계값 원본 수치는 [방법별 임계값 CSV](results/model_comparison/latest/validation_thresholds.csv)에서 확인할 수 있다. 유형별 성능은 [변형별 검증 지표 CSV](results/model_comparison/latest/validation_metrics_by_transformation.csv)에 정리했다.
+- 방법별 임계값의 정확한 수치와 변형 유형별 검증 결과는 CSV에서 확인. [방법별 임계값 CSV](results/model_comparison/latest/validation_thresholds.csv)·[변형별 검증 지표 CSV](results/model_comparison/latest/validation_metrics_by_transformation.csv)
 
 ### LOF 특징 추가 실험
 
