@@ -45,6 +45,7 @@
 | Conv1D Autoencoder | 가린 시점의 평균 제곱 복원 오차 | 47.72% | 47.37% | 47.72% |
 | PatchTST | 가린 5시점 패치의 평균 제곱 복원 오차 | 43.16% | 43.16% | 43.16% |
 
+- **기존 8개 특징 LOF를 팀 공유 후보로 선정.** 주 평가에서 오탐률과 미탐률 중 더 큰 값이 41.40%로, 비교한 다섯 방법 가운데 가장 낮았음
 - 방법별 임계값의 정확한 수치와 변형 유형별 검증 결과는 CSV에서 확인. [방법별 임계값 CSV](results/model_comparison/latest/validation_thresholds.csv)·[변형별 검증 지표 CSV](results/model_comparison/latest/validation_metrics_by_transformation.csv)
 
 ### LOF 특징 추가 실험
