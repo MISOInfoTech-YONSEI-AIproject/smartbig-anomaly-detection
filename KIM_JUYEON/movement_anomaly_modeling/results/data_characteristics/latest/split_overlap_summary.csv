@@ -1,0 +1,4 @@
+﻿식별자,둘 이상 분할에 등장한 ID 수,ID 결측 행 수
+patient_id,0,0
+device_id,0,365
+split_group_id,0,0

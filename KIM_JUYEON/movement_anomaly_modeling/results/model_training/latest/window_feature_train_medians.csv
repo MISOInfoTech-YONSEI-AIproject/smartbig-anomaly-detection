@@ -1,0 +1,9 @@
+﻿feature,train_median
+motion_mean,0.1683797573435504
+motion_median,0.14277499999999999
+motion_max,0.52095
+motion_std,0.14256710461953534
+motion_iqr,0.192025
+max_positive_delta,0.4069
+motion_level_shift,0.0154
+motion_integral,4.064325

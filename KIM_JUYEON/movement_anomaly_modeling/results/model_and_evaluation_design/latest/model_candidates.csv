@@ -1,0 +1,6 @@
+﻿모델 ID,방법,구분,입력,선정 이유
+rule_based,규칙 기반,기준선,30시점 특징,학습 없이 계산한 구간 점수를 비교 기준으로 사용
+isolation_forest,Isolation Forest,비지도,구간별 파생변수 8개,움직임 수준·변동 폭·상승폭·수준 변화·누적량의 드문 조합 탐색
+lof,Local Outlier Factor,비지도,구간별 파생변수 8개,특징이 비슷한 구간들의 밀도와 비교해 드문 구간 탐색
+conv1d_autoencoder,Conv1D Autoencoder,자기지도,시간순 30시점 특징,이웃한 시점의 움직임 패턴을 활용해 가린 관측값 복원
+patchtst,PatchTST (Hugging Face),자기지도,시간순 30시점 특징,여러 시점을 묶어 가린 부분을 복원하는 방식 비교

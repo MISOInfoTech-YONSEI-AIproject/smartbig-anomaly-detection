@@ -1,0 +1,70 @@
+{
+  "models": {
+    "rule_based": {
+      "input_type": "sequence",
+      "trainable": false
+    },
+    "isolation_forest": {
+      "input_type": "window_features",
+      "trainable": true
+    },
+    "lof": {
+      "input_type": "window_features",
+      "trainable": true
+    },
+    "conv1d_autoencoder": {
+      "input_type": "sequence",
+      "trainable": true
+    },
+    "patchtst": {
+      "input_type": "sequence",
+      "trainable": true
+    }
+  },
+  "device": "cpu",
+  "random_state": 42,
+  "window_size": 30,
+  "window_features": [
+    "motion_mean",
+    "motion_median",
+    "motion_max",
+    "motion_std",
+    "motion_iqr",
+    "max_positive_delta",
+    "motion_level_shift",
+    "motion_integral"
+  ],
+  "sequence_features": [
+    "motion_index",
+    "motion_ma3",
+    "motion_residual_ma3",
+    "motion_delta1"
+  ],
+  "training_split": "train",
+  "train_on_original_only": true,
+  "window_missing_value_strategy": "train_median",
+  "threshold_selection_split": "validation",
+  "primary_transformations": [
+    "isolated_spike",
+    "level_shift"
+  ],
+  "auxiliary_transformations": [
+    "variability_increase"
+  ],
+  "threshold_selection_rule": "minimize_max_fpr_fnr",
+  "score_direction": "higher_is_more_anomalous",
+  "report_metrics": [
+    "false_positive_rate",
+    "false_negative_rate"
+  ],
+  "lof_feature_experiment": {
+    "base_method": "lof",
+    "additional_feature": "local_deviation_top3_mean",
+    "source_feature": "motion_index",
+    "top_k": 3,
+    "require_consecutive_valid_triplet": true,
+    "missing_value_strategy": "train_median",
+    "fit_split": "train",
+    "evaluation_split": "validation"
+  }
+}
