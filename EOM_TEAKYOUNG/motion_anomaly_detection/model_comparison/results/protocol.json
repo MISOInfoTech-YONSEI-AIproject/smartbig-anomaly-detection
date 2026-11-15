@@ -1,0 +1,207 @@
+{
+  "models": [
+    "lof",
+    "isolation_forest",
+    "pca",
+    "usad",
+    "saits"
+  ],
+  "settings": {
+    "lof": [
+      20,
+      50
+    ],
+    "isolation_forest": [
+      128,
+      256
+    ],
+    "pca": [
+      0.8,
+      0.95
+    ],
+    "usad": [
+      16,
+      32
+    ],
+    "saits": [
+      16,
+      32
+    ]
+  },
+  "seeds": [
+    20261110,
+    20261111,
+    20261112
+  ],
+  "source_audit": {
+    "archive_name": "smartbig-anomaly-detection-main.zip",
+    "source_zip_sha256": "7d26479f0746ee59e541fe1886151d20f8ca37a73cceeedd2ba414f2f7888855",
+    "source_folder": "KIM_JUYEON/sensor_preprocessing/results/model_input_preparation/latest/",
+    "preprocessing_reapplied": false,
+    "normalization_refit": false,
+    "feature_names": [
+      "motion_index",
+      "motion_ma3",
+      "motion_residual_ma3",
+      "motion_delta1",
+      "immobility_raw",
+      "presence",
+      "exit_flag",
+      "posture_supine",
+      "posture_left_lateral",
+      "posture_right_lateral",
+      "posture_prone",
+      "posture_sitting",
+      "posture_standing"
+    ],
+    "splits": {
+      "train": {
+        "shape": [
+          4106,
+          30,
+          13
+        ],
+        "valid_fraction": 0.7638252963143367,
+        "usable_labels": 0,
+        "unknown_label_values": [
+          -1
+        ],
+        "array_sha256": "24de9ff01b55611b6d368981a1c45a7052b498f577276d11d843fb52130b06c3"
+      },
+      "validation": {
+        "shape": [
+          865,
+          30,
+          13
+        ],
+        "valid_fraction": 0.7639484215206759,
+        "usable_labels": 0,
+        "unknown_label_values": [
+          -1
+        ],
+        "array_sha256": "1fcaac35c159fe4b1ec13ce37b3e92a79a4d6b07a438283280bb65fcca93ed54"
+      },
+      "test": {
+        "shape": [
+          877,
+          30,
+          13
+        ],
+        "valid_fraction": 0.7594684676782738,
+        "usable_labels": 0,
+        "unknown_label_values": [
+          -1
+        ],
+        "array_sha256": "f3325471974d7bc9be3f052858617f7cc341cf67c867fd1c023acd75f2b644f9"
+      }
+    },
+    "membership_rows_checked": 2970,
+    "split_overlap_checks_passed": true,
+    "labels_confirmed": false
+  },
+  "versions": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "torch": "2.15.0",
+    "pypots": "2.0",
+    "scikit-learn": "1.7.2",
+    "joblib": "1.6.0",
+    "matplotlib": "3.10.7"
+  },
+  "train_windows": 4106,
+  "validation_source_windows": 865,
+  "injected_training_windows": 0,
+  "common_train_view_sha256": "cde3533fe144094f21aa6e2e91ad9f6ffe4796a0f0400c8535a29abce571b4c0",
+  "source_train_sha256": "07be84c9275f674270f65d6038a8bdaf85d7612605f79a027b3bf3ae129b83fd",
+  "scalers": {
+    "motion_index": [
+      0.18435201379066476,
+      0.188472468897564
+    ],
+    "motion_ma3": [
+      0.18402314997594332,
+      0.13171561874134724
+    ],
+    "motion_residual_ma3": [
+      4.549194336565205e-05,
+      0.13429902881789024
+    ],
+    "motion_delta1": [
+      1.847560140147592e-05,
+      0.2323872994265725
+    ],
+    "immobility_raw": [
+      1913.7428153921092,
+      2375.3178596438147
+    ],
+    "presence": [
+      0.0,
+      1.0
+    ],
+    "exit_flag": [
+      0.0,
+      1.0
+    ],
+    "posture_supine": [
+      0.0,
+      1.0
+    ],
+    "posture_left_lateral": [
+      0.0,
+      1.0
+    ],
+    "posture_right_lateral": [
+      0.0,
+      1.0
+    ],
+    "posture_prone": [
+      0.0,
+      1.0
+    ],
+    "posture_sitting": [
+      0.0,
+      1.0
+    ],
+    "posture_standing": [
+      0.0,
+      1.0
+    ]
+  },
+  "source_features": "same prepared 30x13 arrays; source Train scaling reused",
+  "derived_view": "recompute inherited motion features equally for every variant; drop unsupported first two MA and first delta positions",
+  "classical_input": "motion_core6 from raw motion recovered using saved Train scaling; imputer and RobustScaler fit on original Train only",
+  "saits_input": "30x13 values and masks; six hidden five-step blocks scored one at a time; linked feature masking",
+  "usad_input": "30x13, flattened390; Train-only min/max and median fill; observed-only native two-objective reconstruction adaptation",
+  "usad_score": "0.5 AE1 motion squared error + 0.5 chained reconstruction motion squared error, observed targets only",
+  "saits_score": "Held-out observed motion MSE; no original missing target scored",
+  "deep_budget": {
+    "max_epochs": 20,
+    "patience": 5,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "cpu_threads": 4
+  },
+  "checkpoint": "lowest original Validation positive motion reconstruction MSE (model-specific scoring)",
+  "setting_selection": "mean Validation AP; tie mean ROC-AUC then setting string",
+  "model_selection": "highest selected-setting mean Validation AP; tie ROC-AUC then model name",
+  "fixed_seed_for_final_model": 20261110,
+  "deterministic_models_single_fit": [
+    "lof",
+    "pca"
+  ],
+  "validation_seed": 111002,
+  "test_seed": 111003,
+  "heldout_type_seed": 111004,
+  "evaluation_types": [
+    "spike",
+    "level_shift",
+    "stuck"
+  ],
+  "heldout_type": "oscillation",
+  "threshold": "Validation minimax reference alert/injected miss; tie mean error then larger threshold",
+  "test_policy": "lock all five settings, seed, thresholds and development winner before constructing Test; no Test-based reselection",
+  "test_reuse": "source Test used in earlier exploration; secondary technical check, not a fresh independent evaluation",
+  "comparison_scope": "model plus input/scoring pipeline; different objectives and representations; not architecture-only superiority",
+  "clinical_risk_performance_evaluated": false,
+  "pretrained_weights_used": false
+}
