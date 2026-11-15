@@ -2,7 +2,27 @@
 
 환자 센서의 움직임 기록을 30시점 구간으로 나누고, 학습 자료에서 드물거나 복원하기 어려운 구간에 높은 이상 점수를 부여했다. 통합 데이터의 위험 라벨이 모두 미확정(`-1`)이므로, 원본 학습 구간으로 모델을 학습하고 검증 구간에 통제된 변형을 넣어 다섯 방법을 비교했다.
 
-**팀 공유용 검증 후보는 기존 8개 특징 LOF다.** 주 평가에서 오탐률 41.40%, 미탐률 41.05%로 두 오류율 중 큰 값이 다섯 방법 가운데 가장 낮았다. 팀 공통 모델과 임계값을 확정한 뒤 Test 평가를 진행한다.
+## 모델링 과정
+
+| 순서 | 노트북 | 수행 내용 |
+| --- | --- | --- |
+| 1 | [데이터 특성 확인](notebooks/data_characteristics.ipynb) | 180,000행·145열, 환자 1,000명의 분할과 라벨 상태 확인. 시간 간격, 움직임 유효 구간, 분할 간 ID 중복 점검 |
+| 2 | [파생변수 검토](notebooks/feature_review.ipynb) | 겹치지 않는 30시점 구간 생성. 평균·중앙값·최댓값·표준편차·사분위 범위·최대 상승폭·수준 변화·누적 움직임지수 검토 |
+| 3 | [모델과 평가 설계](notebooks/model_and_evaluation_design.ipynb) | 모델별 입력, 학습·검증 용도, 주 평가 유형과 임계값 선택 기준 저장 |
+| 4 | [모델 학습과 검증 점수](notebooks/model_training.ipynb) | 원본 Train 4,200구간 사용. 동일한 Validation 324쌍에 대해 구간별 점수 산출. LOF 특징 추가 실험 포함 |
+| 5 | [모델 비교](notebooks/model_comparison.ipynb) | 방법별 임계값 선택, 변형 유형별 오탐·미탐 집계, 원본·변형 쌍과 PatchTST 사례 파형 확인 |
+
+### 입력 특징 시각화
+
+**시점별 움직임 특징 분포** — 학습 분할의 유효 관측에서 움직임지수는 낮은 값에 몰렸고, 잔차와 차분은 0 부근에 집중됐다.
+
+![학습 분할의 시점별 움직임 특징 4개 분포](results/data_characteristics/latest/motion_feature_distributions.png)
+
+**30시점 구간 특징의 순위 상관** — 움직임 평균과 누적 움직임지수의 스피어만 상관계수는 0.97이었다. 변수별 분포와 유효 구간 수는 별도 결과에 정리했다. [구간 특징 분포](results/feature_review/latest/window_feature_distributions.png) · [상관계수 CSV](results/feature_review/latest/window_feature_correlations.csv)
+
+![30시점 구간 특징 8개의 스피어만 순위 상관](results/feature_review/latest/window_feature_correlations.png)
+
+**검증 후보는 기존 8개 특징 LOF다.** 주 평가에서 오탐률 41.40%, 미탐률 41.05%로 두 오류율 중 큰 값이 다섯 방법 가운데 가장 낮았다. 팀 공통 모델과 임계값을 확정한 뒤 Test 평가를 진행한다.
 
 ## 후보 모델과 검증 결과
 
@@ -39,26 +59,6 @@
 단일 급증 144쌍 중 113쌍(78.47%)에서 변형 후 점수가 올랐다. 그중 61쌍은 변형본 점수가 임계값 아래에 머물렀다. 그림의 위 두 사례는 점수가 상승한 미탐이고, 아래 사례는 변형본에만 경보가 발생한 경우다.
 
 ![PatchTST 단일 급증 검증 파형 3쌍](results/model_comparison/latest/patchtst_spike_case_waveforms.png)
-
-## 모델링 과정
-
-| 순서 | 노트북 | 수행 내용 |
-| --- | --- | --- |
-| 1 | [데이터 특성 확인](notebooks/data_characteristics.ipynb) | 180,000행·145열, 환자 1,000명의 분할과 라벨 상태 확인. 시간 간격, 움직임 유효 구간, 분할 간 ID 중복 점검 |
-| 2 | [파생변수 검토](notebooks/feature_review.ipynb) | 겹치지 않는 30시점 구간 생성. 평균·중앙값·최댓값·표준편차·사분위 범위·최대 상승폭·수준 변화·누적 움직임지수 검토 |
-| 3 | [모델과 평가 설계](notebooks/model_and_evaluation_design.ipynb) | 모델별 입력, 학습·검증 용도, 주 평가 유형과 임계값 선택 기준 저장 |
-| 4 | [모델 학습과 검증 점수](notebooks/model_training.ipynb) | 원본 Train 4,200구간 사용. 동일한 Validation 324쌍에 대해 구간별 점수 산출. LOF 특징 추가 실험 포함 |
-| 5 | [모델 비교](notebooks/model_comparison.ipynb) | 방법별 임계값 선택, 변형 유형별 오탐·미탐 집계, 원본·변형 쌍과 PatchTST 사례 파형 확인 |
-
-### 입력 특징 시각화
-
-**시점별 움직임 특징 분포** — 학습 분할의 유효 관측에서 움직임지수는 낮은 값에 몰렸고, 잔차와 차분은 0 부근에 집중됐다.
-
-![학습 분할의 시점별 움직임 특징 4개 분포](results/data_characteristics/latest/motion_feature_distributions.png)
-
-**30시점 구간 특징의 순위 상관** — 움직임 평균과 누적 움직임지수의 스피어만 상관계수는 0.97이었다. 변수별 분포와 유효 구간 수는 별도 결과에 정리했다. [구간 특징 분포](results/feature_review/latest/window_feature_distributions.png) · [상관계수 CSV](results/feature_review/latest/window_feature_correlations.csv)
-
-![30시점 구간 특징 8개의 스피어만 순위 상관](results/feature_review/latest/window_feature_correlations.png)
 
 ## 해석 범위와 한계
 
