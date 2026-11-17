@@ -81,3 +81,7 @@ python -m unittest discover -s tests -v
 - `final_evaluation.py`: Validation 보조 지표로 설정 고정 후 Test 1회 확인
 - `ACTUAL_RESULTS.md`: 실제 실행 결과·비교표·그림·선정 근거·한계
 - `experiment_results/`: 집계 CSV·설정·그래프. 원본 환자별 데이터는 제외
+
+## 발표 자료
+
+[PowerPoint·PDF·발표 대본 다운로드](presentation/README.md) — 본 발표 13장(약 9분)과 부록 3장.
