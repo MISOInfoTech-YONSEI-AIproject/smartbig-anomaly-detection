@@ -1,0 +1,88 @@
+{
+  "source_csv_sha256": "b9c633aba1b682911dd717048e23b20579045beae223e9cf16ca59f784ca35b4",
+  "source_code": {
+    "archive_file": "code.zip",
+    "archive_sha256": "06797aacaf71a26fbf9b2ca2bce91a3eca5dd9965b2b1d2023923c9eef8b2a69",
+    "member": "code/build_dataset.py",
+    "member_sha256": "595c7648801d572f7b3025d8651e10e789bdc22a1db61e0953dddfde7c961b2f",
+    "sequence_boundary_lines": [
+      138,
+      152
+    ],
+    "feature_prefix_lines": [
+      265,
+      276
+    ],
+    "execution_scope": "Only sequence_boundaries and add_features through motion_delta1; no full build, label processing or file writes"
+  },
+  "rows": 180000,
+  "source_sequence_id_mismatches": 0,
+  "source_sequence_reason_mismatches": 0,
+  "comparison": [
+    {
+      "method": "reviewed_source_prefix",
+      "feature": "motion_ma3",
+      "validity_mismatches": 0,
+      "value_mismatches_above_1e_9": 0,
+      "common_valid_rows": 134048,
+      "max_absolute_error": 3.3333558135950625e-11,
+      "csv_mask_mismatches": 0
+    },
+    {
+      "method": "reviewed_source_prefix",
+      "feature": "motion_residual_ma3",
+      "validity_mismatches": 0,
+      "value_mismatches_above_1e_9": 0,
+      "common_valid_rows": 134048,
+      "max_absolute_error": 3.333353038037501e-11,
+      "csv_mask_mismatches": 0
+    },
+    {
+      "method": "reviewed_source_prefix",
+      "feature": "motion_delta1",
+      "validity_mismatches": 0,
+      "value_mismatches_above_1e_9": 0,
+      "common_valid_rows": 148219,
+      "max_absolute_error": 1.1102230246251565e-16,
+      "csv_mask_mismatches": 0
+    },
+    {
+      "method": "independent_3_or_2_point_formula",
+      "feature": "motion_ma3",
+      "validity_mismatches": 0,
+      "value_mismatches_above_1e_9": 0,
+      "common_valid_rows": 134048,
+      "max_absolute_error": 3.333344711364816e-11,
+      "csv_mask_mismatches": 0
+    },
+    {
+      "method": "independent_3_or_2_point_formula",
+      "feature": "motion_residual_ma3",
+      "validity_mismatches": 0,
+      "value_mismatches_above_1e_9": 0,
+      "common_valid_rows": 134048,
+      "max_absolute_error": 3.333347486922378e-11,
+      "csv_mask_mismatches": 0
+    },
+    {
+      "method": "independent_3_or_2_point_formula",
+      "feature": "motion_delta1",
+      "validity_mismatches": 0,
+      "value_mismatches_above_1e_9": 0,
+      "common_valid_rows": 148219,
+      "max_absolute_error": 1.1102230246251565e-16,
+      "csv_mask_mismatches": 0
+    }
+  ],
+  "unexplained_invalid_counts": {
+    "motion_ma3": 0,
+    "motion_residual_ma3": 0,
+    "motion_delta1": 0
+  },
+  "boundary_probe_count": 14,
+  "boundary_probes_passed": 14,
+  "scope": "Feature calculations only; no raw-source normalization audit, full pipeline replay or risk model evaluation",
+  "causality_scope": "Inspected code and prefix perturbations establish past/current-only behavior for these feature functions; not end-to-end streaming readiness",
+  "source_split_note": "Original feature prefix precedes split assignment; CSV check confirms groups do not cross splits",
+  "source_filter_groups_crossing_splits": 0
+}

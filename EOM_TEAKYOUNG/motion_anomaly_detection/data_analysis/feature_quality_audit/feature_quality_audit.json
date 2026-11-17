@@ -1,0 +1,58 @@
+{
+  "source_csv": "patient_model_dataset.csv",
+  "csv_sha256": "b9c633aba1b682911dd717048e23b20579045beae223e9cf16ca59f784ca35b4",
+  "source_zip": "smartbig-anomaly-detection-main.zip",
+  "zip_sha256": "7d26479f0746ee59e541fe1886151d20f8ca37a73cceeedd2ba414f2f7888855",
+  "array_sha256": {
+    "train": "24de9ff01b55611b6d368981a1c45a7052b498f577276d11d843fb52130b06c3",
+    "validation": "1fcaac35c159fe4b1ec13ce37b3e92a79a4d6b07a438283280bb65fcca93ed54",
+    "test": "f3325471974d7bc9be3f052858617f7cc341cf67c867fd1c023acd75f2b644f9"
+  },
+  "features": [
+    "motion_index",
+    "motion_ma3",
+    "motion_residual_ma3",
+    "motion_delta1",
+    "immobility_raw",
+    "presence",
+    "exit_flag",
+    "posture_supine",
+    "posture_left_lateral",
+    "posture_right_lateral",
+    "posture_prone",
+    "posture_sitting",
+    "posture_standing"
+  ],
+  "environment": {
+    "python": "3.12.14",
+    "pandas": "2.3.3",
+    "numpy": "2.2.6"
+  },
+  "scope": "All splits: descriptive quality audit only; no model fitting or selection based on Test",
+  "all_csv_rows": 180000,
+  "selected_rows_by_split": {
+    "train": 123180,
+    "validation": 25950,
+    "test": 26310
+  },
+  "checks": {
+    "mask_not_binary": 0,
+    "mask_1_nonfinite": 0,
+    "binary_value_violations": 0,
+    "numerical_range_violations": 0,
+    "related_conflict_with_valid_mask": 0,
+    "csv_array_mask_mismatches": 0,
+    "saved_nonfinite_values": 0,
+    "invalid_nonzero_fill": 0,
+    "value_mismatches_above_1e_5": 0,
+    "normalization_feature_failures": 0,
+    "rows_with_different_posture_masks": 0,
+    "valid_posture_rows_not_exactly_one_category": 0,
+    "invalid_posture_raw_missing_rows": 10045,
+    "invalid_posture_nonmissing_rows": 56744
+  },
+  "all_structural_checks_passed": true,
+  "count_note": "Some check counts cover overlapping scopes and splits; nonzero counts are diagnostics, not unique records.",
+  "raw_posture_missingness_note": "Raw source category absence is distinct from mask invalidity; source-side category processing may remove conflict values.",
+  "maximum_normalized_alignment_error": 2.3830917950107278e-07
+}

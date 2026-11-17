@@ -1,0 +1,126 @@
+{
+  "csv_sha256": "b9c633aba1b682911dd717048e23b20579045beae223e9cf16ca59f784ca35b4",
+  "train_array_sha256": "24de9ff01b55611b6d368981a1c45a7052b498f577276d11d843fb52130b06c3",
+  "analyzed_split": "train",
+  "selected_windows": 4106,
+  "selected_rows": 123180,
+  "patients": 700,
+  "risk_labels_used": false,
+  "validation_or_test_scored": false,
+  "models_trained": false,
+  "point_identity_checks": {
+    "motion_equals_ma3_plus_residual_max_error": 3.33300231760824e-11,
+    "binary_std_equals_sqrt_p_times_1_minus_p_max_error": 1.6653345369377348e-16,
+    "posture_valid_fractions_sum_to_one_max_error": 2.220446049250313e-16
+  },
+  "exact_mask_duplicate_groups": [
+    [
+      "motion_ma3",
+      "motion_residual_ma3"
+    ],
+    [
+      "posture_supine",
+      "posture_left_lateral",
+      "posture_right_lateral",
+      "posture_prone",
+      "posture_sitting",
+      "posture_standing"
+    ]
+  ],
+  "redundancy": {
+    "motion_core6": {
+      "features": 6,
+      "constant_features": [],
+      "exact_duplicate_groups": [],
+      "duplicate_excess_columns": 0,
+      "features_with_missing_windows": []
+    },
+    "motion_core6_quality8": {
+      "features": 8,
+      "constant_features": [],
+      "exact_duplicate_groups": [],
+      "duplicate_excess_columns": 0,
+      "features_with_missing_windows": []
+    },
+    "motion_extended8_diagnostic": {
+      "features": 8,
+      "constant_features": [],
+      "exact_duplicate_groups": [],
+      "duplicate_excess_columns": 0,
+      "features_with_missing_windows": []
+    },
+    "full13_semantic48": {
+      "features": 48,
+      "constant_features": [],
+      "exact_duplicate_groups": [],
+      "duplicate_excess_columns": 0,
+      "features_with_missing_windows": []
+    },
+    "existing_full13_summary156": {
+      "features": 156,
+      "constant_features": [
+        "immobility_raw__observed_fraction",
+        "immobility_raw__max_missing_run",
+        "exit_flag__min"
+      ],
+      "exact_duplicate_groups": [
+        [
+          "motion_ma3__observed_fraction",
+          "motion_residual_ma3__observed_fraction"
+        ],
+        [
+          "motion_ma3__max_missing_run",
+          "motion_residual_ma3__max_missing_run"
+        ],
+        [
+          "immobility_raw__max_missing_run",
+          "exit_flag__min"
+        ],
+        [
+          "exit_flag__max",
+          "exit_flag__range"
+        ],
+        [
+          "posture_supine__observed_fraction",
+          "posture_left_lateral__observed_fraction",
+          "posture_right_lateral__observed_fraction",
+          "posture_prone__observed_fraction",
+          "posture_sitting__observed_fraction",
+          "posture_standing__observed_fraction"
+        ],
+        [
+          "posture_supine__max_missing_run",
+          "posture_left_lateral__max_missing_run",
+          "posture_right_lateral__max_missing_run",
+          "posture_prone__max_missing_run",
+          "posture_sitting__max_missing_run",
+          "posture_standing__max_missing_run"
+        ]
+      ],
+      "duplicate_excess_columns": 14,
+      "features_with_missing_windows": [
+        "posture_supine__adjacent_abs_change",
+        "posture_left_lateral__adjacent_abs_change",
+        "posture_right_lateral__adjacent_abs_change",
+        "posture_prone__adjacent_abs_change",
+        "posture_sitting__adjacent_abs_change",
+        "posture_standing__adjacent_abs_change"
+      ]
+    }
+  },
+  "complete_motion_windows": 302,
+  "motion_min_zero_windows": 4084,
+  "motion_mean_median_pearson": 0.9734823710982917,
+  "motion_observed_count_vs_mean_spearman": 0.00011955199509721301,
+  "motion_observed_count_vs_max_change_spearman": 0.05745177173711857,
+  "minimum_valid_adjacent_motion_pairs": 17,
+  "valid_motion_range": {
+    "min": 0.0,
+    "max": 1.0
+  },
+  "limitations": [
+    "Correlations are descriptive, not causal or independent patient-level inference.",
+    "Coverage association compares different existing windows; it is not a controlled missingness experiment.",
+    "No feature list is selected using clinical outcomes or new model performance."
+  ]
+}

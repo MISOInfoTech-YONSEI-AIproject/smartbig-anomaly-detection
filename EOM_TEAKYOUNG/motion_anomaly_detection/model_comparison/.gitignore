@@ -1,0 +1,9 @@
+__pycache__/
+results_*/models/
+results_*/smoke/
+results_*/private_scores/
+.venv/
+
+results/models/
+results/smoke/
+results/private_scores/

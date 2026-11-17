@@ -1,7 +1,0 @@
-﻿method,feature,validity_mismatches,value_mismatches_above_1e_9,common_valid_rows,max_absolute_error,csv_mask_mismatches
-reviewed_source_prefix,motion_ma3,0,0,134048,3.3333558135950625e-11,0
-reviewed_source_prefix,motion_residual_ma3,0,0,134048,3.333353038037501e-11,0
-reviewed_source_prefix,motion_delta1,0,0,148219,1.1102230246251565e-16,0
-independent_3_or_2_point_formula,motion_ma3,0,0,134048,3.333344711364816e-11,0
-independent_3_or_2_point_formula,motion_residual_ma3,0,0,134048,3.333347486922378e-11,0
-independent_3_or_2_point_formula,motion_delta1,0,0,148219,1.1102230246251565e-16,0

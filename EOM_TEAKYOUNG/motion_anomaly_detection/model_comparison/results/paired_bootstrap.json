@@ -1,0 +1,26 @@
+{
+  "winner": "lof",
+  "runner_up": "pca",
+  "validation": {
+    "patients": 150,
+    "iterations": 1000,
+    "seed": 111212,
+    "ap_difference": 0.010888829697892066,
+    "exploratory_95_interval": [
+      0.0006348556993627076,
+      0.022099790412921236
+    ],
+    "scope": "Paired patient bootstrap of fixed-seed fitted models; reused development data and model selection uncertainty not removed"
+  },
+  "test_secondary": {
+    "patients": 150,
+    "iterations": 1000,
+    "seed": 111213,
+    "ap_difference": 0.01379183722731403,
+    "exploratory_95_interval": [
+      0.003105339634436255,
+      0.02465295911854749
+    ],
+    "scope": "Paired patient bootstrap of fixed-seed fitted models; reused development data and model selection uncertainty not removed"
+  }
+}

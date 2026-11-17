@@ -1,0 +1,10 @@
+﻿split,feature,windows,valid_first_step_using_pre_window_history
+train,motion_ma3,4106,2553
+train,motion_residual_ma3,4106,2553
+train,motion_delta1,4106,2808
+validation,motion_ma3,865,533
+validation,motion_residual_ma3,865,533
+validation,motion_delta1,865,593
+test,motion_ma3,877,561
+test,motion_residual_ma3,877,561
+test,motion_delta1,877,612

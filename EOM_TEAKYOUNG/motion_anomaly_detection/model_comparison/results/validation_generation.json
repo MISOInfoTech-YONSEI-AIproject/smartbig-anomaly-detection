@@ -1,0 +1,11 @@
+{
+  "source_windows": 865,
+  "reference": 865,
+  "injected": 865,
+  "counts": {
+    "spike": 289,
+    "level_shift": 288,
+    "stuck": 288
+  },
+  "masks_identical": true
+}

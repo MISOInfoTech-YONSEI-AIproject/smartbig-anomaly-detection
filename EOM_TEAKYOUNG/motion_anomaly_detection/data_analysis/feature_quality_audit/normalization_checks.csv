@@ -1,0 +1,14 @@
+﻿feature,recorded_train_valid_count,actual_train_valid_count,train_valid_count_matches,recorded_center,recorded_divisor,expected_center,expected_divisor,std_matches,center_matches,divisor_matches
+motion_index,113120,113120,True,0.1843520137906647,0.188472468897564,0.1843520137906648,0.1884724688976248,True,True,True
+motion_ma3,92697,92697,True,0.1840231499759433,0.1317156187413472,0.18402314997594335,0.13171561874134724,True,True,True
+motion_residual_ma3,92697,92697,True,4.549194336565205e-05,0.1342990288178902,4.5491943365652104e-05,0.13429902881788924,True,True,True
+motion_delta1,102178,102178,True,1.847560140147592e-05,0.2323872994265725,1.8475601401475632e-05,0.23238729942657824,True,True,True
+immobility_raw,123180,123180,True,1913.7428153921087,2375.3178596438147,1913.7428153921092,2375.317859643877,True,True,True
+presence,116960,116960,True,0.0,1.0,0.0,1.0,True,True,True
+exit_flag,117060,117060,True,0.0,1.0,0.0,1.0,True,True,True
+posture_supine,77542,77542,True,0.0,1.0,0.0,1.0,True,True,True
+posture_left_lateral,77542,77542,True,0.0,1.0,0.0,1.0,True,True,True
+posture_right_lateral,77542,77542,True,0.0,1.0,0.0,1.0,True,True,True
+posture_prone,77542,77542,True,0.0,1.0,0.0,1.0,True,True,True
+posture_sitting,77542,77542,True,0.0,1.0,0.0,1.0,True,True,True
+posture_standing,77542,77542,True,0.0,1.0,0.0,1.0,True,True,True
