@@ -1,0 +1,1422 @@
+{
+  "selected": {
+    "configuration": "lof_combined_50",
+    "family": "lof",
+    "features": "combined",
+    "feature_count": 28,
+    "mean_macro_recall": 0.22301640070921985,
+    "macro_auroc": 0.6391485283618082,
+    "macro_ap": 0.6475577475490037,
+    "fit_seconds": 0.8225234999990789,
+    "thresholds": {
+      "alarm_01": 1.5586292737968297,
+      "alarm_05": 1.2484808596870092,
+      "alarm_10": 1.1914552939748042,
+      "alarm_20": 1.139178510595966,
+      "balanced": 1.083660288500612
+    }
+  },
+  "family_champions": {
+    "lof": {
+      "configuration": "lof_combined_50",
+      "family": "lof",
+      "features": "combined",
+      "feature_count": 28,
+      "mean_macro_recall": 0.22301640070921985,
+      "macro_auroc": 0.6391485283618082,
+      "macro_ap": 0.6475577475490037,
+      "fit_seconds": 0.8225234999990789,
+      "thresholds": {
+        "alarm_01": 1.5586292737968297,
+        "alarm_05": 1.2484808596870092,
+        "alarm_10": 1.1914552939748042,
+        "alarm_20": 1.139178510595966,
+        "balanced": 1.083660288500612
+      }
+    },
+    "knn": {
+      "configuration": "knn_compact_10",
+      "family": "knn",
+      "features": "compact",
+      "feature_count": 23,
+      "mean_macro_recall": 0.1983414598108747,
+      "macro_auroc": 0.6400814446652023,
+      "macro_ap": 0.6341699685851958,
+      "fit_seconds": 1.0122177500015823,
+      "thresholds": {
+        "alarm_01": 4.833295074299761,
+        "alarm_05": 3.0924264225945604,
+        "alarm_10": 2.8458132219518384,
+        "alarm_20": 2.480573652968039,
+        "balanced": 2.0458201754439114
+      }
+    },
+    "iforest": {
+      "configuration": "iforest_compact_512",
+      "family": "iforest",
+      "features": "compact",
+      "feature_count": 23,
+      "mean_macro_recall": 0.17189346926713947,
+      "macro_auroc": 0.5882274380655176,
+      "macro_ap": 0.5918317857402593,
+      "fit_seconds": 3.6551986670092447,
+      "thresholds": {
+        "alarm_01": 0.5711072257007497,
+        "alarm_05": 0.5082261141821041,
+        "alarm_10": 0.48888986695140424,
+        "alarm_20": 0.4638151619791043,
+        "balanced": 0.4276810215155482
+      }
+    },
+    "masked_mlp": {
+      "configuration": "masked_mlp_raw_mean",
+      "family": "masked_mlp",
+      "features": "raw",
+      "feature_count": null,
+      "mean_macro_recall": 0.10629063238770685,
+      "macro_auroc": 0.5967786978354543,
+      "macro_ap": 0.5757327266976421,
+      "fit_seconds": 2.3345794170018053,
+      "thresholds": {
+        "alarm_01": 2.616106430689494,
+        "alarm_05": 2.1445811589558925,
+        "alarm_10": 1.6796545584996543,
+        "alarm_20": 1.2282100518544516,
+        "balanced": 0.6317716240882874
+      }
+    }
+  },
+  "feature_champions": {
+    "lof/combined": {
+      "configuration": "lof_combined_50",
+      "family": "lof",
+      "features": "combined",
+      "feature_count": 28,
+      "mean_macro_recall": 0.22301640070921985,
+      "macro_auroc": 0.6391485283618082,
+      "macro_ap": 0.6475577475490037,
+      "fit_seconds": 0.8225234999990789,
+      "thresholds": {
+        "alarm_01": 1.5586292737968297,
+        "alarm_05": 1.2484808596870092,
+        "alarm_10": 1.1914552939748042,
+        "alarm_20": 1.139178510595966,
+        "balanced": 1.083660288500612
+      }
+    },
+    "lof/compact": {
+      "configuration": "lof_compact_50",
+      "family": "lof",
+      "features": "compact",
+      "feature_count": 23,
+      "mean_macro_recall": 0.21941489361702127,
+      "macro_auroc": 0.6388405216768941,
+      "macro_ap": 0.6436698391334077,
+      "fit_seconds": 1.0667136660049437,
+      "thresholds": {
+        "alarm_01": 1.5769780504549502,
+        "alarm_05": 1.2519520035778968,
+        "alarm_10": 1.199826243933349,
+        "alarm_20": 1.1462527787479013,
+        "balanced": 1.0850027776791535
+      }
+    },
+    "lof/persistence": {
+      "configuration": "lof_persistence_50",
+      "family": "lof",
+      "features": "persistence",
+      "feature_count": 24,
+      "mean_macro_recall": 0.21171320921985815,
+      "macro_auroc": 0.6408141135066143,
+      "macro_ap": 0.6471507498297742,
+      "fit_seconds": 0.7454534999997122,
+      "thresholds": {
+        "alarm_01": 1.635460603353355,
+        "alarm_05": 1.2625366586911264,
+        "alarm_10": 1.199138419606325,
+        "alarm_20": 1.1513178099721142,
+        "balanced": 1.079922211843311
+      }
+    },
+    "lof/trend": {
+      "configuration": "lof_trend_30",
+      "family": "lof",
+      "features": "trend",
+      "feature_count": 24,
+      "mean_macro_recall": 0.20787160165484636,
+      "macro_auroc": 0.6338292811848555,
+      "macro_ap": 0.6443856317003824,
+      "fit_seconds": 0.827623292003409,
+      "thresholds": {
+        "alarm_01": 1.4939564118051907,
+        "alarm_05": 1.244509852990976,
+        "alarm_10": 1.1812969777562659,
+        "alarm_20": 1.1246931650728662,
+        "balanced": 1.0746841902201612
+      }
+    },
+    "knn/compact": {
+      "configuration": "knn_compact_10",
+      "family": "knn",
+      "features": "compact",
+      "feature_count": 23,
+      "mean_macro_recall": 0.1983414598108747,
+      "macro_auroc": 0.6400814446652023,
+      "macro_ap": 0.6341699685851958,
+      "fit_seconds": 1.0122177500015823,
+      "thresholds": {
+        "alarm_01": 4.833295074299761,
+        "alarm_05": 3.0924264225945604,
+        "alarm_10": 2.8458132219518384,
+        "alarm_20": 2.480573652968039,
+        "balanced": 2.0458201754439114
+      }
+    },
+    "knn/persistence": {
+      "configuration": "knn_persistence_10",
+      "family": "knn",
+      "features": "persistence",
+      "feature_count": 24,
+      "mean_macro_recall": 0.19483229905437355,
+      "macro_auroc": 0.6458103777371191,
+      "macro_ap": 0.637412571712384,
+      "fit_seconds": 0.7413874579942785,
+      "thresholds": {
+        "alarm_01": 5.032998216635964,
+        "alarm_05": 2.97215893680498,
+        "alarm_10": 2.65768373084177,
+        "alarm_20": 2.3351250616283963,
+        "balanced": 1.8960398109305319
+      }
+    },
+    "lof/personal": {
+      "configuration": "lof_personal_50",
+      "family": "lof",
+      "features": "personal",
+      "feature_count": 20,
+      "mean_macro_recall": 0.19479536052009458,
+      "macro_auroc": 0.6417384610306323,
+      "macro_ap": 0.6439873888643204,
+      "fit_seconds": 0.7382563339924673,
+      "thresholds": {
+        "alarm_01": 1.6128456286415884,
+        "alarm_05": 1.2699675678081208,
+        "alarm_10": 1.2251467476196711,
+        "alarm_20": 1.1393249182280718,
+        "balanced": 1.0769899400578904
+      }
+    },
+    "knn/combined": {
+      "configuration": "knn_combined_30",
+      "family": "knn",
+      "features": "combined",
+      "feature_count": 28,
+      "mean_macro_recall": 0.19220966312056736,
+      "macro_auroc": 0.6348124531063998,
+      "macro_ap": 0.6221376798521614,
+      "fit_seconds": 0.7960100830096053,
+      "thresholds": {
+        "alarm_01": 6.084022827865438,
+        "alarm_05": 3.775487091757806,
+        "alarm_10": 3.4208794780457206,
+        "alarm_20": 2.9535830315695653,
+        "balanced": 2.4694034242225347
+      }
+    },
+    "knn/personal": {
+      "configuration": "knn_personal_30",
+      "family": "knn",
+      "features": "personal",
+      "feature_count": 20,
+      "mean_macro_recall": 0.1816083037825059,
+      "macro_auroc": 0.6444424621637633,
+      "macro_ap": 0.632677268215616,
+      "fit_seconds": 0.6865949169878149,
+      "thresholds": {
+        "alarm_01": 4.666321200077404,
+        "alarm_05": 3.0489906165294443,
+        "alarm_10": 2.761841319831715,
+        "alarm_20": 2.3970941651181925,
+        "balanced": 1.9174220020531683
+      }
+    },
+    "knn/trend": {
+      "configuration": "knn_trend_50",
+      "family": "knn",
+      "features": "trend",
+      "feature_count": 24,
+      "mean_macro_recall": 0.1780991430260047,
+      "macro_auroc": 0.6415253658574072,
+      "macro_ap": 0.6291949133659622,
+      "fit_seconds": 0.7966732080094516,
+      "thresholds": {
+        "alarm_01": 5.373430111785638,
+        "alarm_05": 3.744435554250361,
+        "alarm_10": 3.338558354717996,
+        "alarm_20": 2.9093449356117187,
+        "balanced": 2.3572557642529195
+      }
+    },
+    "iforest/compact": {
+      "configuration": "iforest_compact_512",
+      "family": "iforest",
+      "features": "compact",
+      "feature_count": 23,
+      "mean_macro_recall": 0.17189346926713947,
+      "macro_auroc": 0.5882274380655176,
+      "macro_ap": 0.5918317857402593,
+      "fit_seconds": 3.6551986670092447,
+      "thresholds": {
+        "alarm_01": 0.5711072257007497,
+        "alarm_05": 0.5082261141821041,
+        "alarm_10": 0.48888986695140424,
+        "alarm_20": 0.4638151619791043,
+        "balanced": 0.4276810215155482
+      }
+    },
+    "lof/base": {
+      "configuration": "lof_base_50",
+      "family": "lof",
+      "features": "base",
+      "feature_count": 16,
+      "mean_macro_recall": 0.16042405437352247,
+      "macro_auroc": 0.6261874145086879,
+      "macro_ap": 0.6174766253517585,
+      "fit_seconds": 0.729958790994715,
+      "thresholds": {
+        "alarm_01": 1.5192499010222587,
+        "alarm_05": 1.275552182437145,
+        "alarm_10": 1.2004115354533431,
+        "alarm_20": 1.1565489222815686,
+        "balanced": 1.067949376007701
+      }
+    },
+    "iforest/personal": {
+      "configuration": "iforest_personal_512",
+      "family": "iforest",
+      "features": "personal",
+      "feature_count": 20,
+      "mean_macro_recall": 0.1514849290780142,
+      "macro_auroc": 0.5950741329312186,
+      "macro_ap": 0.5913100550456963,
+      "fit_seconds": 2.804815374998725,
+      "thresholds": {
+        "alarm_01": 0.6152785559793058,
+        "alarm_05": 0.5218330207778421,
+        "alarm_10": 0.4920194166826358,
+        "alarm_20": 0.4745360250243136,
+        "balanced": 0.43188426526687457
+      }
+    },
+    "knn/base": {
+      "configuration": "knn_base_10",
+      "family": "knn",
+      "features": "base",
+      "feature_count": 16,
+      "mean_macro_recall": 0.149822695035461,
+      "macro_auroc": 0.6287456918142114,
+      "macro_ap": 0.6090629160895584,
+      "fit_seconds": 0.7413242080074269,
+      "thresholds": {
+        "alarm_01": 2.9842938999766835,
+        "alarm_05": 2.120725002854195,
+        "alarm_10": 1.8723048937654394,
+        "alarm_20": 1.6196281406442823,
+        "balanced": 1.2624531154757668
+      }
+    },
+    "iforest/combined": {
+      "configuration": "iforest_combined_256",
+      "family": "iforest",
+      "features": "combined",
+      "feature_count": 28,
+      "mean_macro_recall": 0.1471446513002364,
+      "macro_auroc": 0.5876897007681818,
+      "macro_ap": 0.5831823052451224,
+      "fit_seconds": 2.9296332499943674,
+      "thresholds": {
+        "alarm_01": 0.6133030503418568,
+        "alarm_05": 0.5261781012448925,
+        "alarm_10": 0.5058867981799829,
+        "alarm_20": 0.4781900176265071,
+        "balanced": 0.4393123823593353
+      }
+    },
+    "iforest/persistence": {
+      "configuration": "iforest_persistence_512",
+      "family": "iforest",
+      "features": "persistence",
+      "feature_count": 24,
+      "mean_macro_recall": 0.1426566193853428,
+      "macro_auroc": 0.5881105097028709,
+      "macro_ap": 0.5814950339160756,
+      "fit_seconds": 2.7101981669984525,
+      "thresholds": {
+        "alarm_01": 0.6189027247119661,
+        "alarm_05": 0.5226808032467618,
+        "alarm_10": 0.4950666434829336,
+        "alarm_20": 0.4717956702117527,
+        "balanced": 0.4312475885969452
+      }
+    },
+    "iforest/trend": {
+      "configuration": "iforest_trend_512",
+      "family": "iforest",
+      "features": "trend",
+      "feature_count": 24,
+      "mean_macro_recall": 0.13742981678486998,
+      "macro_auroc": 0.591405647456533,
+      "macro_ap": 0.5852480481739187,
+      "fit_seconds": 3.171418750003795,
+      "thresholds": {
+        "alarm_01": 0.6053851944530717,
+        "alarm_05": 0.5237068494805711,
+        "alarm_10": 0.4989804142038446,
+        "alarm_20": 0.4692576857999329,
+        "balanced": 0.42898006703398633
+      }
+    },
+    "iforest/base": {
+      "configuration": "iforest_base_512",
+      "family": "iforest",
+      "features": "base",
+      "feature_count": 16,
+      "mean_macro_recall": 0.12062278368794327,
+      "macro_auroc": 0.5754187393288679,
+      "macro_ap": 0.5679668852677732,
+      "fit_seconds": 2.646490375002031,
+      "thresholds": {
+        "alarm_01": 0.6444426641325299,
+        "alarm_05": 0.5284664838746638,
+        "alarm_10": 0.5013726242960159,
+        "alarm_20": 0.47476901335862653,
+        "balanced": 0.43776269794921
+      }
+    },
+    "masked_mlp/raw": {
+      "configuration": "masked_mlp_raw_mean",
+      "family": "masked_mlp",
+      "features": "raw",
+      "feature_count": null,
+      "mean_macro_recall": 0.10629063238770685,
+      "macro_auroc": 0.5967786978354543,
+      "macro_ap": 0.5757327266976421,
+      "fit_seconds": 2.3345794170018053,
+      "thresholds": {
+        "alarm_01": 2.616106430689494,
+        "alarm_05": 2.1445811589558925,
+        "alarm_10": 1.6796545584996543,
+        "alarm_20": 1.2282100518544516,
+        "balanced": 0.6317716240882874
+      }
+    },
+    "masked_mlp/personal": {
+      "configuration": "masked_mlp_personal_mean",
+      "family": "masked_mlp",
+      "features": "personal",
+      "feature_count": null,
+      "mean_macro_recall": 0.10545951536643026,
+      "macro_auroc": 0.5946648290837426,
+      "macro_ap": 0.5764588852438417,
+      "fit_seconds": 2.4913240410096478,
+      "thresholds": {
+        "alarm_01": 2.50751535097758,
+        "alarm_05": 2.135190884272258,
+        "alarm_10": 1.679913640022278,
+        "alarm_20": 1.2068560123443606,
+        "balanced": 0.6261101166407267
+      }
+    }
+  },
+  "ranking": [
+    {
+      "configuration": "lof_combined_50",
+      "family": "lof",
+      "features": "combined",
+      "feature_count": 28,
+      "mean_macro_recall": 0.22301640070921985,
+      "macro_auroc": 0.6391485283618082,
+      "macro_ap": 0.6475577475490037,
+      "fit_seconds": 0.8225234999990789,
+      "thresholds": {
+        "alarm_01": 1.5586292737968297,
+        "alarm_05": 1.2484808596870092,
+        "alarm_10": 1.1914552939748042,
+        "alarm_20": 1.139178510595966,
+        "balanced": 1.083660288500612
+      }
+    },
+    {
+      "configuration": "lof_compact_50",
+      "family": "lof",
+      "features": "compact",
+      "feature_count": 23,
+      "mean_macro_recall": 0.21941489361702127,
+      "macro_auroc": 0.6388405216768941,
+      "macro_ap": 0.6436698391334077,
+      "fit_seconds": 1.0667136660049437,
+      "thresholds": {
+        "alarm_01": 1.5769780504549502,
+        "alarm_05": 1.2519520035778968,
+        "alarm_10": 1.199826243933349,
+        "alarm_20": 1.1462527787479013,
+        "balanced": 1.0850027776791535
+      }
+    },
+    {
+      "configuration": "lof_persistence_50",
+      "family": "lof",
+      "features": "persistence",
+      "feature_count": 24,
+      "mean_macro_recall": 0.21171320921985815,
+      "macro_auroc": 0.6408141135066143,
+      "macro_ap": 0.6471507498297742,
+      "fit_seconds": 0.7454534999997122,
+      "thresholds": {
+        "alarm_01": 1.635460603353355,
+        "alarm_05": 1.2625366586911264,
+        "alarm_10": 1.199138419606325,
+        "alarm_20": 1.1513178099721142,
+        "balanced": 1.079922211843311
+      }
+    },
+    {
+      "configuration": "lof_combined_30",
+      "family": "lof",
+      "features": "combined",
+      "feature_count": 28,
+      "mean_macro_recall": 0.21152851654846336,
+      "macro_auroc": 0.6407161128680929,
+      "macro_ap": 0.6482127431146003,
+      "fit_seconds": 0.8246986250014743,
+      "thresholds": {
+        "alarm_01": 1.50533476985785,
+        "alarm_05": 1.2398643112146954,
+        "alarm_10": 1.1863702847848863,
+        "alarm_20": 1.1407466245236326,
+        "balanced": 1.0845838210764218
+      }
+    },
+    {
+      "configuration": "lof_compact_30",
+      "family": "lof",
+      "features": "compact",
+      "feature_count": 23,
+      "mean_macro_recall": 0.20805629432624112,
+      "macro_auroc": 0.6383818682095971,
+      "macro_ap": 0.6439661571775923,
+      "fit_seconds": 1.051406541999313,
+      "thresholds": {
+        "alarm_01": 1.5261989536518037,
+        "alarm_05": 1.2440931995876774,
+        "alarm_10": 1.1886050184925405,
+        "alarm_20": 1.1450114125006594,
+        "balanced": 1.0860019574820325
+      }
+    },
+    {
+      "configuration": "lof_trend_30",
+      "family": "lof",
+      "features": "trend",
+      "feature_count": 24,
+      "mean_macro_recall": 0.20787160165484636,
+      "macro_auroc": 0.6338292811848555,
+      "macro_ap": 0.6443856317003824,
+      "fit_seconds": 0.827623292003409,
+      "thresholds": {
+        "alarm_01": 1.4939564118051907,
+        "alarm_05": 1.244509852990976,
+        "alarm_10": 1.1812969777562659,
+        "alarm_20": 1.1246931650728662,
+        "balanced": 1.0746841902201612
+      }
+    },
+    {
+      "configuration": "lof_trend_50",
+      "family": "lof",
+      "features": "trend",
+      "feature_count": 24,
+      "mean_macro_recall": 0.20436244089834513,
+      "macro_auroc": 0.6370004718177321,
+      "macro_ap": 0.6467624302531133,
+      "fit_seconds": 0.837885125001776,
+      "thresholds": {
+        "alarm_01": 1.5610992244323714,
+        "alarm_05": 1.264028915587102,
+        "alarm_10": 1.1959004281361425,
+        "alarm_20": 1.126887277065328,
+        "balanced": 1.0774469077009483
+      }
+    },
+    {
+      "configuration": "lof_persistence_30",
+      "family": "lof",
+      "features": "persistence",
+      "feature_count": 24,
+      "mean_macro_recall": 0.20197990543735223,
+      "macro_auroc": 0.6439855661149115,
+      "macro_ap": 0.6473282101318916,
+      "fit_seconds": 0.7317833340057405,
+      "thresholds": {
+        "alarm_01": 1.5782240796786418,
+        "alarm_05": 1.2766018115064997,
+        "alarm_10": 1.196036794723235,
+        "alarm_20": 1.1451827165799338,
+        "balanced": 1.0856560917165323
+      }
+    },
+    {
+      "configuration": "knn_compact_10",
+      "family": "knn",
+      "features": "compact",
+      "feature_count": 23,
+      "mean_macro_recall": 0.1983414598108747,
+      "macro_auroc": 0.6400814446652023,
+      "macro_ap": 0.6341699685851958,
+      "fit_seconds": 1.0122177500015823,
+      "thresholds": {
+        "alarm_01": 4.833295074299761,
+        "alarm_05": 3.0924264225945604,
+        "alarm_10": 2.8458132219518384,
+        "alarm_20": 2.480573652968039,
+        "balanced": 2.0458201754439114
+      }
+    },
+    {
+      "configuration": "lof_combined_10",
+      "family": "lof",
+      "features": "combined",
+      "feature_count": 28,
+      "mean_macro_recall": 0.19662381796690306,
+      "macro_auroc": 0.6176183294945201,
+      "macro_ap": 0.6314467812081708,
+      "fit_seconds": 0.8077772079996066,
+      "thresholds": {
+        "alarm_01": 1.461022729139042,
+        "alarm_05": 1.2423354681542147,
+        "alarm_10": 1.1905119145598588,
+        "alarm_20": 1.146930247674648,
+        "balanced": 1.083449514368969
+      }
+    },
+    {
+      "configuration": "knn_persistence_10",
+      "family": "knn",
+      "features": "persistence",
+      "feature_count": 24,
+      "mean_macro_recall": 0.19483229905437355,
+      "macro_auroc": 0.6458103777371191,
+      "macro_ap": 0.637412571712384,
+      "fit_seconds": 0.7413874579942785,
+      "thresholds": {
+        "alarm_01": 5.032998216635964,
+        "alarm_05": 2.97215893680498,
+        "alarm_10": 2.65768373084177,
+        "alarm_20": 2.3351250616283963,
+        "balanced": 1.8960398109305319
+      }
+    },
+    {
+      "configuration": "lof_personal_50",
+      "family": "lof",
+      "features": "personal",
+      "feature_count": 20,
+      "mean_macro_recall": 0.19479536052009458,
+      "macro_auroc": 0.6417384610306323,
+      "macro_ap": 0.6439873888643204,
+      "fit_seconds": 0.7382563339924673,
+      "thresholds": {
+        "alarm_01": 1.6128456286415884,
+        "alarm_05": 1.2699675678081208,
+        "alarm_10": 1.2251467476196711,
+        "alarm_20": 1.1393249182280718,
+        "balanced": 1.0769899400578904
+      }
+    },
+    {
+      "configuration": "knn_compact_30",
+      "family": "knn",
+      "features": "compact",
+      "feature_count": 23,
+      "mean_macro_recall": 0.19311465721040189,
+      "macro_auroc": 0.635242332940021,
+      "macro_ap": 0.6275674241391901,
+      "fit_seconds": 1.0209292079962324,
+      "thresholds": {
+        "alarm_01": 5.499066829376108,
+        "alarm_05": 3.6200482396868296,
+        "alarm_10": 3.240884132463862,
+        "alarm_20": 2.7825194307608156,
+        "balanced": 2.3455950187616263
+      }
+    },
+    {
+      "configuration": "knn_combined_30",
+      "family": "knn",
+      "features": "combined",
+      "feature_count": 28,
+      "mean_macro_recall": 0.19220966312056736,
+      "macro_auroc": 0.6348124531063998,
+      "macro_ap": 0.6221376798521614,
+      "fit_seconds": 0.7960100830096053,
+      "thresholds": {
+        "alarm_01": 6.084022827865438,
+        "alarm_05": 3.775487091757806,
+        "alarm_10": 3.4208794780457206,
+        "alarm_20": 2.9535830315695653,
+        "balanced": 2.4694034242225347
+      }
+    },
+    {
+      "configuration": "knn_combined_10",
+      "family": "knn",
+      "features": "combined",
+      "feature_count": 28,
+      "mean_macro_recall": 0.18956855791962177,
+      "macro_auroc": 0.6411887929360249,
+      "macro_ap": 0.6335971750266349,
+      "fit_seconds": 0.802038125009858,
+      "thresholds": {
+        "alarm_01": 5.458484853809671,
+        "alarm_05": 3.335061766347983,
+        "alarm_10": 3.0220066083485553,
+        "alarm_20": 2.668306568719912,
+        "balanced": 2.1713239938819813
+      }
+    },
+    {
+      "configuration": "knn_combined_50",
+      "family": "knn",
+      "features": "combined",
+      "feature_count": 28,
+      "mean_macro_recall": 0.1895131501182033,
+      "macro_auroc": 0.632712840183816,
+      "macro_ap": 0.6204050841951739,
+      "fit_seconds": 0.8111902499949792,
+      "thresholds": {
+        "alarm_01": 6.273389206483786,
+        "alarm_05": 4.011725423015154,
+        "alarm_10": 3.6629333722016906,
+        "alarm_20": 3.14058603273361,
+        "balanced": 2.6436814665867927
+      }
+    },
+    {
+      "configuration": "knn_compact_50",
+      "family": "knn",
+      "features": "compact",
+      "feature_count": 23,
+      "mean_macro_recall": 0.18781397754137116,
+      "macro_auroc": 0.6340133734959118,
+      "macro_ap": 0.6281905162043826,
+      "fit_seconds": 1.0287600839947117,
+      "thresholds": {
+        "alarm_01": 5.817923048864496,
+        "alarm_05": 3.8068992690372117,
+        "alarm_10": 3.502339027342053,
+        "alarm_20": 2.9745674947327476,
+        "balanced": 2.4846291788388326
+      }
+    },
+    {
+      "configuration": "lof_personal_30",
+      "family": "lof",
+      "features": "personal",
+      "feature_count": 20,
+      "mean_macro_recall": 0.18768469267139481,
+      "macro_auroc": 0.6427721942083173,
+      "macro_ap": 0.6452437052389983,
+      "fit_seconds": 0.7565205419959966,
+      "thresholds": {
+        "alarm_01": 1.578757083348594,
+        "alarm_05": 1.2692677455205739,
+        "alarm_10": 1.1977685062816699,
+        "alarm_20": 1.138041783677864,
+        "balanced": 1.0706610152140796
+      }
+    },
+    {
+      "configuration": "knn_persistence_30",
+      "family": "knn",
+      "features": "persistence",
+      "feature_count": 24,
+      "mean_macro_recall": 0.1860224586288416,
+      "macro_auroc": 0.6347507360636062,
+      "macro_ap": 0.6264903172217786,
+      "fit_seconds": 0.708545082990895,
+      "thresholds": {
+        "alarm_01": 5.547327557280566,
+        "alarm_05": 3.4775008694124243,
+        "alarm_10": 3.052015051961239,
+        "alarm_20": 2.685013993348701,
+        "balanced": 2.1815995829748713
+      }
+    },
+    {
+      "configuration": "lof_personal_10",
+      "family": "lof",
+      "features": "personal",
+      "feature_count": 20,
+      "mean_macro_recall": 0.1859116430260047,
+      "macro_auroc": 0.6229891039619766,
+      "macro_ap": 0.6317482676100993,
+      "fit_seconds": 0.7373675000126241,
+      "thresholds": {
+        "alarm_01": 1.4477643693794477,
+        "alarm_05": 1.2639985056366194,
+        "alarm_10": 1.1841829407290485,
+        "alarm_20": 1.129622775829364,
+        "balanced": 1.071821984786996
+      }
+    },
+    {
+      "configuration": "lof_trend_10",
+      "family": "lof",
+      "features": "trend",
+      "feature_count": 24,
+      "mean_macro_recall": 0.18417553191489364,
+      "macro_auroc": 0.6121886050996486,
+      "macro_ap": 0.6257364622896406,
+      "fit_seconds": 0.8044629580108449,
+      "thresholds": {
+        "alarm_01": 1.4068861373647885,
+        "alarm_05": 1.247973530734238,
+        "alarm_10": 1.1823197922958952,
+        "alarm_20": 1.1323922864937683,
+        "balanced": 1.0687745634869894
+      }
+    },
+    {
+      "configuration": "lof_persistence_10",
+      "family": "lof",
+      "features": "persistence",
+      "feature_count": 24,
+      "mean_macro_recall": 0.18171911938534277,
+      "macro_auroc": 0.6308481209725645,
+      "macro_ap": 0.6313756913869132,
+      "fit_seconds": 0.7193829999887384,
+      "thresholds": {
+        "alarm_01": 1.4608161824961323,
+        "alarm_05": 1.28106487516184,
+        "alarm_10": 1.1995484185047791,
+        "alarm_20": 1.1578215290468457,
+        "balanced": 1.081467585330101
+      }
+    },
+    {
+      "configuration": "knn_personal_30",
+      "family": "knn",
+      "features": "personal",
+      "feature_count": 20,
+      "mean_macro_recall": 0.1816083037825059,
+      "macro_auroc": 0.6444424621637633,
+      "macro_ap": 0.632677268215616,
+      "fit_seconds": 0.6865949169878149,
+      "thresholds": {
+        "alarm_01": 4.666321200077404,
+        "alarm_05": 3.0489906165294443,
+        "alarm_10": 2.761841319831715,
+        "alarm_20": 2.3970941651181925,
+        "balanced": 1.9174220020531683
+      }
+    },
+    {
+      "configuration": "lof_compact_10",
+      "family": "lof",
+      "features": "compact",
+      "feature_count": 23,
+      "mean_macro_recall": 0.18074024822695034,
+      "macro_auroc": 0.6106513551639197,
+      "macro_ap": 0.6187303667306767,
+      "fit_seconds": 1.038214499989408,
+      "thresholds": {
+        "alarm_01": 1.4327676880446167,
+        "alarm_05": 1.246280217574596,
+        "alarm_10": 1.1983501130911982,
+        "alarm_20": 1.1521811677503084,
+        "balanced": 1.0801398014739472
+      }
+    },
+    {
+      "configuration": "knn_persistence_50",
+      "family": "knn",
+      "features": "persistence",
+      "feature_count": 24,
+      "mean_macro_recall": 0.17990913120567376,
+      "macro_auroc": 0.6313983130180127,
+      "macro_ap": 0.6240679707132355,
+      "fit_seconds": 0.704367333004484,
+      "thresholds": {
+        "alarm_01": 5.801432430691341,
+        "alarm_05": 3.679147681461586,
+        "alarm_10": 3.348918271070751,
+        "alarm_20": 2.8877138659725365,
+        "balanced": 2.3344292442148826
+      }
+    },
+    {
+      "configuration": "knn_personal_50",
+      "family": "knn",
+      "features": "personal",
+      "feature_count": 20,
+      "mean_macro_recall": 0.1789671985815603,
+      "macro_auroc": 0.6409458762274423,
+      "macro_ap": 0.6309986110534866,
+      "fit_seconds": 0.7009722920047352,
+      "thresholds": {
+        "alarm_01": 4.904256738850407,
+        "alarm_05": 3.259096090370413,
+        "alarm_10": 2.9942582990953412,
+        "alarm_20": 2.544394464546218,
+        "balanced": 2.0677892912819082
+      }
+    },
+    {
+      "configuration": "knn_trend_50",
+      "family": "knn",
+      "features": "trend",
+      "feature_count": 24,
+      "mean_macro_recall": 0.1780991430260047,
+      "macro_auroc": 0.6415253658574072,
+      "macro_ap": 0.6291949133659622,
+      "fit_seconds": 0.7966732080094516,
+      "thresholds": {
+        "alarm_01": 5.373430111785638,
+        "alarm_05": 3.744435554250361,
+        "alarm_10": 3.338558354717996,
+        "alarm_20": 2.9093449356117187,
+        "balanced": 2.3572557642529195
+      }
+    },
+    {
+      "configuration": "knn_trend_10",
+      "family": "knn",
+      "features": "trend",
+      "feature_count": 24,
+      "mean_macro_recall": 0.1780437352245863,
+      "macro_auroc": 0.646354107722197,
+      "macro_ap": 0.6371363150290901,
+      "fit_seconds": 0.8579270410118625,
+      "thresholds": {
+        "alarm_01": 4.659959062552645,
+        "alarm_05": 3.0775719252860023,
+        "alarm_10": 2.718609982070144,
+        "alarm_20": 2.405249810636659,
+        "balanced": 1.9685270450047132
+      }
+    },
+    {
+      "configuration": "knn_personal_10",
+      "family": "knn",
+      "features": "personal",
+      "feature_count": 20,
+      "mean_macro_recall": 0.1762891548463357,
+      "macro_auroc": 0.6478148608351637,
+      "macro_ap": 0.6363983299182893,
+      "fit_seconds": 0.6822627920046216,
+      "thresholds": {
+        "alarm_01": 4.149676826720182,
+        "alarm_05": 2.7407888868155967,
+        "alarm_10": 2.384450118635571,
+        "alarm_20": 2.0590458124861213,
+        "balanced": 1.6729920331374495
+      }
+    },
+    {
+      "configuration": "knn_trend_30",
+      "family": "knn",
+      "features": "trend",
+      "feature_count": 24,
+      "mean_macro_recall": 0.17193040780141844,
+      "macro_auroc": 0.6424579765228107,
+      "macro_ap": 0.6307453492998154,
+      "fit_seconds": 0.7876013749919366,
+      "thresholds": {
+        "alarm_01": 5.153402623750665,
+        "alarm_05": 3.5002775916047324,
+        "alarm_10": 3.111171443695525,
+        "alarm_20": 2.7582819566756,
+        "balanced": 2.234121959361474
+      }
+    },
+    {
+      "configuration": "iforest_compact_512",
+      "family": "iforest",
+      "features": "compact",
+      "feature_count": 23,
+      "mean_macro_recall": 0.17189346926713947,
+      "macro_auroc": 0.5882274380655176,
+      "macro_ap": 0.5918317857402593,
+      "fit_seconds": 3.6551986670092447,
+      "thresholds": {
+        "alarm_01": 0.5711072257007497,
+        "alarm_05": 0.5082261141821041,
+        "alarm_10": 0.48888986695140424,
+        "alarm_20": 0.4638151619791043,
+        "balanced": 0.4276810215155482
+      }
+    },
+    {
+      "configuration": "lof_base_50",
+      "family": "lof",
+      "features": "base",
+      "feature_count": 16,
+      "mean_macro_recall": 0.16042405437352247,
+      "macro_auroc": 0.6261874145086879,
+      "macro_ap": 0.6174766253517585,
+      "fit_seconds": 0.729958790994715,
+      "thresholds": {
+        "alarm_01": 1.5192499010222587,
+        "alarm_05": 1.275552182437145,
+        "alarm_10": 1.2004115354533431,
+        "alarm_20": 1.1565489222815686,
+        "balanced": 1.067949376007701
+      }
+    },
+    {
+      "configuration": "iforest_compact_256",
+      "family": "iforest",
+      "features": "compact",
+      "feature_count": 23,
+      "mean_macro_recall": 0.1587248817966903,
+      "macro_auroc": 0.5894133571311805,
+      "macro_ap": 0.5914642145173118,
+      "fit_seconds": 3.6639027089986484,
+      "thresholds": {
+        "alarm_01": 0.5823414729989579,
+        "alarm_05": 0.5255172780657662,
+        "alarm_10": 0.5055160474612117,
+        "alarm_20": 0.4778943032231982,
+        "balanced": 0.4398325552597789
+      }
+    },
+    {
+      "configuration": "lof_base_30",
+      "family": "lof",
+      "features": "base",
+      "feature_count": 16,
+      "mean_macro_recall": 0.15684101654846336,
+      "macro_auroc": 0.6230346385647381,
+      "macro_ap": 0.6193375299172861,
+      "fit_seconds": 0.7195567499875324,
+      "thresholds": {
+        "alarm_01": 1.4912877413561327,
+        "alarm_05": 1.2642586707914567,
+        "alarm_10": 1.1983621234889974,
+        "alarm_20": 1.154927519258679,
+        "balanced": 1.066193478207661
+      }
+    },
+    {
+      "configuration": "lof_base_10",
+      "family": "lof",
+      "features": "base",
+      "feature_count": 16,
+      "mean_macro_recall": 0.15325797872340424,
+      "macro_auroc": 0.5948309760785004,
+      "macro_ap": 0.5975366986608771,
+      "fit_seconds": 0.7412961660011206,
+      "thresholds": {
+        "alarm_01": 1.5684838827140246,
+        "alarm_05": 1.2448985982217227,
+        "alarm_10": 1.2060764721170345,
+        "alarm_20": 1.1593050308826305,
+        "balanced": 1.0583858875709218
+      }
+    },
+    {
+      "configuration": "iforest_personal_512",
+      "family": "iforest",
+      "features": "personal",
+      "feature_count": 20,
+      "mean_macro_recall": 0.1514849290780142,
+      "macro_auroc": 0.5950741329312186,
+      "macro_ap": 0.5913100550456963,
+      "fit_seconds": 2.804815374998725,
+      "thresholds": {
+        "alarm_01": 0.6152785559793058,
+        "alarm_05": 0.5218330207778421,
+        "alarm_10": 0.4920194166826358,
+        "alarm_20": 0.4745360250243136,
+        "balanced": 0.43188426526687457
+      }
+    },
+    {
+      "configuration": "iforest_compact_128",
+      "family": "iforest",
+      "features": "compact",
+      "feature_count": 23,
+      "mean_macro_recall": 0.150746158392435,
+      "macro_auroc": 0.5832669880581125,
+      "macro_ap": 0.586720863053894,
+      "fit_seconds": 3.6522867919993587,
+      "thresholds": {
+        "alarm_01": 0.5870636664084856,
+        "alarm_05": 0.5390964193107084,
+        "alarm_10": 0.522003620283627,
+        "alarm_20": 0.49703660234003194,
+        "balanced": 0.4527717065225141
+      }
+    },
+    {
+      "configuration": "knn_base_10",
+      "family": "knn",
+      "features": "base",
+      "feature_count": 16,
+      "mean_macro_recall": 0.149822695035461,
+      "macro_auroc": 0.6287456918142114,
+      "macro_ap": 0.6090629160895584,
+      "fit_seconds": 0.7413242080074269,
+      "thresholds": {
+        "alarm_01": 2.9842938999766835,
+        "alarm_05": 2.120725002854195,
+        "alarm_10": 1.8723048937654394,
+        "alarm_20": 1.6196281406442823,
+        "balanced": 1.2624531154757668
+      }
+    },
+    {
+      "configuration": "iforest_combined_256",
+      "family": "iforest",
+      "features": "combined",
+      "feature_count": 28,
+      "mean_macro_recall": 0.1471446513002364,
+      "macro_auroc": 0.5876897007681818,
+      "macro_ap": 0.5831823052451224,
+      "fit_seconds": 2.9296332499943674,
+      "thresholds": {
+        "alarm_01": 0.6133030503418568,
+        "alarm_05": 0.5261781012448925,
+        "alarm_10": 0.5058867981799829,
+        "alarm_20": 0.4781900176265071,
+        "balanced": 0.4393123823593353
+      }
+    },
+    {
+      "configuration": "iforest_combined_512",
+      "family": "iforest",
+      "features": "combined",
+      "feature_count": 28,
+      "mean_macro_recall": 0.1454085401891253,
+      "macro_auroc": 0.588725758977723,
+      "macro_ap": 0.5842351942176074,
+      "fit_seconds": 2.967229916990618,
+      "thresholds": {
+        "alarm_01": 0.6038574158533371,
+        "alarm_05": 0.5177788102268535,
+        "alarm_10": 0.49011142118969286,
+        "alarm_20": 0.46663371104654977,
+        "balanced": 0.4268461764796691
+      }
+    },
+    {
+      "configuration": "knn_base_30",
+      "family": "knn",
+      "features": "base",
+      "feature_count": 16,
+      "mean_macro_recall": 0.14278590425531915,
+      "macro_auroc": 0.6280669025842653,
+      "macro_ap": 0.6043115734686224,
+      "fit_seconds": 0.6758419999969192,
+      "thresholds": {
+        "alarm_01": 3.855283485884429,
+        "alarm_05": 2.5356797223608143,
+        "alarm_10": 2.2133176612894845,
+        "alarm_20": 1.8843218627013616,
+        "balanced": 1.4803262240604529
+      }
+    },
+    {
+      "configuration": "iforest_persistence_512",
+      "family": "iforest",
+      "features": "persistence",
+      "feature_count": 24,
+      "mean_macro_recall": 0.1426566193853428,
+      "macro_auroc": 0.5881105097028709,
+      "macro_ap": 0.5814950339160756,
+      "fit_seconds": 2.7101981669984525,
+      "thresholds": {
+        "alarm_01": 0.6189027247119661,
+        "alarm_05": 0.5226808032467618,
+        "alarm_10": 0.4950666434829336,
+        "alarm_20": 0.4717956702117527,
+        "balanced": 0.4312475885969452
+      }
+    },
+    {
+      "configuration": "knn_base_50",
+      "family": "knn",
+      "features": "base",
+      "feature_count": 16,
+      "mean_macro_recall": 0.14014479905437355,
+      "macro_auroc": 0.6256520131588508,
+      "macro_ap": 0.6028370755279531,
+      "fit_seconds": 0.7026343750039814,
+      "thresholds": {
+        "alarm_01": 4.573020879893657,
+        "alarm_05": 2.7452781285243755,
+        "alarm_10": 2.386055711484736,
+        "alarm_20": 2.0349657491786153,
+        "balanced": 1.5788676099864387
+      }
+    },
+    {
+      "configuration": "iforest_persistence_256",
+      "family": "iforest",
+      "features": "persistence",
+      "feature_count": 24,
+      "mean_macro_recall": 0.13996010638297873,
+      "macro_auroc": 0.5835436450177165,
+      "macro_ap": 0.576930315259431,
+      "fit_seconds": 2.6962832910066936,
+      "thresholds": {
+        "alarm_01": 0.6215771560322249,
+        "alarm_05": 0.532392654509824,
+        "alarm_10": 0.5110897188713249,
+        "alarm_20": 0.4848972119872783,
+        "balanced": 0.4420563830472471
+      }
+    },
+    {
+      "configuration": "iforest_trend_512",
+      "family": "iforest",
+      "features": "trend",
+      "feature_count": 24,
+      "mean_macro_recall": 0.13742981678486998,
+      "macro_auroc": 0.591405647456533,
+      "macro_ap": 0.5852480481739187,
+      "fit_seconds": 3.171418750003795,
+      "thresholds": {
+        "alarm_01": 0.6053851944530717,
+        "alarm_05": 0.5237068494805711,
+        "alarm_10": 0.4989804142038446,
+        "alarm_20": 0.4692576857999329,
+        "balanced": 0.42898006703398633
+      }
+    },
+    {
+      "configuration": "iforest_personal_256",
+      "family": "iforest",
+      "features": "personal",
+      "feature_count": 20,
+      "mean_macro_recall": 0.13478871158392436,
+      "macro_auroc": 0.5878748409809197,
+      "macro_ap": 0.5843367074834471,
+      "fit_seconds": 2.606792625010712,
+      "thresholds": {
+        "alarm_01": 0.621252519536613,
+        "alarm_05": 0.5391985120299981,
+        "alarm_10": 0.5121405845441261,
+        "alarm_20": 0.49021051248253467,
+        "balanced": 0.4424866380510078
+      }
+    },
+    {
+      "configuration": "iforest_combined_128",
+      "family": "iforest",
+      "features": "combined",
+      "feature_count": 28,
+      "mean_macro_recall": 0.1338467789598109,
+      "macro_auroc": 0.5811152638581503,
+      "macro_ap": 0.5769897544031052,
+      "fit_seconds": 2.8721274159906898,
+      "thresholds": {
+        "alarm_01": 0.6192028859852929,
+        "alarm_05": 0.5478701918403681,
+        "alarm_10": 0.5239426344742399,
+        "alarm_20": 0.4937646426138802,
+        "balanced": 0.4549021017275498
+      }
+    },
+    {
+      "configuration": "iforest_personal_128",
+      "family": "iforest",
+      "features": "personal",
+      "feature_count": 20,
+      "mean_macro_recall": 0.12952497044917258,
+      "macro_auroc": 0.5848094229240368,
+      "macro_ap": 0.5829389155835124,
+      "fit_seconds": 2.5784654169983696,
+      "thresholds": {
+        "alarm_01": 0.618766839588144,
+        "alarm_05": 0.5493188538422192,
+        "alarm_10": 0.5272262259728722,
+        "alarm_20": 0.5040504700758062,
+        "balanced": 0.45388944844139517
+      }
+    },
+    {
+      "configuration": "iforest_trend_256",
+      "family": "iforest",
+      "features": "trend",
+      "feature_count": 24,
+      "mean_macro_recall": 0.12507387706855794,
+      "macro_auroc": 0.5888891224836387,
+      "macro_ap": 0.5835785075647497,
+      "fit_seconds": 2.888503333000699,
+      "thresholds": {
+        "alarm_01": 0.6134869332622768,
+        "alarm_05": 0.5325890899501082,
+        "alarm_10": 0.5108838992163341,
+        "alarm_20": 0.4865772065947529,
+        "balanced": 0.44204633508627206
+      }
+    },
+    {
+      "configuration": "iforest_persistence_128",
+      "family": "iforest",
+      "features": "persistence",
+      "feature_count": 24,
+      "mean_macro_recall": 0.12503693853427897,
+      "macro_auroc": 0.5743004863311704,
+      "macro_ap": 0.5680060879654352,
+      "fit_seconds": 2.6429090409947094,
+      "thresholds": {
+        "alarm_01": 0.6285794607321626,
+        "alarm_05": 0.5525755831786803,
+        "alarm_10": 0.5235618966045444,
+        "alarm_20": 0.5012930134713363,
+        "balanced": 0.4551480137081329
+      }
+    },
+    {
+      "configuration": "iforest_base_512",
+      "family": "iforest",
+      "features": "base",
+      "feature_count": 16,
+      "mean_macro_recall": 0.12062278368794327,
+      "macro_auroc": 0.5754187393288679,
+      "macro_ap": 0.5679668852677732,
+      "fit_seconds": 2.646490375002031,
+      "thresholds": {
+        "alarm_01": 0.6444426641325299,
+        "alarm_05": 0.5284664838746638,
+        "alarm_10": 0.5013726242960159,
+        "alarm_20": 0.47476901335862653,
+        "balanced": 0.43776269794921
+      }
+    },
+    {
+      "configuration": "iforest_base_256",
+      "family": "iforest",
+      "features": "base",
+      "feature_count": 16,
+      "mean_macro_recall": 0.11975472813238772,
+      "macro_auroc": 0.5728983283872374,
+      "macro_ap": 0.5634216555365732,
+      "fit_seconds": 2.6061647910100874,
+      "thresholds": {
+        "alarm_01": 0.6637402498930046,
+        "alarm_05": 0.5386609283702547,
+        "alarm_10": 0.515458011901184,
+        "alarm_20": 0.48285898474367484,
+        "balanced": 0.44492282866894955
+      }
+    },
+    {
+      "configuration": "iforest_trend_128",
+      "family": "iforest",
+      "features": "trend",
+      "feature_count": 24,
+      "mean_macro_recall": 0.11713209219858156,
+      "macro_auroc": 0.5870021244460093,
+      "macro_ap": 0.5812380216401122,
+      "fit_seconds": 2.874104750007973,
+      "thresholds": {
+        "alarm_01": 0.6179151149616559,
+        "alarm_05": 0.5494575066937207,
+        "alarm_10": 0.5256557847132475,
+        "alarm_20": 0.4998669078241267,
+        "balanced": 0.4535577361823648
+      }
+    },
+    {
+      "configuration": "masked_mlp_raw_mean",
+      "family": "masked_mlp",
+      "features": "raw",
+      "feature_count": null,
+      "mean_macro_recall": 0.10629063238770685,
+      "macro_auroc": 0.5967786978354543,
+      "macro_ap": 0.5757327266976421,
+      "fit_seconds": 2.3345794170018053,
+      "thresholds": {
+        "alarm_01": 2.616106430689494,
+        "alarm_05": 2.1445811589558925,
+        "alarm_10": 1.6796545584996543,
+        "alarm_20": 1.2282100518544516,
+        "balanced": 0.6317716240882874
+      }
+    },
+    {
+      "configuration": "masked_mlp_personal_mean",
+      "family": "masked_mlp",
+      "features": "personal",
+      "feature_count": null,
+      "mean_macro_recall": 0.10545951536643026,
+      "macro_auroc": 0.5946648290837426,
+      "macro_ap": 0.5764588852438417,
+      "fit_seconds": 2.4913240410096478,
+      "thresholds": {
+        "alarm_01": 2.50751535097758,
+        "alarm_05": 2.135190884272258,
+        "alarm_10": 1.679913640022278,
+        "alarm_20": 1.2068560123443606,
+        "balanced": 0.6261101166407267
+      }
+    },
+    {
+      "configuration": "iforest_base_128",
+      "family": "iforest",
+      "features": "base",
+      "feature_count": 16,
+      "mean_macro_recall": 0.09766548463356975,
+      "macro_auroc": 0.5657807072742541,
+      "macro_ap": 0.5571288320609058,
+      "fit_seconds": 2.5778082920005545,
+      "thresholds": {
+        "alarm_01": 0.6631444382925487,
+        "alarm_05": 0.5610982837020414,
+        "alarm_10": 0.528657054787256,
+        "alarm_20": 0.5018690845363799,
+        "balanced": 0.4548213364049856
+      }
+    },
+    {
+      "configuration": "masked_mlp_personal_top20",
+      "family": "masked_mlp",
+      "features": "personal",
+      "feature_count": null,
+      "mean_macro_recall": 0.09480274822695035,
+      "macro_auroc": 0.6032758956590324,
+      "macro_ap": 0.5744842247721195,
+      "fit_seconds": 0.04553254198981449,
+      "thresholds": {
+        "alarm_01": 8.322806994120281,
+        "alarm_05": 6.905924797058106,
+        "alarm_10": 5.869362195332846,
+        "alarm_20": 4.200044949849447,
+        "balanced": 1.881727655728658
+      }
+    },
+    {
+      "configuration": "masked_mlp_raw_top20",
+      "family": "masked_mlp",
+      "features": "raw",
+      "feature_count": null,
+      "mean_macro_recall": 0.08952053782505909,
+      "macro_auroc": 0.5979900612638254,
+      "macro_ap": 0.5672720225256489,
+      "fit_seconds": 0.053362625010777265,
+      "thresholds": {
+        "alarm_01": 8.744657516479494,
+        "alarm_05": 6.930874188741049,
+        "alarm_10": 5.818065643310548,
+        "alarm_20": 4.239035924275717,
+        "balanced": 1.9017549753189087
+      }
+    }
+  ],
+  "test_used_for_selection": false,
+  "protocol_sha256": "c304b252769c352a8f03129aedeebb351b08fad0a26a44ffff69320061075b4a",
+  "operating_policy": null
+}

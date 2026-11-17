@@ -1,0 +1,7 @@
+{
+  "save_reload_match": true,
+  "single_batch_match": true,
+  "patients_not_used_as_features": true,
+  "risk_classification_evaluated": false,
+  "original_inputs_unchanged": true
+}

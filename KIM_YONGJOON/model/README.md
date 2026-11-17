@@ -1,7 +1,9 @@
 # 모델
 
-- 최신 이상탐지 검토: **[비지도·자기지도 모델 비교](anomaly_detection/README.md)**
-- 최신 실험 후보: kNN + 개인 기준선, 통제된 움직임 변형 탐지 기준
+- 최신 비교: **[모델·파생변수·알림 기준 비교](feature_comparison/README.md)**
+- 이전 9종 비교: [비지도·자기지도 모델 검토](anomaly_detection/README.md)
+- 최신 검증 선정 후보: LOF + 28개 특징, kNN 비교 유지
+- 범위: 통제된 움직임 변형 탐지, 실제 위험 분류 미평가
 - 아래 내용: **기존 다음 1분 예측 실험**, 최신 위험 분류 결과와 구분
 
 ## 예측
@@ -16,7 +18,7 @@
 
 ```mermaid
 flowchart LR
-    A[주연님 전처리 배열] --> B[과거 30시점]
+    A[통합 전처리 배열] --> B[과거 30시점]
     B --> C[13개 값과 유효 표시]
     C --> D[PatchTST]
     B --> E[30분 평균]
@@ -29,7 +31,7 @@ flowchart LR
 - 입력 출처: [KIM_JUYEON/sensor_preprocessing](../../KIM_JUYEON/sensor_preprocessing)
 - 입력 버전: `149d3e4b6ba6a841bb4464cfc8a25ddc0c78733a`
 - 학습·검증·평가 간 환자·확인 가능한 장비·분할 그룹의 중복 없음
-- 외부 표준화 기준: 주연님이 선택한 학습 행의 유효값
+- 외부 표준화 기준: 통합 전처리에서 선택한 학습 행의 유효값
 - 위험 라벨 `-1`의 미확정 상태 유지
 
 ## 자료
@@ -117,7 +119,7 @@ python3.12 -m venv .venv
 ```
 
 - 포함 저장본: `results/models/patchtst_seed17/`
-- 기본 입력: 주연님 정규화 완료 배열과 마스크
+- 기본 입력: 통합 전처리의 정규화 완료 배열과 마스크
 - 중복 정규화 없음
 - 출력 시각: UTC
 - 원시값 입력 함수: `MotionForecaster.predict(..., standardized=False)`

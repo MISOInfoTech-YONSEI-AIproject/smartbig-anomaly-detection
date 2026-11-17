@@ -1,0 +1,4 @@
+selected,comparator,statistic,difference,ci95_low,ci95_high,groups,bootstrap_repetitions
+lof_combined_50,knn_compact_10,mean_macro_recall_across_four_alarm_policies,0.009935202522913161,-0.022862976064051348,0.04240092393448619,133,1000
+lof_combined_50,iforest_compact_512,mean_macro_recall_across_four_alarm_policies,0.04667635754410168,0.007835807742694744,0.08490204013535022,133,1000
+lof_combined_50,masked_mlp_raw_mean,mean_macro_recall_across_four_alarm_policies,0.0779787129200749,0.01894105831252955,0.13461563753534556,133,1000

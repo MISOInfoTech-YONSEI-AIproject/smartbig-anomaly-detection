@@ -1,0 +1,9 @@
+{
+  "unit_tests": 13,
+  "passed": 13,
+  "failures": 0,
+  "independent_metric_rows": 2320,
+  "independent_history_rows": 100,
+  "visual_figures_reviewed": 6,
+  "clinical_performance_verified": false
+}

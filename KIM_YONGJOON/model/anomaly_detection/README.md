@@ -1,5 +1,8 @@
 # 이상탐지
 
+- 최신 추가 실험: **[모델·파생변수·알림 기준 비교](../feature_comparison/README.md)**
+- 아래 내용: 2026-11-14의 9종·23개 설정 비교 기록, 기존 결과 보존
+
 ## 선정
 
 - **실험 후보: kNN + 개인 기준선**
@@ -38,8 +41,8 @@ flowchart LR
 
 ![자료 범위](figures/01_scope.png)
 
-- 전처리 출처: [주연님 전처리](../../../KIM_JUYEON/sensor_preprocessing)
-- 평가 출처: [주연님 이상탐지](../../../KIM_JUYEON/anomaly_detection)
+- 전처리 출처: [통합 전처리](../../../KIM_JUYEON/sensor_preprocessing)
+- 평가 출처: [통합 평가](../../../KIM_JUYEON/anomaly_detection)
 - 기준 커밋: `d46f467c06c48c130e730ff289b02cb1f7aa1b06`
 - 원본 통합 CSV와 연결된 180,000행·159열 전처리 표, 1,000명·985그룹
 - 학습 700명·검증 150명·평가 150명, 분할 간 환자·확인 가능한 장비 중복 없음

@@ -1,0 +1,450 @@
+{
+  "version": "20261117-v1",
+  "source_commit": "83635941717a90f95846b9cf43dba3c145f9eee1",
+  "code_sha256": {
+    "experiment.py": "f3bf1317b1ff74c3b2f5bdab5a406f8bdaf30abe9209b3578451331ab0e80b4f",
+    "core.py": "824fe7a2951d871bd25b09f1d4185fd474d3411e36c181d7648dd2d7939875f4"
+  },
+  "inputs": [
+    {
+      "path": "KIM_JUYEON/sensor_preprocessing/results/sequence_input_checks/latest/sequence_checked_dataset.parquet",
+      "sha256": "6e481334ded1754679065f181f4318b12101b20594e682b4cf697934a1e1f349"
+    },
+    {
+      "path": "KIM_JUYEON/sensor_preprocessing/results/model_input_preparation/latest/train_arrays.npz",
+      "sha256": "24de9ff01b55611b6d368981a1c45a7052b498f577276d11d843fb52130b06c3"
+    },
+    {
+      "path": "KIM_JUYEON/sensor_preprocessing/results/model_input_preparation/latest/train_windows.csv",
+      "sha256": "4ebb40af4db1ed1264d77c7ae9d771260edae8d511b40e02a8da2356e9c2d572"
+    },
+    {
+      "path": "KIM_JUYEON/sensor_preprocessing/results/model_input_preparation/latest/validation_arrays.npz",
+      "sha256": "1fcaac35c159fe4b1ec13ce37b3e92a79a4d6b07a438283280bb65fcca93ed54"
+    },
+    {
+      "path": "KIM_JUYEON/sensor_preprocessing/results/model_input_preparation/latest/validation_windows.csv",
+      "sha256": "77651b033b99de5de6ff1a51926e233b76a34afcf88b866569ae7b18d9262464"
+    },
+    {
+      "path": "KIM_JUYEON/sensor_preprocessing/results/model_input_preparation/latest/test_arrays.npz",
+      "sha256": "f3325471974d7bc9be3f052858617f7cc341cf67c867fd1c023acd75f2b644f9"
+    },
+    {
+      "path": "KIM_JUYEON/sensor_preprocessing/results/model_input_preparation/latest/test_windows.csv",
+      "sha256": "acb6bd6577c7eb6bb647fb46e525cb57cfa05304c96ca9e442ff9085a1849176"
+    },
+    {
+      "path": "KIM_JUYEON/anomaly_detection/results/evaluation_dataset/latest/validation_evaluation.npz",
+      "sha256": "1e032781e91f5bd447b0041ff6f8f77aedd0f84ec60e7580b334b8abc2c7900e"
+    },
+    {
+      "path": "KIM_JUYEON/anomaly_detection/results/evaluation_dataset/latest/validation_metadata.csv",
+      "sha256": "a624bbe1f2936d5505c395acd25cfd4c7cf500ed7b12e7f89008324f30832874"
+    },
+    {
+      "path": "KIM_JUYEON/anomaly_detection/results/evaluation_dataset/latest/test_evaluation.npz",
+      "sha256": "6a15f9a3c5b4528d46de299c09dbca62ff6ac3d622c68ecc92da9399773856f3"
+    },
+    {
+      "path": "KIM_JUYEON/anomaly_detection/results/evaluation_dataset/latest/test_metadata.csv",
+      "sha256": "ebd96d4ce146d69f87ca371a75c77b409543a3e0dbccc9488901e152629ff84f"
+    }
+  ],
+  "configurations": [
+    {
+      "id": "knn_base_10",
+      "family": "knn",
+      "features": "base",
+      "parameter": 10
+    },
+    {
+      "id": "knn_base_30",
+      "family": "knn",
+      "features": "base",
+      "parameter": 30
+    },
+    {
+      "id": "knn_base_50",
+      "family": "knn",
+      "features": "base",
+      "parameter": 50
+    },
+    {
+      "id": "lof_base_10",
+      "family": "lof",
+      "features": "base",
+      "parameter": 10
+    },
+    {
+      "id": "lof_base_30",
+      "family": "lof",
+      "features": "base",
+      "parameter": 30
+    },
+    {
+      "id": "lof_base_50",
+      "family": "lof",
+      "features": "base",
+      "parameter": 50
+    },
+    {
+      "id": "iforest_base_128",
+      "family": "iforest",
+      "features": "base",
+      "parameter": 128
+    },
+    {
+      "id": "iforest_base_256",
+      "family": "iforest",
+      "features": "base",
+      "parameter": 256
+    },
+    {
+      "id": "iforest_base_512",
+      "family": "iforest",
+      "features": "base",
+      "parameter": 512
+    },
+    {
+      "id": "knn_personal_10",
+      "family": "knn",
+      "features": "personal",
+      "parameter": 10
+    },
+    {
+      "id": "knn_personal_30",
+      "family": "knn",
+      "features": "personal",
+      "parameter": 30
+    },
+    {
+      "id": "knn_personal_50",
+      "family": "knn",
+      "features": "personal",
+      "parameter": 50
+    },
+    {
+      "id": "lof_personal_10",
+      "family": "lof",
+      "features": "personal",
+      "parameter": 10
+    },
+    {
+      "id": "lof_personal_30",
+      "family": "lof",
+      "features": "personal",
+      "parameter": 30
+    },
+    {
+      "id": "lof_personal_50",
+      "family": "lof",
+      "features": "personal",
+      "parameter": 50
+    },
+    {
+      "id": "iforest_personal_128",
+      "family": "iforest",
+      "features": "personal",
+      "parameter": 128
+    },
+    {
+      "id": "iforest_personal_256",
+      "family": "iforest",
+      "features": "personal",
+      "parameter": 256
+    },
+    {
+      "id": "iforest_personal_512",
+      "family": "iforest",
+      "features": "personal",
+      "parameter": 512
+    },
+    {
+      "id": "knn_trend_10",
+      "family": "knn",
+      "features": "trend",
+      "parameter": 10
+    },
+    {
+      "id": "knn_trend_30",
+      "family": "knn",
+      "features": "trend",
+      "parameter": 30
+    },
+    {
+      "id": "knn_trend_50",
+      "family": "knn",
+      "features": "trend",
+      "parameter": 50
+    },
+    {
+      "id": "lof_trend_10",
+      "family": "lof",
+      "features": "trend",
+      "parameter": 10
+    },
+    {
+      "id": "lof_trend_30",
+      "family": "lof",
+      "features": "trend",
+      "parameter": 30
+    },
+    {
+      "id": "lof_trend_50",
+      "family": "lof",
+      "features": "trend",
+      "parameter": 50
+    },
+    {
+      "id": "iforest_trend_128",
+      "family": "iforest",
+      "features": "trend",
+      "parameter": 128
+    },
+    {
+      "id": "iforest_trend_256",
+      "family": "iforest",
+      "features": "trend",
+      "parameter": 256
+    },
+    {
+      "id": "iforest_trend_512",
+      "family": "iforest",
+      "features": "trend",
+      "parameter": 512
+    },
+    {
+      "id": "knn_persistence_10",
+      "family": "knn",
+      "features": "persistence",
+      "parameter": 10
+    },
+    {
+      "id": "knn_persistence_30",
+      "family": "knn",
+      "features": "persistence",
+      "parameter": 30
+    },
+    {
+      "id": "knn_persistence_50",
+      "family": "knn",
+      "features": "persistence",
+      "parameter": 50
+    },
+    {
+      "id": "lof_persistence_10",
+      "family": "lof",
+      "features": "persistence",
+      "parameter": 10
+    },
+    {
+      "id": "lof_persistence_30",
+      "family": "lof",
+      "features": "persistence",
+      "parameter": 30
+    },
+    {
+      "id": "lof_persistence_50",
+      "family": "lof",
+      "features": "persistence",
+      "parameter": 50
+    },
+    {
+      "id": "iforest_persistence_128",
+      "family": "iforest",
+      "features": "persistence",
+      "parameter": 128
+    },
+    {
+      "id": "iforest_persistence_256",
+      "family": "iforest",
+      "features": "persistence",
+      "parameter": 256
+    },
+    {
+      "id": "iforest_persistence_512",
+      "family": "iforest",
+      "features": "persistence",
+      "parameter": 512
+    },
+    {
+      "id": "knn_combined_10",
+      "family": "knn",
+      "features": "combined",
+      "parameter": 10
+    },
+    {
+      "id": "knn_combined_30",
+      "family": "knn",
+      "features": "combined",
+      "parameter": 30
+    },
+    {
+      "id": "knn_combined_50",
+      "family": "knn",
+      "features": "combined",
+      "parameter": 50
+    },
+    {
+      "id": "lof_combined_10",
+      "family": "lof",
+      "features": "combined",
+      "parameter": 10
+    },
+    {
+      "id": "lof_combined_30",
+      "family": "lof",
+      "features": "combined",
+      "parameter": 30
+    },
+    {
+      "id": "lof_combined_50",
+      "family": "lof",
+      "features": "combined",
+      "parameter": 50
+    },
+    {
+      "id": "iforest_combined_128",
+      "family": "iforest",
+      "features": "combined",
+      "parameter": 128
+    },
+    {
+      "id": "iforest_combined_256",
+      "family": "iforest",
+      "features": "combined",
+      "parameter": 256
+    },
+    {
+      "id": "iforest_combined_512",
+      "family": "iforest",
+      "features": "combined",
+      "parameter": 512
+    },
+    {
+      "id": "knn_compact_10",
+      "family": "knn",
+      "features": "compact",
+      "parameter": 10
+    },
+    {
+      "id": "knn_compact_30",
+      "family": "knn",
+      "features": "compact",
+      "parameter": 30
+    },
+    {
+      "id": "knn_compact_50",
+      "family": "knn",
+      "features": "compact",
+      "parameter": 50
+    },
+    {
+      "id": "lof_compact_10",
+      "family": "lof",
+      "features": "compact",
+      "parameter": 10
+    },
+    {
+      "id": "lof_compact_30",
+      "family": "lof",
+      "features": "compact",
+      "parameter": 30
+    },
+    {
+      "id": "lof_compact_50",
+      "family": "lof",
+      "features": "compact",
+      "parameter": 50
+    },
+    {
+      "id": "iforest_compact_128",
+      "family": "iforest",
+      "features": "compact",
+      "parameter": 128
+    },
+    {
+      "id": "iforest_compact_256",
+      "family": "iforest",
+      "features": "compact",
+      "parameter": 256
+    },
+    {
+      "id": "iforest_compact_512",
+      "family": "iforest",
+      "features": "compact",
+      "parameter": 512
+    },
+    {
+      "id": "masked_mlp_raw_mean",
+      "family": "masked_mlp",
+      "features": "raw",
+      "personal": false,
+      "aggregation": "mean"
+    },
+    {
+      "id": "masked_mlp_raw_top20",
+      "family": "masked_mlp",
+      "features": "raw",
+      "personal": false,
+      "aggregation": "top20"
+    },
+    {
+      "id": "masked_mlp_personal_mean",
+      "family": "masked_mlp",
+      "features": "personal",
+      "personal": true,
+      "aggregation": "mean"
+    },
+    {
+      "id": "masked_mlp_personal_top20",
+      "family": "masked_mlp",
+      "features": "personal",
+      "personal": true,
+      "aggregation": "top20"
+    }
+  ],
+  "seeds": [
+    7,
+    17,
+    37
+  ],
+  "selection": "maximum_mean_type_macro_recall_across_validation_alarm_01_05_10_20_then_macro_auroc_then_id",
+  "selection_types": [
+    "isolated_spike",
+    "level_shift"
+  ],
+  "alarm_budgets": [
+    0.01,
+    0.05,
+    0.1,
+    0.2
+  ],
+  "alarm_calibration": "maximum_conservative_threshold_across_all_original_validation_and_each_primary_paired_original",
+  "evaluation_unit": "30_minute_window_score_at_window_end",
+  "fit_population": "unmodified_training_records_not_confirmed_normal",
+  "preprocessing": "train_only_median_imputation_and_median_IQR_scaling",
+  "history": "same_patient_and_known_device_actual_previous_60_minutes_excluding_current_window_unknown_device_uses_train_fallback",
+  "feature_steps": [
+    "base16",
+    "personal20",
+    "personal_plus_trend24",
+    "personal_plus_persistence24",
+    "combined28",
+    "train_correlation_pruned"
+  ],
+  "self_supervised": {
+    "architecture": "masked_MLP_64_16_64",
+    "current_input": "raw_motion_and_observed_mask",
+    "optional_context": "past_mean_std_and_availability_only",
+    "masking": "50_percent_random_20_percent_points_and_50_percent_contiguous_6_points",
+    "score": "hide_each_of_five_disjoint_6_minute_blocks_and_reconstruct_observed_positions",
+    "max_epochs": 50,
+    "patience": 8,
+    "optimizer": "AdamW_lr0.001_weight_decay0.0001"
+  },
+  "statistical_scope": "exploratory_existing_validation_and_test_reuse_no_new_independent_holdout",
+  "clinical_risk_metrics": "not_evaluated",
+  "selected_operational_alarm_policy": null
+}

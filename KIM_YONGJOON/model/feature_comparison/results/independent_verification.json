@@ -1,0 +1,38 @@
+{
+  "checks": {
+    "protocol_frozen": true,
+    "code_experiment.py": true,
+    "code_core.py": true,
+    "source_files_unchanged": true,
+    "validation_metrics_recomputed": true,
+    "test_metrics_recomputed": true,
+    "selection_uses_validation_maximum": true,
+    "independent_history_100_rows": true,
+    "identifiers_and_labels_excluded": true,
+    "invalid_placeholder_invariant": true,
+    "inference_valid": true,
+    "inference_abstention": true,
+    "inference_invalid_time": true,
+    "local_document_links": true,
+    "six_figures": true
+  },
+  "metrics_rows_independently_checked": 2320,
+  "history_rows_independently_checked": 100,
+  "local_links_checked": 25,
+  "dependency_sha256": {
+    "export_model.py": "ceb5d11dc793fc2368808b1374c031eb2de3c235a73db6d742e93b0ad0a4027a",
+    "metrics.py": "028e892a717d277eac79aac4801f91673e24537b4a0cb0e65e0949c6cef79fae",
+    "labels.py": "a5ec8c3e4583d0052a61d642821cb816ed8c2644f34f9c003e5258aaf70a5f1f",
+    "benchmark.py": "c99569f73f475471631c94858066032d338db6a3d2742be08609b25e3face94d",
+    "audit.py": "c7777f439ad7f9cbe0cc76b4c95af4fc2ad9ff32cdc3c8e13575d28aa99a5649",
+    "models.py": "821d8609de837fcdb00dfba04cb885d9102a30beca0c3255294b197ca8b8e850",
+    "features.py": "dec875353661566469cbe59ae40fd147b61da55ba2d4a1db5113df19b00f8b4d",
+    "robustness.py": "116eeb178e28d50dd75c8d76f6d397a54cae067f4a97597c795b600db89bb6cd",
+    "figures.py": "19c22f83da627281b69ca091b3d38aaab7144242c56c1ab352b89103c18abb72",
+    "inference.py": "53cb46fb6823b1db87f0c2ae1984bccc88a5df80356965846e71f66f645fae80",
+    "run_all.py": "8511224a8748191c3cad00d7729be50138a8bec2435d299430909b754ff51e79",
+    "validate_inference.py": "febd521bad15ebec3bfd09ba4bc3ee640e3982853933fe2961027b660c291043",
+    "data.py": "5bc9c461467b2017163a8ce46446870a9ec147742b85ad1c4c3a66849278135f"
+  },
+  "package_model_sha256": "e21e025b8375cc3c5689fe0ff97ed51d7a432d6059bb90ed3e293e06699ace45"
+}

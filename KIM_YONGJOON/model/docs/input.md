@@ -23,7 +23,7 @@
 - 움직임 4개·부동 1개의 학습 기준 표준화
 - 재실·이탈·자세 8개의 유효 0·1 유지
 - 기준 파일: `results/normalization_config.json`
-- 주연님 `X` 배열의 정규화 완료 상태
+- 통합 전처리 `X` 배열의 정규화 완료 상태
 - `standardized=True`를 통한 재정규화 방지
 - 원시값 입력의 `standardized=False` 사용
 
