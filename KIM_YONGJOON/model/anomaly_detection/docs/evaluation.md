@@ -2,8 +2,8 @@
 
 ## 범위
 
-- 공통 원본: 주연님 `sensor_preprocessing`의 정규화 배열·연결 행·환자 분할
-- 공통 평가: 주연님 `anomaly_detection`의 원본·변형 쌍
+- 공통 원본:  `sensor_preprocessing`의 정규화 배열·연결 행·환자 분할
+- 공통 평가:  `anomaly_detection`의 원본·변형 쌍
 - 원본 유지: 저장소 기준 커밋 `d46f467c06c48c130e730ff289b02cb1f7aa1b06`
 - 모델 입력: 환자별 30시점 구간, 1분 간격
 - 판정 시점: 구간 종료, 미래 관측을 미리 활용한 실시간 판단 없음
