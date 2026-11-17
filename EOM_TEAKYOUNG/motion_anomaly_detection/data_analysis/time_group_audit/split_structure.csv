@@ -1,4 +1,0 @@
-﻿split,rows,patients,known_devices,sequences,split_groups,missing_device_rows,missing_device_fraction
-test,27000,150,148,150,148,0,0.0
-train,126000,700,689,700,689,187,0.0014841269841269842
-validation,27000,150,148,150,148,178,0.006592592592592593

@@ -1,5 +1,0 @@
-﻿grouping,groups,included_rows,excluded_rows,min_observations,median_observations,max_observations,non_60_second_pairs,duplicate_key_timestamp_extra_rows
-patient,1000,180000,0,180.0,180.0,180.0,0,0
-device,985,179635,365,2.0,180.0,540.0,17,0
-patient_device,1000,179635,365,2.0,180.0,180.0,2,0
-source_sequence,1000,180000,0,180.0,180.0,180.0,0,0
