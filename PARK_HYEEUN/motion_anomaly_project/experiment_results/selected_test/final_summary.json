@@ -1,0 +1,15 @@
+{
+  "model": "lof",
+  "feature_set": "expanded_motion",
+  "feature_count": 65,
+  "threshold": 1.282721880281088,
+  "threshold_source": "unmodified Validation q95",
+  "test_windows": 877,
+  "flagged_test_windows": 41,
+  "test_mean_perturbation_auc": 0.8662480546176259,
+  "fit_seconds": 0.10933463000014854,
+  "score_seconds": 0.1129379040000913,
+  "dataset_sha256": "b9c633aba1b682911dd717048e23b20579045beae223e9cf16ca59f784ca35b4",
+  "source_git_blob": "e5516ba4a8395ec79a79c983cca62f8fc88b51ce (source ZIP)",
+  "labels": "No clinical labels available"
+}

@@ -30,7 +30,9 @@ def synthetic():
 class PipelineTests(unittest.TestCase):
     def test_masked_zero_and_gap(self):
         p = pd.DataFrame({'motion_index':[0.,99.,1.,3.], 'motion_index_mask':[1,0,1,1]})
+        original = p.copy(deep=True)
         f = extract(p,.1,.9)
+        pd.testing.assert_frame_equal(p, original)
         self.assertAlmostEqual(f['motion_mean'],4/3)
         self.assertEqual(f['delta_mean'],2.)
         self.assertTrue(np.isnan(f['accel_mean']))

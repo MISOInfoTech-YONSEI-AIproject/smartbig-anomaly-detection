@@ -23,7 +23,7 @@ META = ['window_id', 'patient_id', 'split', 'sequence_id', 'start', 'end']
 
 
 def valid_signal(part, name):
-    values = pd.to_numeric(part[name], errors='coerce').to_numpy(float)
+    values = pd.to_numeric(part[name], errors='coerce').to_numpy(float).copy()
     mask = pd.to_numeric(part[name + '_mask'], errors='coerce')
     if not mask.isin([0, 1]).all():
         raise ValueError(f'{name}_mask must contain only 0/1')
@@ -105,7 +105,7 @@ def extract(part, low, high):
 
 def prepare(data_path):
     path = Path(data_path)
-    df = pd.read_parquet(path) if path.suffix.lower() == '.parquet' else pd.read_csv(path)
+    df = pd.read_parquet(path) if path.suffix.lower() == '.parquet' else pd.read_csv(path, low_memory=False)
     required = ['patient_id', 'timestamp', 'split', 'sequence_id', 'motion_index', 'motion_index_mask']
     missing = set(required)-set(df)
     if missing:
