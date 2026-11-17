@@ -1,9 +1,0 @@
-{
-  "status": "not_evaluated",
-  "precision": null,
-  "recall": null,
-  "f1": null,
-  "false_positive_rate": null,
-  "false_negative_rate": null,
-  "reason": "reviewed clinical risk labels absent"
-}
