@@ -86,7 +86,6 @@
 - [비교 코드](src/run_refinement.py) · [검산 코드](src/verify_refinement.py)
 - [이전·보완 비교표](results/before_after.csv) · [선정 고정](results/selection_frozen.json)
 - [독립 검사](results/independent_verification.json) · [단위 검사](results/unit_tests.json)
-- [발표자료·대본](presentation/README.md)
 - 운영 임계값 미확정, SmartBIG·Linux 연결은 후속 작업
 
 ## 근거

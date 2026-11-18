@@ -21,7 +21,7 @@ python KIM_YONGJOON/model/lof_refinement/src/run_refinement.py \
 - all: 검증 선정 후 테스트 수행
 - 완료 설정의 모델·점수 캐시 재사용, 입력·실험 코드 변경 시 재사용 차단
 - 입력 구성·평가 기준·소스 파일 해시의 protocol.json 기록
-- GitHub: 선택 모델, 집계 결과, 설명, 그림과 발표자료
+- GitHub: 선택 모델, 집계 결과, 설명과 그림
 - 개인 실행 폴더: 전체 후보 모델·상세 점수·로그, 원본 입력
 
 ## 보고서
@@ -35,7 +35,7 @@ python KIM_YONGJOON/model/lof_refinement/src/report.py \
 ```
 
 - 설치된 한글 글꼴의 파일 경로 지정, 기본값은 macOS Apple SD Gothic Neo
-- 집계표·그림·모델 복사본 생성, 발표자료는 별도 산출물
+- 집계표·그림·모델 복사본 생성
 
 ## 추론
 

@@ -1,3 +1,7 @@
 __pycache__/
 local_runs/
 *.pyc
+presentation/
+*.pptx
+발표대본*
+results/presentation_checks.json
