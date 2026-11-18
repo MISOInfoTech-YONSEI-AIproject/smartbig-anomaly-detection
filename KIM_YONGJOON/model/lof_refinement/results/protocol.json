@@ -1,0 +1,770 @@
+{
+  "version": "20261118-1",
+  "source_commit": "7b59ca435fd76a1b6e9927a3b0c33fdba7959350",
+  "code": {
+    "KIM_YONGJOON/model/lof_refinement/src/refinement_core.py": "8520d3af02b9c555907f6512768e605498ac2e7ddcb0b855b352c7cf224c3f77",
+    "KIM_YONGJOON/model/lof_refinement/src/run_refinement.py": "5446294c6b13ecc95287f16483866cb18389d12579f36a8754f41d9f9448dce7",
+    "KIM_YONGJOON/model/feature_comparison/src/core.py": "824fe7a2951d871bd25b09f1d4185fd474d3411e36c181d7648dd2d7939875f4",
+    "KIM_YONGJOON/model/anomaly_detection/src/data.py": "5bc9c461467b2017163a8ce46446870a9ec147742b85ad1c4c3a66849278135f",
+    "KIM_YONGJOON/model/anomaly_detection/src/features.py": "dec875353661566469cbe59ae40fd147b61da55ba2d4a1db5113df19b00f8b4d",
+    "KIM_YONGJOON/model/anomaly_detection/src/metrics.py": "028e892a717d277eac79aac4801f91673e24537b4a0cb0e65e0949c6cef79fae"
+  },
+  "inputs": [
+    {
+      "path": "KIM_JUYEON/sensor_preprocessing/results/sequence_input_checks/latest/sequence_checked_dataset.parquet",
+      "sha256": "6e481334ded1754679065f181f4318b12101b20594e682b4cf697934a1e1f349"
+    },
+    {
+      "path": "KIM_JUYEON/sensor_preprocessing/results/model_input_preparation/latest/train_arrays.npz",
+      "sha256": "24de9ff01b55611b6d368981a1c45a7052b498f577276d11d843fb52130b06c3"
+    },
+    {
+      "path": "KIM_JUYEON/sensor_preprocessing/results/model_input_preparation/latest/train_windows.csv",
+      "sha256": "4ebb40af4db1ed1264d77c7ae9d771260edae8d511b40e02a8da2356e9c2d572"
+    },
+    {
+      "path": "KIM_JUYEON/sensor_preprocessing/results/model_input_preparation/latest/validation_arrays.npz",
+      "sha256": "1fcaac35c159fe4b1ec13ce37b3e92a79a4d6b07a438283280bb65fcca93ed54"
+    },
+    {
+      "path": "KIM_JUYEON/sensor_preprocessing/results/model_input_preparation/latest/validation_windows.csv",
+      "sha256": "77651b033b99de5de6ff1a51926e233b76a34afcf88b866569ae7b18d9262464"
+    },
+    {
+      "path": "KIM_JUYEON/sensor_preprocessing/results/model_input_preparation/latest/test_arrays.npz",
+      "sha256": "f3325471974d7bc9be3f052858617f7cc341cf67c867fd1c023acd75f2b644f9"
+    },
+    {
+      "path": "KIM_JUYEON/sensor_preprocessing/results/model_input_preparation/latest/test_windows.csv",
+      "sha256": "acb6bd6577c7eb6bb647fb46e525cb57cfa05304c96ca9e442ff9085a1849176"
+    },
+    {
+      "path": "KIM_JUYEON/anomaly_detection/results/evaluation_dataset/latest/validation_evaluation.npz",
+      "sha256": "1e032781e91f5bd447b0041ff6f8f77aedd0f84ec60e7580b334b8abc2c7900e"
+    },
+    {
+      "path": "KIM_JUYEON/anomaly_detection/results/evaluation_dataset/latest/validation_metadata.csv",
+      "sha256": "a624bbe1f2936d5505c395acd25cfd4c7cf500ed7b12e7f89008324f30832874"
+    },
+    {
+      "path": "KIM_JUYEON/anomaly_detection/results/evaluation_dataset/latest/test_evaluation.npz",
+      "sha256": "6a15f9a3c5b4528d46de299c09dbca62ff6ac3d622c68ecc92da9399773856f3"
+    },
+    {
+      "path": "KIM_JUYEON/anomaly_detection/results/evaluation_dataset/latest/test_metadata.csv",
+      "sha256": "ebd96d4ce146d69f87ca371a75c77b409543a3e0dbccc9488901e152629ff84f"
+    }
+  ],
+  "configurations": [
+    {
+      "id": "small_none_k10_euclidean",
+      "group": "small",
+      "context": "none",
+      "neighbors": 10,
+      "metric": "euclidean"
+    },
+    {
+      "id": "small_none_k10_manhattan",
+      "group": "small",
+      "context": "none",
+      "neighbors": 10,
+      "metric": "manhattan"
+    },
+    {
+      "id": "small_none_k30_euclidean",
+      "group": "small",
+      "context": "none",
+      "neighbors": 30,
+      "metric": "euclidean"
+    },
+    {
+      "id": "small_none_k30_manhattan",
+      "group": "small",
+      "context": "none",
+      "neighbors": 30,
+      "metric": "manhattan"
+    },
+    {
+      "id": "small_none_k50_euclidean",
+      "group": "small",
+      "context": "none",
+      "neighbors": 50,
+      "metric": "euclidean"
+    },
+    {
+      "id": "small_none_k50_manhattan",
+      "group": "small",
+      "context": "none",
+      "neighbors": 50,
+      "metric": "manhattan"
+    },
+    {
+      "id": "small_none_k75_euclidean",
+      "group": "small",
+      "context": "none",
+      "neighbors": 75,
+      "metric": "euclidean"
+    },
+    {
+      "id": "small_none_k75_manhattan",
+      "group": "small",
+      "context": "none",
+      "neighbors": 75,
+      "metric": "manhattan"
+    },
+    {
+      "id": "small_mean30_k10_euclidean",
+      "group": "small",
+      "context": "mean30",
+      "neighbors": 10,
+      "metric": "euclidean"
+    },
+    {
+      "id": "small_mean30_k10_manhattan",
+      "group": "small",
+      "context": "mean30",
+      "neighbors": 10,
+      "metric": "manhattan"
+    },
+    {
+      "id": "small_mean30_k30_euclidean",
+      "group": "small",
+      "context": "mean30",
+      "neighbors": 30,
+      "metric": "euclidean"
+    },
+    {
+      "id": "small_mean30_k30_manhattan",
+      "group": "small",
+      "context": "mean30",
+      "neighbors": 30,
+      "metric": "manhattan"
+    },
+    {
+      "id": "small_mean30_k50_euclidean",
+      "group": "small",
+      "context": "mean30",
+      "neighbors": 50,
+      "metric": "euclidean"
+    },
+    {
+      "id": "small_mean30_k50_manhattan",
+      "group": "small",
+      "context": "mean30",
+      "neighbors": 50,
+      "metric": "manhattan"
+    },
+    {
+      "id": "small_mean30_k75_euclidean",
+      "group": "small",
+      "context": "mean30",
+      "neighbors": 75,
+      "metric": "euclidean"
+    },
+    {
+      "id": "small_mean30_k75_manhattan",
+      "group": "small",
+      "context": "mean30",
+      "neighbors": 75,
+      "metric": "manhattan"
+    },
+    {
+      "id": "small_mean60_k10_euclidean",
+      "group": "small",
+      "context": "mean60",
+      "neighbors": 10,
+      "metric": "euclidean"
+    },
+    {
+      "id": "small_mean60_k10_manhattan",
+      "group": "small",
+      "context": "mean60",
+      "neighbors": 10,
+      "metric": "manhattan"
+    },
+    {
+      "id": "small_mean60_k30_euclidean",
+      "group": "small",
+      "context": "mean60",
+      "neighbors": 30,
+      "metric": "euclidean"
+    },
+    {
+      "id": "small_mean60_k30_manhattan",
+      "group": "small",
+      "context": "mean60",
+      "neighbors": 30,
+      "metric": "manhattan"
+    },
+    {
+      "id": "small_mean60_k50_euclidean",
+      "group": "small",
+      "context": "mean60",
+      "neighbors": 50,
+      "metric": "euclidean"
+    },
+    {
+      "id": "small_mean60_k50_manhattan",
+      "group": "small",
+      "context": "mean60",
+      "neighbors": 50,
+      "metric": "manhattan"
+    },
+    {
+      "id": "small_mean60_k75_euclidean",
+      "group": "small",
+      "context": "mean60",
+      "neighbors": 75,
+      "metric": "euclidean"
+    },
+    {
+      "id": "small_mean60_k75_manhattan",
+      "group": "small",
+      "context": "mean60",
+      "neighbors": 75,
+      "metric": "manhattan"
+    },
+    {
+      "id": "small_robust60_k10_euclidean",
+      "group": "small",
+      "context": "robust60",
+      "neighbors": 10,
+      "metric": "euclidean"
+    },
+    {
+      "id": "small_robust60_k10_manhattan",
+      "group": "small",
+      "context": "robust60",
+      "neighbors": 10,
+      "metric": "manhattan"
+    },
+    {
+      "id": "small_robust60_k30_euclidean",
+      "group": "small",
+      "context": "robust60",
+      "neighbors": 30,
+      "metric": "euclidean"
+    },
+    {
+      "id": "small_robust60_k30_manhattan",
+      "group": "small",
+      "context": "robust60",
+      "neighbors": 30,
+      "metric": "manhattan"
+    },
+    {
+      "id": "small_robust60_k50_euclidean",
+      "group": "small",
+      "context": "robust60",
+      "neighbors": 50,
+      "metric": "euclidean"
+    },
+    {
+      "id": "small_robust60_k50_manhattan",
+      "group": "small",
+      "context": "robust60",
+      "neighbors": 50,
+      "metric": "manhattan"
+    },
+    {
+      "id": "small_robust60_k75_euclidean",
+      "group": "small",
+      "context": "robust60",
+      "neighbors": 75,
+      "metric": "euclidean"
+    },
+    {
+      "id": "small_robust60_k75_manhattan",
+      "group": "small",
+      "context": "robust60",
+      "neighbors": 75,
+      "metric": "manhattan"
+    },
+    {
+      "id": "acute_none_k10_euclidean",
+      "group": "acute",
+      "context": "none",
+      "neighbors": 10,
+      "metric": "euclidean"
+    },
+    {
+      "id": "acute_none_k10_manhattan",
+      "group": "acute",
+      "context": "none",
+      "neighbors": 10,
+      "metric": "manhattan"
+    },
+    {
+      "id": "acute_none_k30_euclidean",
+      "group": "acute",
+      "context": "none",
+      "neighbors": 30,
+      "metric": "euclidean"
+    },
+    {
+      "id": "acute_none_k30_manhattan",
+      "group": "acute",
+      "context": "none",
+      "neighbors": 30,
+      "metric": "manhattan"
+    },
+    {
+      "id": "acute_none_k50_euclidean",
+      "group": "acute",
+      "context": "none",
+      "neighbors": 50,
+      "metric": "euclidean"
+    },
+    {
+      "id": "acute_none_k50_manhattan",
+      "group": "acute",
+      "context": "none",
+      "neighbors": 50,
+      "metric": "manhattan"
+    },
+    {
+      "id": "acute_none_k75_euclidean",
+      "group": "acute",
+      "context": "none",
+      "neighbors": 75,
+      "metric": "euclidean"
+    },
+    {
+      "id": "acute_none_k75_manhattan",
+      "group": "acute",
+      "context": "none",
+      "neighbors": 75,
+      "metric": "manhattan"
+    },
+    {
+      "id": "acute_mean30_k10_euclidean",
+      "group": "acute",
+      "context": "mean30",
+      "neighbors": 10,
+      "metric": "euclidean"
+    },
+    {
+      "id": "acute_mean30_k10_manhattan",
+      "group": "acute",
+      "context": "mean30",
+      "neighbors": 10,
+      "metric": "manhattan"
+    },
+    {
+      "id": "acute_mean30_k30_euclidean",
+      "group": "acute",
+      "context": "mean30",
+      "neighbors": 30,
+      "metric": "euclidean"
+    },
+    {
+      "id": "acute_mean30_k30_manhattan",
+      "group": "acute",
+      "context": "mean30",
+      "neighbors": 30,
+      "metric": "manhattan"
+    },
+    {
+      "id": "acute_mean30_k50_euclidean",
+      "group": "acute",
+      "context": "mean30",
+      "neighbors": 50,
+      "metric": "euclidean"
+    },
+    {
+      "id": "acute_mean30_k50_manhattan",
+      "group": "acute",
+      "context": "mean30",
+      "neighbors": 50,
+      "metric": "manhattan"
+    },
+    {
+      "id": "acute_mean30_k75_euclidean",
+      "group": "acute",
+      "context": "mean30",
+      "neighbors": 75,
+      "metric": "euclidean"
+    },
+    {
+      "id": "acute_mean30_k75_manhattan",
+      "group": "acute",
+      "context": "mean30",
+      "neighbors": 75,
+      "metric": "manhattan"
+    },
+    {
+      "id": "acute_mean60_k10_euclidean",
+      "group": "acute",
+      "context": "mean60",
+      "neighbors": 10,
+      "metric": "euclidean"
+    },
+    {
+      "id": "acute_mean60_k10_manhattan",
+      "group": "acute",
+      "context": "mean60",
+      "neighbors": 10,
+      "metric": "manhattan"
+    },
+    {
+      "id": "acute_mean60_k30_euclidean",
+      "group": "acute",
+      "context": "mean60",
+      "neighbors": 30,
+      "metric": "euclidean"
+    },
+    {
+      "id": "acute_mean60_k30_manhattan",
+      "group": "acute",
+      "context": "mean60",
+      "neighbors": 30,
+      "metric": "manhattan"
+    },
+    {
+      "id": "acute_mean60_k50_euclidean",
+      "group": "acute",
+      "context": "mean60",
+      "neighbors": 50,
+      "metric": "euclidean"
+    },
+    {
+      "id": "acute_mean60_k50_manhattan",
+      "group": "acute",
+      "context": "mean60",
+      "neighbors": 50,
+      "metric": "manhattan"
+    },
+    {
+      "id": "acute_mean60_k75_euclidean",
+      "group": "acute",
+      "context": "mean60",
+      "neighbors": 75,
+      "metric": "euclidean"
+    },
+    {
+      "id": "acute_mean60_k75_manhattan",
+      "group": "acute",
+      "context": "mean60",
+      "neighbors": 75,
+      "metric": "manhattan"
+    },
+    {
+      "id": "sustained_none_k10_euclidean",
+      "group": "sustained",
+      "context": "none",
+      "neighbors": 10,
+      "metric": "euclidean"
+    },
+    {
+      "id": "sustained_none_k10_manhattan",
+      "group": "sustained",
+      "context": "none",
+      "neighbors": 10,
+      "metric": "manhattan"
+    },
+    {
+      "id": "sustained_none_k30_euclidean",
+      "group": "sustained",
+      "context": "none",
+      "neighbors": 30,
+      "metric": "euclidean"
+    },
+    {
+      "id": "sustained_none_k30_manhattan",
+      "group": "sustained",
+      "context": "none",
+      "neighbors": 30,
+      "metric": "manhattan"
+    },
+    {
+      "id": "sustained_none_k50_euclidean",
+      "group": "sustained",
+      "context": "none",
+      "neighbors": 50,
+      "metric": "euclidean"
+    },
+    {
+      "id": "sustained_none_k50_manhattan",
+      "group": "sustained",
+      "context": "none",
+      "neighbors": 50,
+      "metric": "manhattan"
+    },
+    {
+      "id": "sustained_none_k75_euclidean",
+      "group": "sustained",
+      "context": "none",
+      "neighbors": 75,
+      "metric": "euclidean"
+    },
+    {
+      "id": "sustained_none_k75_manhattan",
+      "group": "sustained",
+      "context": "none",
+      "neighbors": 75,
+      "metric": "manhattan"
+    },
+    {
+      "id": "sustained_mean30_k10_euclidean",
+      "group": "sustained",
+      "context": "mean30",
+      "neighbors": 10,
+      "metric": "euclidean"
+    },
+    {
+      "id": "sustained_mean30_k10_manhattan",
+      "group": "sustained",
+      "context": "mean30",
+      "neighbors": 10,
+      "metric": "manhattan"
+    },
+    {
+      "id": "sustained_mean30_k30_euclidean",
+      "group": "sustained",
+      "context": "mean30",
+      "neighbors": 30,
+      "metric": "euclidean"
+    },
+    {
+      "id": "sustained_mean30_k30_manhattan",
+      "group": "sustained",
+      "context": "mean30",
+      "neighbors": 30,
+      "metric": "manhattan"
+    },
+    {
+      "id": "sustained_mean30_k50_euclidean",
+      "group": "sustained",
+      "context": "mean30",
+      "neighbors": 50,
+      "metric": "euclidean"
+    },
+    {
+      "id": "sustained_mean30_k50_manhattan",
+      "group": "sustained",
+      "context": "mean30",
+      "neighbors": 50,
+      "metric": "manhattan"
+    },
+    {
+      "id": "sustained_mean30_k75_euclidean",
+      "group": "sustained",
+      "context": "mean30",
+      "neighbors": 75,
+      "metric": "euclidean"
+    },
+    {
+      "id": "sustained_mean30_k75_manhattan",
+      "group": "sustained",
+      "context": "mean30",
+      "neighbors": 75,
+      "metric": "manhattan"
+    },
+    {
+      "id": "sustained_mean60_k10_euclidean",
+      "group": "sustained",
+      "context": "mean60",
+      "neighbors": 10,
+      "metric": "euclidean"
+    },
+    {
+      "id": "sustained_mean60_k10_manhattan",
+      "group": "sustained",
+      "context": "mean60",
+      "neighbors": 10,
+      "metric": "manhattan"
+    },
+    {
+      "id": "sustained_mean60_k30_euclidean",
+      "group": "sustained",
+      "context": "mean60",
+      "neighbors": 30,
+      "metric": "euclidean"
+    },
+    {
+      "id": "sustained_mean60_k30_manhattan",
+      "group": "sustained",
+      "context": "mean60",
+      "neighbors": 30,
+      "metric": "manhattan"
+    },
+    {
+      "id": "sustained_mean60_k50_euclidean",
+      "group": "sustained",
+      "context": "mean60",
+      "neighbors": 50,
+      "metric": "euclidean"
+    },
+    {
+      "id": "sustained_mean60_k50_manhattan",
+      "group": "sustained",
+      "context": "mean60",
+      "neighbors": 50,
+      "metric": "manhattan"
+    },
+    {
+      "id": "sustained_mean60_k75_euclidean",
+      "group": "sustained",
+      "context": "mean60",
+      "neighbors": 75,
+      "metric": "euclidean"
+    },
+    {
+      "id": "sustained_mean60_k75_manhattan",
+      "group": "sustained",
+      "context": "mean60",
+      "neighbors": 75,
+      "metric": "manhattan"
+    },
+    {
+      "id": "full_mean30_k10_euclidean",
+      "group": "full",
+      "context": "mean30",
+      "neighbors": 10,
+      "metric": "euclidean"
+    },
+    {
+      "id": "full_mean30_k10_manhattan",
+      "group": "full",
+      "context": "mean30",
+      "neighbors": 10,
+      "metric": "manhattan"
+    },
+    {
+      "id": "full_mean30_k30_euclidean",
+      "group": "full",
+      "context": "mean30",
+      "neighbors": 30,
+      "metric": "euclidean"
+    },
+    {
+      "id": "full_mean30_k30_manhattan",
+      "group": "full",
+      "context": "mean30",
+      "neighbors": 30,
+      "metric": "manhattan"
+    },
+    {
+      "id": "full_mean30_k50_euclidean",
+      "group": "full",
+      "context": "mean30",
+      "neighbors": 50,
+      "metric": "euclidean"
+    },
+    {
+      "id": "full_mean30_k50_manhattan",
+      "group": "full",
+      "context": "mean30",
+      "neighbors": 50,
+      "metric": "manhattan"
+    },
+    {
+      "id": "full_mean30_k75_euclidean",
+      "group": "full",
+      "context": "mean30",
+      "neighbors": 75,
+      "metric": "euclidean"
+    },
+    {
+      "id": "full_mean30_k75_manhattan",
+      "group": "full",
+      "context": "mean30",
+      "neighbors": 75,
+      "metric": "manhattan"
+    },
+    {
+      "id": "full_mean60_k10_euclidean",
+      "group": "full",
+      "context": "mean60",
+      "neighbors": 10,
+      "metric": "euclidean"
+    },
+    {
+      "id": "full_mean60_k10_manhattan",
+      "group": "full",
+      "context": "mean60",
+      "neighbors": 10,
+      "metric": "manhattan"
+    },
+    {
+      "id": "full_mean60_k30_euclidean",
+      "group": "full",
+      "context": "mean60",
+      "neighbors": 30,
+      "metric": "euclidean"
+    },
+    {
+      "id": "full_mean60_k30_manhattan",
+      "group": "full",
+      "context": "mean60",
+      "neighbors": 30,
+      "metric": "manhattan"
+    },
+    {
+      "id": "full_mean60_k50_euclidean",
+      "group": "full",
+      "context": "mean60",
+      "neighbors": 50,
+      "metric": "euclidean"
+    },
+    {
+      "id": "full_mean60_k50_manhattan",
+      "group": "full",
+      "context": "mean60",
+      "neighbors": 50,
+      "metric": "manhattan"
+    },
+    {
+      "id": "full_mean60_k75_euclidean",
+      "group": "full",
+      "context": "mean60",
+      "neighbors": 75,
+      "metric": "euclidean"
+    },
+    {
+      "id": "full_mean60_k75_manhattan",
+      "group": "full",
+      "context": "mean60",
+      "neighbors": 75,
+      "metric": "manhattan"
+    }
+  ],
+  "baseline": "full_mean60_k50_euclidean",
+  "fusion_candidates": [
+    {
+      "mode": "max",
+      "weight": 0.5
+    },
+    {
+      "mode": "max",
+      "weight": 1.0
+    },
+    {
+      "mode": "max",
+      "weight": 2.0
+    },
+    {
+      "mode": "mean",
+      "weight": 1.0
+    }
+  ],
+  "selection": "validation average recall over two primary types and four alarm budgets; then macro AUROC, smaller feature count, ID",
+  "expert_selection": "acute: validation spike recall; sustained: validation level-shift recall; four alarm budgets averaged",
+  "fusion_calibration": "median and IQR of log scores on unmodified validation, independently per expert; recalibrate combined-score thresholds",
+  "budgets": [
+    0.01,
+    0.05,
+    0.1,
+    0.2
+  ],
+  "calibration": "conservative threshold on all unmodified validation and each primary paired-original subset",
+  "history": "same patient and known device; previous actual 30 or 60 minutes excluding current window; minimum 24 valid past observations",
+  "robust_history": "60 minute median and IQR/1.349; same minimum count, scale floor 25% of training global scale",
+  "original_training_confirmed_normal": false,
+  "current_window_end_scoring": true,
+  "clinical_metrics": "not_evaluated",
+  "operational_policy": null,
+  "evaluation_scope": "existing validation and test reused for further development; no new independent holdout",
+  "test_policy": "freeze selected model and ablation candidates before test; no reselection from test",
+  "source_data_mutation": false
+}

@@ -1,0 +1,27 @@
+{
+  "checks": {
+    "protocol_frozen": true,
+    "inputs_unchanged": true,
+    "code:KIM_YONGJOON/model/lof_refinement/src/refinement_core.py": true,
+    "code:KIM_YONGJOON/model/lof_refinement/src/run_refinement.py": true,
+    "code:KIM_YONGJOON/model/feature_comparison/src/core.py": true,
+    "code:KIM_YONGJOON/model/anomaly_detection/src/data.py": true,
+    "code:KIM_YONGJOON/model/anomaly_detection/src/features.py": true,
+    "code:KIM_YONGJOON/model/anomaly_detection/src/metrics.py": true,
+    "selection_uses_validation": true,
+    "validation_metrics_recomputed": true,
+    "test_metrics_recomputed": true,
+    "validation_combined_alert_budget": true,
+    "previous_baseline_reproduced": true,
+    "unknown_device_history_empty": true,
+    "empty_past": true,
+    "invalid_placeholder_invariant": true,
+    "independent_history": true,
+    "real_window_inference_24": true
+  },
+  "metric_rows": 2200,
+  "history_windows": 118,
+  "actual_inference_windows": 24,
+  "model_sha256": "d707bdc76919c01db4afdb36808f2fb41efe8e48f1c33c1187bc12802a4979dd",
+  "clinical_performance_verified": false
+}

@@ -1,0 +1,25 @@
+{
+  "slides": 10,
+  "native_charts": 7,
+  "notes": 10,
+  "script_seconds": 480,
+  "pptx_sha256": "b3ea53a60f9867d9f625cbca2c817c4d5f5734fdecd813ce5158e793ebf37ba4",
+  "script_sha256": "483d9c84e7f9bde8c0296cad874cb2c07961effb6baf9eddcef78cbb7653b864",
+  "file_integrity_passed": true,
+  "chart_workbook_validation_passed": true,
+  "rendered_final_slides": 10,
+  "visually_reviewed_slides": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "powerpoint_app_open_test": false,
+  "report_figures_reviewed": 6
+}

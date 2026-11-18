@@ -1,0 +1,13 @@
+{
+  "selected": "full_mean60_k75_manhattan",
+  "baseline": "full_mean60_k50_euclidean",
+  "difference": 0.011302601754213076,
+  "ci95": [
+    -0.0010020142900577483,
+    0.023903813140545016
+  ],
+  "groups": 133,
+  "repeats": 1000,
+  "statistic": "mean recall over four budgets and two types",
+  "exploratory": true
+}

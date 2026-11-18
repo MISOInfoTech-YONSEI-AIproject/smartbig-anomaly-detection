@@ -1,0 +1,10 @@
+split,history,windows,available
+train,past,4106,3411
+train,past30,4106,3375
+train,past60_robust,4106,3411
+validation,past,865,716
+validation,past30,865,703
+validation,past60_robust,865,716
+test,past,877,727
+test,past30,877,717
+test,past60_robust,877,727
