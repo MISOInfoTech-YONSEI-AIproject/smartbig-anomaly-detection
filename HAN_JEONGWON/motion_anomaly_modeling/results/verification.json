@@ -1,0 +1,118 @@
+{
+  "training_runs": 17,
+  "per_run": [
+    {
+      "key": "Rule_0_17",
+      "finite_scores": true,
+      "reload_matches": true,
+      "invalid_nan_invariant": true
+    },
+    {
+      "key": "LOF_20_17",
+      "finite_scores": true,
+      "reload_matches": true,
+      "invalid_nan_invariant": true
+    },
+    {
+      "key": "LOF_50_17",
+      "finite_scores": true,
+      "reload_matches": true,
+      "invalid_nan_invariant": true
+    },
+    {
+      "key": "PCA_0.8_17",
+      "finite_scores": true,
+      "reload_matches": true,
+      "invalid_nan_invariant": true
+    },
+    {
+      "key": "PCA_0.95_17",
+      "finite_scores": true,
+      "reload_matches": true,
+      "invalid_nan_invariant": true
+    },
+    {
+      "key": "IsolationForest_128_17",
+      "finite_scores": true,
+      "reload_matches": true,
+      "invalid_nan_invariant": true
+    },
+    {
+      "key": "IsolationForest_128_42",
+      "finite_scores": true,
+      "reload_matches": true,
+      "invalid_nan_invariant": true
+    },
+    {
+      "key": "IsolationForest_128_73",
+      "finite_scores": true,
+      "reload_matches": true,
+      "invalid_nan_invariant": true
+    },
+    {
+      "key": "IsolationForest_256_17",
+      "finite_scores": true,
+      "reload_matches": true,
+      "invalid_nan_invariant": true
+    },
+    {
+      "key": "IsolationForest_256_42",
+      "finite_scores": true,
+      "reload_matches": true,
+      "invalid_nan_invariant": true
+    },
+    {
+      "key": "IsolationForest_256_73",
+      "finite_scores": true,
+      "reload_matches": true,
+      "invalid_nan_invariant": true
+    },
+    {
+      "key": "CNN1D_16_17",
+      "finite_scores": true,
+      "reload_matches": true,
+      "invalid_nan_invariant": true
+    },
+    {
+      "key": "CNN1D_16_42",
+      "finite_scores": true,
+      "reload_matches": true,
+      "invalid_nan_invariant": true
+    },
+    {
+      "key": "CNN1D_16_73",
+      "finite_scores": true,
+      "reload_matches": true,
+      "invalid_nan_invariant": true
+    },
+    {
+      "key": "PatchTST_16_17",
+      "finite_scores": true,
+      "reload_matches": true,
+      "invalid_nan_invariant": true
+    },
+    {
+      "key": "PatchTST_16_42",
+      "finite_scores": true,
+      "reload_matches": true,
+      "invalid_nan_invariant": true
+    },
+    {
+      "key": "PatchTST_16_73",
+      "finite_scores": true,
+      "reload_matches": true,
+      "invalid_nan_invariant": true
+    }
+  ],
+  "shared_evaluation_pairs": {
+    "validation": 324,
+    "test": 315,
+    "validation_primary": 285,
+    "test_primary": 285
+  },
+  "train_unmodified": true,
+  "paired_masks_equal": true,
+  "clinical_metrics": null,
+  "source_files_unchanged": true,
+  "test_used_for_selection": false
+}

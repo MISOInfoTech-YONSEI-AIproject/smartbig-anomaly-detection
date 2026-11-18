@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "tests": 6,
+  "runner": "python -m unittest discover -s outputs/motion_anomaly_modeling -p test_modeling.py -v",
+  "contracts": [
+    "invalid value canonicalization",
+    "quality rejection",
+    "heldout input leak",
+    "statistical invalid invariance",
+    "AP and threshold fixture",
+    "deterministic neural scores"
+  ]
+}

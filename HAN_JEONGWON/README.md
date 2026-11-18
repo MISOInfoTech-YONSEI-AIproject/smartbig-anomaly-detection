@@ -1,5 +1,14 @@
 # 한정원 — 시계열 데이터 전처리 및 생체신호 관련 신호처리
 
+## 새로 추가한 모델링
+
+[**공통 전처리 기반 움직임 이상 패턴 모델링 · 코드·비교 결과·그래프**](motion_anomaly_modeling/README.md)
+
+주연님의 공통 전처리 배열과 공유 평가 쌍을 사용해 규칙·LOF·Isolation Forest·PCA·1D CNN·Hugging Face PatchTST를 17회 비교했습니다. 검증 AP 기준 후보는 LOF(이웃 20개)입니다. 실제 임상 위험 성능이 아닌 통제된 움직임 변형의 구분 결과이며, 아래의 기존 개인 전처리 결과와 입력 기준을 구분했습니다.
+
+---
+
+
 기업에서 제공한 원본 센서·장비 데이터 5개를 대상으로 **원본 구조 파악 → 형식·결측·중복·충돌 정제 → 환자·시간 정렬 → 생체신호 관련 시계열 신호처리 → 전후 결과와 처리 검증**을 수행했습니다.
 
 이번 페이지는 전처리와 신호처리까지의 과정을 순서대로 설명합니다. 심박·호흡 관련 자료라는 설명을 바탕으로 공통 시계열 처리를 수행했으며, 게이트웨이 채널별 심박·호흡 대응과 단위는 기업 확인 전까지 확정하지 않았습니다.
@@ -179,6 +188,7 @@ python -m unittest discover -s biosignal_processing -p test_signals.py -v
 | 신호처리 코드·설정 | [처리 코드](biosignal_processing/process_signals.py), [설정](biosignal_processing/config.json) |
 | 정제 단계의 그래프 수치 | [chart_data.json](visualization/chart_data.json) |
 | 공유 파일 체크섬 | [code_manifest.json](code_manifest.json) |
+
 
 
 

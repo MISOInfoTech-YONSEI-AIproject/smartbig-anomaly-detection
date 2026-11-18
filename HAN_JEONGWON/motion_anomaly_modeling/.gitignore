@@ -1,0 +1,8 @@
+LOCAL_ONLY/
+data/
+*.npz
+*.npy
+*.joblib
+__pycache__/
+.venv/
+*.pt

@@ -1,0 +1,115 @@
+{
+  "status": "PASS",
+  "evaluation_metadata_and_scaler": {
+    "validation_metadata.csv": {
+      "sha256": "a624bbe1f2936d5505c395acd25cfd4c7cf500ed7b12e7f89008324f30832874",
+      "git_blob_sha": "14a334172cc1c46bafcd90cde1be44d5d38ba29e",
+      "bytes": 132341
+    },
+    "test_metadata.csv": {
+      "sha256": "ebd96d4ce146d69f87ca371a75c77b409543a3e0dbccc9488901e152629ff84f",
+      "git_blob_sha": "9891a615adc1e6b027abe53cdfd6628f8af26ba7",
+      "bytes": 120919
+    },
+    "normalization_parameters.csv": {
+      "sha256": "03ec87df4db1207e4310d5d6382940d5d355dd4c5ca169af3d2be514110266a7",
+      "git_blob_sha": "0d0963e32d1e45cc25fd3f245334c51254c4795d",
+      "bytes": 1159
+    }
+  },
+  "paired_counts": {
+    "validation": 324,
+    "validation_primary": 285,
+    "test": 315,
+    "test_primary": 285
+  },
+  "transformed_types": {
+    "validation": {
+      "isolated_spike": 144,
+      "level_shift": 141,
+      "variability_increase": 39
+    },
+    "test": {
+      "isolated_spike": 146,
+      "level_shift": 139,
+      "variability_increase": 30
+    }
+  },
+  "primary_positive_fraction": 0.5,
+  "checks": [
+    {
+      "split": "validation",
+      "model": "LOF",
+      "metrics_recomputed": true,
+      "reloaded_inference_matches": true
+    },
+    {
+      "split": "test",
+      "model": "LOF",
+      "metrics_recomputed": true,
+      "reloaded_inference_matches": true
+    },
+    {
+      "split": "validation",
+      "model": "PCA",
+      "metrics_recomputed": true,
+      "reloaded_inference_matches": true
+    },
+    {
+      "split": "test",
+      "model": "PCA",
+      "metrics_recomputed": true,
+      "reloaded_inference_matches": true
+    },
+    {
+      "split": "validation",
+      "model": "CNN1D",
+      "metrics_recomputed": true,
+      "reloaded_inference_matches": true
+    },
+    {
+      "split": "test",
+      "model": "CNN1D",
+      "metrics_recomputed": true,
+      "reloaded_inference_matches": true
+    },
+    {
+      "split": "validation",
+      "model": "PatchTST",
+      "metrics_recomputed": true,
+      "reloaded_inference_matches": true
+    },
+    {
+      "split": "test",
+      "model": "PatchTST",
+      "metrics_recomputed": true,
+      "reloaded_inference_matches": true
+    },
+    {
+      "split": "validation",
+      "model": "IsolationForest",
+      "metrics_recomputed": true,
+      "reloaded_inference_matches": true
+    },
+    {
+      "split": "test",
+      "model": "IsolationForest",
+      "metrics_recomputed": true,
+      "reloaded_inference_matches": true
+    },
+    {
+      "split": "validation",
+      "model": "Rule",
+      "metrics_recomputed": true,
+      "reloaded_inference_matches": true
+    },
+    {
+      "split": "test",
+      "model": "Rule",
+      "metrics_recomputed": true,
+      "reloaded_inference_matches": true
+    }
+  ],
+  "selection_matches_validation_ranking": true,
+  "clinical_metrics": null
+}

@@ -1,0 +1,79 @@
+{
+  "source_commit": "0b70dc8576543dd391081ec6f0f3cd1b144387b2",
+  "task": "shared controlled motion transformation detection",
+  "common_preprocessing_unchanged": true,
+  "input": "motion_index + validity mask only; 13-channel source retained unchanged",
+  "train_windows": 4106,
+  "validation_windows": 865,
+  "train_confirmed_normal": false,
+  "clinical_labels_used": false,
+  "clinical_metrics": null,
+  "feature_names": [
+    "mean",
+    "std",
+    "median",
+    "max",
+    "iqr",
+    "mean_absolute_step",
+    "max_absolute_step",
+    "zero_fraction"
+  ],
+  "neural_seeds": [
+    17,
+    42,
+    73
+  ],
+  "epochs": 15,
+  "patience": 3,
+  "neural_epoch_selection": "unmodified validation masked reconstruction MSE",
+  "model_selection": "mean validation primary AP, deterministic tie by model/parameter",
+  "threshold": "minimize max(reference alert rate, transformed miss rate); tie lower miss then larger threshold",
+  "primary_types": [
+    "isolated_spike",
+    "level_shift"
+  ],
+  "auxiliary_type": "variability_increase",
+  "test_scope": "development holdout; source test has prior forecasting use",
+  "inference": "completed 30-step window, not pointwise causal streaming",
+  "evaluation_seed": 17,
+  "inputs": {
+    "train_arrays.npz": {
+      "sha256": "24de9ff01b55611b6d368981a1c45a7052b498f577276d11d843fb52130b06c3",
+      "git_blob_sha": "135925dfd742f0669103ed65d5472fecbc0db60f",
+      "bytes": 2746624
+    },
+    "validation_arrays.npz": {
+      "sha256": "1fcaac35c159fe4b1ec13ce37b3e92a79a4d6b07a438283280bb65fcca93ed54",
+      "git_blob_sha": "53339f244523f9c448d083d1d8bb6a42a1ad27b9",
+      "bytes": 583151
+    },
+    "test_arrays.npz": {
+      "sha256": "f3325471974d7bc9be3f052858617f7cc341cf67c867fd1c023acd75f2b644f9",
+      "git_blob_sha": "6555d6a03256c3ebb870c08fc3a39298a6ee192a",
+      "bytes": 590719
+    }
+  },
+  "evaluation_inputs": {
+    "validation_evaluation.npz": {
+      "sha256": "1e032781e91f5bd447b0041ff6f8f77aedd0f84ec60e7580b334b8abc2c7900e",
+      "git_blob_sha": "10800cb83e04033049a1645f54123e5d06a0cf25",
+      "bytes": 297605
+    },
+    "test_evaluation.npz": {
+      "sha256": "6a15f9a3c5b4528d46de299c09dbca62ff6ac3d622c68ecc92da9399773856f3",
+      "git_blob_sha": "e2ca6b4f24681a70bd7d0499bb122e0e6b97e09f",
+      "bytes": 287870
+    }
+  },
+  "versions": {
+    "python": "3.12.14",
+    "torch": "2.9.0+cpu",
+    "sklearn": "1.7.2",
+    "transformers": "4.57.3",
+    "numpy": "2.3.5"
+  },
+  "source_code_sha256": {
+    "modeling.py": "f09de1fb7428a6574a19d079217f5f099aabb2a435b2266be0407b8c0e166e2a",
+    "run_experiment.py": "89c2fd2e61b4e53bee802002681c13ca973d1d08a0b7f03c466e4dfbf2ee5ecb"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "model": "LOF",
+  "parameter": 20.0,
+  "seed": 17,
+  "selection_split": "validation",
+  "selection_uses_test": false,
+  "validation_ap_mean": 0.6376598158197057,
+  "frozen_at_utc": "2026-11-18T06:42:52.968045+00:00",
+  "clinical_metrics": null,
+  "key": "LOF_20_17"
+}

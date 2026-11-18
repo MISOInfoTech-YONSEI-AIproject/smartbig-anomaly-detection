@@ -1,0 +1,6 @@
+{
+  "precision": null,
+  "recall": null,
+  "f1": null,
+  "reason": "No confirmed clinical labels; reported metrics concern controlled transformations only"
+}
