@@ -1,0 +1,22 @@
+{
+  "model": "LOF",
+  "neighbors": 50,
+  "threshold": 1.1005293656307567,
+  "test_patients": 150,
+  "patient_device_groups": 148,
+  "reference_windows": 877,
+  "injected_windows": 877,
+  "seed": 20261114,
+  "iterations": 1000,
+  "synthetic_seed": 111003,
+  "method": "cluster percentile bootstrap, 2.5th and 97.5th percentiles",
+  "same_group_draw_for_all_models": true,
+  "reference_injected_pairs_preserved": true,
+  "point_estimates_match_saved_results": true,
+  "clinical_performance_evaluated": false,
+  "source_zip_sha256": "7d26479f0746ee59e541fe1886151d20f8ca37a73cceeedd2ba414f2f7888855",
+  "preprocessing_csv_sha256": "715fb77833ca8755855dd82d9d510eeba94f060710a3b7313d72526abbcef72e",
+  "lof_scores_sha256": "a1bbb4aae2d502a057a29c6b1f06d8794bc76fd232f59e4efece151f32a5c4a1",
+  "pca_scores_sha256": "2d911d7e80f361d2c10b6730e8d649726fb295cb5a6e79ff3661046bf3abbc18",
+  "script_sha256": "b2762a8f6439c382c98dfc682788823f75c561bd59fc3a60e721d82e88f3331e"
+}
