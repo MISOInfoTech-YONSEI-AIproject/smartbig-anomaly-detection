@@ -13,7 +13,9 @@ HERE = Path(__file__).resolve().parent
 MODEL = HERE.parent
 ROOT = MODEL.parents[1]
 OUT = HERE / "results"
-FINAL = HERE / "models/final_lof.joblib"
+RELEASE = MODEL / "final_model"
+FINAL = RELEASE / "final_lof.joblib"
+TEAM_RESULTS = RELEASE / "evaluation"
 sys.path.insert(0, str(MODEL / "lof_refinement/src"))
 from refinement_core import Detector, policies, evaluation
 from core import Dataset
@@ -45,7 +47,7 @@ def calibrate(previous):
     }
     for name, value in previous["thresholds"].items():
         np.testing.assert_allclose(cutoffs["previous"][name], value, atol=1e-12, rtol=0)
-    (OUT / "team_thresholds.json").write_text(json.dumps(cutoffs, indent=2) + "\n")
+    (TEAM_RESULTS / "team_thresholds.json").write_text(json.dumps(cutoffs, indent=2) + "\n")
     FINAL.parent.mkdir(exist_ok=True)
     joblib.dump(
         dict(
@@ -115,12 +117,12 @@ def main():
     if args.verify_only:
         pd.testing.assert_frame_equal(
             table,
-            pd.read_csv(OUT / "team_test.csv", float_precision="round_trip"),
+            pd.read_csv(TEAM_RESULTS / "team_test.csv", float_precision="round_trip"),
             rtol=0,
             atol=1e-12,
         )
     else:
-        table.to_csv(OUT / "team_test.csv", index=False)
+        table.to_csv(TEAM_RESULTS / "team_test.csv", index=False)
     print(
         table.query('type=="primary"')[
             ["model", "policy", "precision", "recall", "f1", "tp", "fp", "fn"]

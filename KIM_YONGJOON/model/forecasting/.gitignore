@@ -1,0 +1,7 @@
+results/data/
+results/predictions/
+results/models/chronos-2-small/
+results/models/patchtsmixer_seed*/
+results/models/patchtst_seed7/
+results/models/patchtst_seed37/
+results/models/ridge.npz
