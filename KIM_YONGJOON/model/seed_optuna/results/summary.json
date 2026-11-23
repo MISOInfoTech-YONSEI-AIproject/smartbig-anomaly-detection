@@ -1,0 +1,39 @@
+{
+  "seed_max_score_difference": 0,
+  "base_search": 0.20536834839357432,
+  "best_search": 0.21940888554216867,
+  "unique_settings": 30,
+  "exhaustive_settings": 52,
+  "best_was_sampled_by_optuna": true,
+  "seeds_best": [
+    {
+      "seed": 7,
+      "trial": 6,
+      "k": 40,
+      "metric": "manhattan",
+      "objective": 0.2163968373493976
+    },
+    {
+      "seed": 17,
+      "trial": 12,
+      "k": 45,
+      "metric": "manhattan",
+      "objective": 0.21940888554216867
+    },
+    {
+      "seed": 37,
+      "trial": 14,
+      "k": 45,
+      "metric": "manhattan",
+      "objective": 0.21940888554216867
+    }
+  ],
+  "confirmation_gain": 0.02244971264367816,
+  "confirmation_ci95": [
+    0.010245901639344262,
+    0.03756906194750441
+  ],
+  "bootstrap_valid": 2000,
+  "promotion": true,
+  "test_scored": false
+}

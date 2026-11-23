@@ -1,0 +1,38 @@
+{
+  "seeds": [
+    7,
+    17,
+    37
+  ],
+  "split": [
+    {
+      "side": "search",
+      "groups": 89,
+      "original_windows": 528,
+      "pairs": 179,
+      "spike_pairs": 96
+    },
+    {
+      "side": "check",
+      "groups": 59,
+      "original_windows": 337,
+      "pairs": 106,
+      "spike_pairs": 48
+    }
+  ],
+  "train_windows": 4106,
+  "baseline": [
+    75,
+    "manhattan"
+  ],
+  "trials_per_seed": 16,
+  "k": "25 to 150 by 5",
+  "metrics": [
+    "euclidean",
+    "manhattan"
+  ],
+  "test_scored": false,
+  "objective": "mean of two type recalls across four alarm budgets",
+  "augmentation_rule": "accept only if each training seed beats both clean and matched duplicates on search; fixed seed 7 for confirmation",
+  "confirmation_rule": "promote only if paired group bootstrap lower 95% bound for recall gain exceeds zero"
+}

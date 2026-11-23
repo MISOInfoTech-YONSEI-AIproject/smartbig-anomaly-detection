@@ -1,0 +1,2 @@
+-r ../feature_comparison/requirements.txt
+optuna==4.9.0
