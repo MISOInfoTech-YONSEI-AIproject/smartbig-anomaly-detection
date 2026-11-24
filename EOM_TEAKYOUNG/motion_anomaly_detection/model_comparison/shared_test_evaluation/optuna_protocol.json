@@ -1,0 +1,37 @@
+{
+  "objective": "Validation tune average precision, higher is better",
+  "features": [
+    "mean",
+    "std",
+    "max",
+    "iqr",
+    "adjacent_abs_mean",
+    "adjacent_abs_max"
+  ],
+  "neighbors_range": [
+    10,
+    200
+  ],
+  "distances": [
+    "euclidean",
+    "manhattan"
+  ],
+  "study_seeds": [
+    20261123,
+    20261124,
+    20261125
+  ],
+  "trials_per_seed": 50,
+  "group_partition_seed": 20261123,
+  "tune_groups": 80,
+  "calibration_groups": 53,
+  "tune_samples": 362,
+  "calibration_samples": 208,
+  "train_windows": 4106,
+  "model_training": "original Train only, original fitted feature transform",
+  "threshold": "calibration minimax reference alarm and injection miss rates",
+  "test_status": "previously evaluated shared Test; exploratory development comparison",
+  "source_zip_sha256": "7d26479f0746ee59e541fe1886151d20f8ca37a73cceeedd2ba414f2f7888855",
+  "validation_npz_sha256": "1e032781e91f5bd447b0041ff6f8f77aedd0f84ec60e7580b334b8abc2c7900e",
+  "original_model_sha256": "3bf11f7c81f79cbe8d3faa1ebbcd1c066a8e4da07d8eed9f72ed82ab633a7ba1"
+}

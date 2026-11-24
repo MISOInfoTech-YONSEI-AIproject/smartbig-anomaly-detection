@@ -1,0 +1,14 @@
+{
+  "groups": 133,
+  "resamples": 1000,
+  "selected_feature_set": "core8",
+  "ap_difference_ci95": [
+    0.011076930924375287,
+    0.05418724100088715
+  ],
+  "f1_difference_ci95": [
+    0.07681188322483401,
+    0.15192962494123774
+  ],
+  "limitations": "Previously inspected Test; model/feature selection uncertainty excluded; F1 includes threshold policy change."
+}

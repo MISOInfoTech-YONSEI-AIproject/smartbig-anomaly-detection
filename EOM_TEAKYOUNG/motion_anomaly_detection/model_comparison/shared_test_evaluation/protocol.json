@@ -1,0 +1,29 @@
+{
+  "report_date": "2026-11-24",
+  "experiment_date": "2026-11-23",
+  "dataset": "shared_test_dataset",
+  "dataset_sha256": "6a15f9a3c5b4528d46de299c09dbca62ff6ac3d622c68ecc92da9399773856f3",
+  "metadata_sha256": "212d7aab08cf9e03aefe91f37218b6f51240282d30afb0273a88eeddd36448f7",
+  "role": "primary",
+  "n": 570,
+  "reference": 285,
+  "injected": 285,
+  "labels": {
+    "0": "unmodified reference",
+    "1": "artificial motion transformation"
+  },
+  "official_frozen_baseline": "baseline_original",
+  "exploratory_improved": "core8_balanced",
+  "baseline_model_sha256": "3bf11f7c81f79cbe8d3faa1ebbcd1c066a8e4da07d8eed9f72ed82ab633a7ba1",
+  "improved_model_sha256": "7e980cc7b6b653fd5fb40f068eeee313fb1bf00f4a5a79087511c8b7dc3fc7f1",
+  "score": "negative score_samples, alarm when score >= threshold",
+  "baseline_threshold": 1.1005293656307567,
+  "improved_threshold": 1.0482264339523795,
+  "model_files_included": false,
+  "patient_rows_included": false,
+  "fitting": "original Train 4106 windows only; imputer and RobustScaler fit on Train only",
+  "selection": "Validation tune 362 rows/80 groups; calibration 208 rows/53 groups",
+  "test_used_for_fit_or_threshold_selection": false,
+  "test_previously_inspected": true,
+  "clinical_performance_evaluated": false
+}

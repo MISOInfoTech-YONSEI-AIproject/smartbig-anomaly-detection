@@ -1,0 +1,62 @@
+{
+  "primary_count_and_metrics_recomputed": true,
+  "baseline": {
+    "model": "LOF",
+    "neighbors": 50,
+    "features": [
+      "mean",
+      "std",
+      "max",
+      "iqr",
+      "adjacent_abs_mean",
+      "adjacent_abs_max"
+    ],
+    "threshold": 1.1005293656307567,
+    "threshold_source": "original Validation paired synthetic benchmark, minimax reference alarm / injected miss rate",
+    "seed": 20261110,
+    "trained_windows": 4106,
+    "evaluation_samples": 570,
+    "trained_on_shared_test": false,
+    "model_retrained": false,
+    "threshold_reselected": false,
+    "shared_npz_sha256": "6a15f9a3c5b4528d46de299c09dbca62ff6ac3d622c68ecc92da9399773856f3",
+    "model_sha256": "3bf11f7c81f79cbe8d3faa1ebbcd1c066a8e4da07d8eed9f72ed82ab633a7ba1",
+    "metadata_sha256": "212d7aab08cf9e03aefe91f37218b6f51240282d30afb0273a88eeddd36448f7",
+    "shared_rows_aligned": true,
+    "pairs_and_masks_match": true,
+    "no_train_validation_window_overlap": true,
+    "observation_mask_invariance": true,
+    "feature_adapter_matches_original": true,
+    "original_saved_scores_reproduced": true,
+    "shared_primary_groups": 133,
+    "clinical_performance_evaluated": false,
+    "original_shared_masks_match": true,
+    "original_shared_max_motion_difference": 4.851732859911806e-08,
+    "original_shared_max_score_difference": 1.1899632812450989e-07,
+    "original_shared_alarm_count_reproduced": 78,
+    "independent_confusion_matrix_verified": [
+      [
+        207,
+        78
+      ],
+      [
+        180,
+        105
+      ]
+    ]
+  },
+  "feature_experiment": {
+    "point_baseline_matches_previous": true,
+    "no_train_validation_test_overlap": true,
+    "tune_calibration_groups_disjoint": true,
+    "feature_mask_invariance": true,
+    "original_extra_features_match": true,
+    "source_hash_unchanged": true,
+    "train_augmentations": 0,
+    "total_trials": 180,
+    "unique_configurations": 149,
+    "model_selected_before_test": true,
+    "test_samples": 570,
+    "original_model_unchanged": true
+  }
+}

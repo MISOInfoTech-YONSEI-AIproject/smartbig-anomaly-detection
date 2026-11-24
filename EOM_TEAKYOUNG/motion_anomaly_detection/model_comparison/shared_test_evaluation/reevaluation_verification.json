@@ -1,0 +1,9 @@
+{
+  "baseline": true,
+  "improved": true,
+  "primary_and_type_metrics_match": true,
+  "model_fit_calls": 0,
+  "threshold_reselection_calls": 0,
+  "dataset_hash_matches": true,
+  "mask_placeholder_invariance": true
+}

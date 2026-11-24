@@ -1,0 +1,129 @@
+{
+  "feature_names": [
+    "mean",
+    "std",
+    "max",
+    "iqr",
+    "adjacent_abs_mean",
+    "adjacent_abs_max",
+    "local_peak",
+    "half_level",
+    "max_split_mean",
+    "max_split_median",
+    "peak_relative_median_step",
+    "peak_relative_q90_step",
+    "jump_relative_median_step",
+    "level_relative_iqr",
+    "peak_excess_above_q90",
+    "max_paired_reversal"
+  ],
+  "feature_sets": {
+    "core6": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "core_peak": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "core_level": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+    ],
+    "core8": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "acute6": [
+      4,
+      5,
+      6,
+      10,
+      14,
+      15
+    ],
+    "level6": [
+      0,
+      1,
+      3,
+      7,
+      8,
+      13
+    ],
+    "relative6": [
+      4,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "full16": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "search": "Optuna TPE",
+  "seeds": [
+    20261123,
+    20261124,
+    20261125
+  ],
+  "trials_per_seed": 60,
+  "n_neighbors_range": [
+    10,
+    200
+  ],
+  "distances": [
+    "euclidean",
+    "manhattan"
+  ],
+  "objective": "AP on tune groups",
+  "tune_groups": 80,
+  "calibration_groups": 53,
+  "tune_samples": 362,
+  "calibration_samples": 208,
+  "thresholds": "minimax and supplementary 5%,10%,20% reference caps on calibration groups only",
+  "group_partition_seed": 20261123,
+  "train": "original Train 4106 windows only",
+  "augmentation": false,
+  "test_status": "previously evaluated shared Test; exploratory comparison",
+  "source_zip_sha256": "7d26479f0746ee59e541fe1886151d20f8ca37a73cceeedd2ba414f2f7888855",
+  "original_model_sha256": "3bf11f7c81f79cbe8d3faa1ebbcd1c066a8e4da07d8eed9f72ed82ab633a7ba1",
+  "validation_npz_sha256": "1e032781e91f5bd447b0041ff6f8f77aedd0f84ec60e7580b334b8abc2c7900e",
+  "clinical_risk_evaluated": false
+}

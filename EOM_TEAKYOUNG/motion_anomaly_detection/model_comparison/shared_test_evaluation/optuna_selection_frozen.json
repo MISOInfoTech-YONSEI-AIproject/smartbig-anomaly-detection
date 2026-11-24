@@ -1,0 +1,37 @@
+{
+  "chosen": {
+    "study_seed": 20261124,
+    "trial_number": 32,
+    "tune_ap": 0.6506358932103512,
+    "n_neighbors": 41,
+    "metric": "manhattan"
+  },
+  "seed_results": [
+    {
+      "study_seed": 20261123,
+      "trial_number": 44,
+      "tune_ap": 0.6505945198956269,
+      "n_neighbors": 43,
+      "metric": "manhattan"
+    },
+    {
+      "study_seed": 20261124,
+      "trial_number": 32,
+      "tune_ap": 0.6506358932103512,
+      "n_neighbors": 41,
+      "metric": "manhattan"
+    },
+    {
+      "study_seed": 20261125,
+      "trial_number": 24,
+      "tune_ap": 0.6506358932103512,
+      "n_neighbors": 41,
+      "metric": "manhattan"
+    }
+  ],
+  "threshold": 1.0518601696259522,
+  "baseline_recalibrated_threshold": 1.0521448941338805,
+  "baseline_original_threshold": 1.1005293656307567,
+  "frozen_before_loading_test": true,
+  "selection_uses_test": false
+}
