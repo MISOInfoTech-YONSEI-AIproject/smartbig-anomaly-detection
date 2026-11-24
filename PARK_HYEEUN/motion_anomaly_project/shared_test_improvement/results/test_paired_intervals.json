@@ -1,0 +1,20 @@
+{
+  "groups": 133,
+  "repeats": 2000,
+  "seed": 20261124,
+  "interval": "paired group bootstrap percentile 95%; conditional on fixed models and thresholds",
+  "metrics": {
+    "ap_difference": {
+      "lower": 0.03806475070045476,
+      "upper": 0.08788624930994773
+    },
+    "f1_difference": {
+      "lower": 0.1126977255858823,
+      "upper": 0.23719635483665363
+    },
+    "recall_difference": {
+      "lower": 0.08243727598566308,
+      "upper": 0.17793830205974337
+    }
+  }
+}

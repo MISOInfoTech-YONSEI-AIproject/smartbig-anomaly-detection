@@ -1,0 +1,40 @@
+{
+  "array_shape": [
+    630,
+    30,
+    4
+  ],
+  "primary_samples": 570,
+  "primary_original": 285,
+  "primary_transformed": 285,
+  "primary_groups": 133,
+  "sample_pair_label_order_checked": true,
+  "train_test_rows_disjoint": true,
+  "validation_test_groups_disjoint": true,
+  "all_test_quality_gates_pass": true,
+  "context_matches_strictly_prior_source": true,
+  "round_trip": [
+    {
+      "model": "historical",
+      "round_trip_exact": true,
+      "sha256": "d3015db659edd113c5ac22e12bef226c1de3cce3e8b3174088f7840fa8970e82"
+    },
+    {
+      "model": "baseline_calibrated",
+      "round_trip_exact": true,
+      "sha256": "1f29c3e8f0eafe74cb196af00a1b2f9ddac40e4b552cdc047bad4a1cfcb4dee7"
+    },
+    {
+      "model": "improved",
+      "round_trip_exact": true,
+      "sha256": "c58d8471d2ecdeb70688257500b4e2c01a3b1eeda8685d89feb09ede683d6b37"
+    }
+  ],
+  "seed_deterministic_max_difference": 0.0,
+  "test_sha256": "6a15f9a3c5b4528d46de299c09dbca62ff6ac3d622c68ecc92da9399773856f3",
+  "unit_tests": {
+    "passed": 8,
+    "failed": 0
+  },
+  "saved_model_aggregate_reapplication_rows": 44
+}

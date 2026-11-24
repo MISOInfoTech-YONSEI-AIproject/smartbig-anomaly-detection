@@ -1,0 +1,4 @@
+seed_label,max_score_difference,explanation
+7,0.0,LOF has no random_state; identical input order/config
+17,0.0,LOF has no random_state; identical input order/config
+37,0.0,LOF has no random_state; identical input order/config

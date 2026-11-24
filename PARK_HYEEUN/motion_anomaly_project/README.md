@@ -85,3 +85,7 @@ python -m unittest discover -s tests -v
 ## 발표 자료
 
 [PowerPoint·PDF·발표 대본 다운로드](presentation/README.md) — 본 발표 13장(약 9분)과 부록 3장.
+
+## 2026-11-24 공통 Test 개선 실험
+
+[공통 Test 평가·Optuna·SEED·증강·신뢰구간 결과](shared_test_improvement/README.md) — 18개 특징 LOF 개선 후보, 모델 스냅샷과 SmartBIG 로컬 추론 어댑터 포함.

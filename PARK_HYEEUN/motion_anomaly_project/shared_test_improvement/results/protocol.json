@@ -1,0 +1,179 @@
+{
+  "source_commit": "be069753bd658ab2f7efee353485b2135b87006b",
+  "uploaded_test_sha256": "6a15f9a3c5b4528d46de299c09dbca62ff6ac3d622c68ecc92da9399773856f3",
+  "uploaded_metadata_sha256": "212d7aab08cf9e03aefe91f37218b6f51240282d30afb0273a88eeddd36448f7",
+  "source_csv_sha256": "b9c633aba1b682911dd717048e23b20579045beae223e9cf16ca59f784ca35b4",
+  "task": "controlled motion perturbation detection, not clinical risk",
+  "selection_metric": "mean AP for isolated_spike and level_shift on search Validation",
+  "primary_policy": "alarm_05: conservative 5% unmodified calibration-Validation alarm cap",
+  "test_used_for_tuning": false,
+  "test_reuse_caveat": "Original Test patients/windows were inspected in previous work; teammate published results also exist. Not a wholly unseen clinical final test.",
+  "group_split_seed": 20261124,
+  "split": {
+    "search": {
+      "samples": 348,
+      "pairs": 174,
+      "groups": 79,
+      "types": {
+        "level_shift": 178,
+        "isolated_spike": 170
+      }
+    },
+    "confirmation": {
+      "samples": 112,
+      "pairs": 56,
+      "groups": 27,
+      "types": {
+        "isolated_spike": 56,
+        "level_shift": 56
+      }
+    },
+    "calibration": {
+      "samples": 110,
+      "pairs": 55,
+      "groups": 27,
+      "types": {
+        "isolated_spike": 62,
+        "level_shift": 48
+      }
+    }
+  },
+  "constants": {
+    "low": 0.0281,
+    "high": 0.4307,
+    "center": 0.18435201379066476,
+    "scale": 0.1884724688976248
+  },
+  "feature_sets": {
+    "legacy65": [
+      "motion_mean",
+      "motion_std",
+      "motion_min",
+      "motion_max",
+      "motion_median",
+      "motion_q10",
+      "motion_q25",
+      "motion_q75",
+      "motion_q90",
+      "motion_iqr",
+      "motion_range",
+      "motion_rms",
+      "motion_mean_abs",
+      "motion_sum",
+      "motion_energy",
+      "motion_skew",
+      "motion_kurtosis",
+      "delta_mean",
+      "delta_std",
+      "delta_min",
+      "delta_max",
+      "delta_median",
+      "delta_q10",
+      "delta_q25",
+      "delta_q75",
+      "delta_q90",
+      "delta_iqr",
+      "delta_range",
+      "delta_rms",
+      "delta_mean_abs",
+      "delta_sum",
+      "delta_energy",
+      "delta_skew",
+      "delta_kurtosis",
+      "accel_mean",
+      "accel_std",
+      "accel_min",
+      "accel_max",
+      "accel_median",
+      "accel_q10",
+      "accel_q25",
+      "accel_q75",
+      "accel_q90",
+      "accel_iqr",
+      "accel_range",
+      "accel_rms",
+      "accel_mean_abs",
+      "accel_sum",
+      "accel_energy",
+      "accel_skew",
+      "accel_kurtosis",
+      "zero_fraction",
+      "zero_max_run",
+      "low_fraction",
+      "low_max_run",
+      "high_fraction",
+      "high_max_run",
+      "increase_fraction",
+      "decrease_fraction",
+      "low_transition_count",
+      "high_transition_count",
+      "high_peak_count",
+      "high_peak_mean",
+      "trend_slope",
+      "last_first_mean_difference"
+    ],
+    "event14": [
+      "motion_mean",
+      "motion_std",
+      "motion_max",
+      "motion_iqr",
+      "motion_q90",
+      "zero_fraction",
+      "delta_abs_mean",
+      "delta_abs_max",
+      "local_deviation_max",
+      "half_median_change",
+      "max_split_mean_change",
+      "curvature_abs_mean",
+      "top3_mean",
+      "half_std_change"
+    ],
+    "context18": [
+      "motion_mean",
+      "motion_std",
+      "motion_max",
+      "motion_iqr",
+      "motion_q90",
+      "zero_fraction",
+      "delta_abs_mean",
+      "delta_abs_max",
+      "local_deviation_max",
+      "half_median_change",
+      "max_split_mean_change",
+      "curvature_abs_mean",
+      "top3_mean",
+      "half_std_change",
+      "relative_mean",
+      "relative_max",
+      "relative_q90",
+      "relative_std"
+    ]
+  },
+  "augmentation": "5% original Train windows copied; hide one observed time point while preserving >=24 and longest missing <=2; duplicate control; original Train preprocessing frozen; when no eligible point exists, keep the copied mask unchanged and report its count.",
+  "dependencies": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "sklearn": "1.8.0",
+    "optuna": "4.9.0"
+  },
+  "data_manifest": [
+    {
+      "path": "KIM_JUYEON/anomaly_detection/results/model_input_preparation/latest/train_arrays.npz",
+      "sha256": "24de9ff01b55611b6d368981a1c45a7052b498f577276d11d843fb52130b06c3"
+    },
+    {
+      "path": "KIM_JUYEON/anomaly_detection/results/evaluation_dataset/latest/validation_evaluation.npz",
+      "sha256": "1e032781e91f5bd447b0041ff6f8f77aedd0f84ec60e7580b334b8abc2c7900e"
+    },
+    {
+      "path": "KIM_JUYEON/anomaly_detection/results/evaluation_dataset/latest/validation_metadata.csv",
+      "sha256": "a624bbe1f2936d5505c395acd25cfd4c7cf500ed7b12e7f89008324f30832874"
+    }
+  ],
+  "baseline_reproduction": {
+    "artifact_status": "previous model was not saved; reconstruct identical Train/configuration",
+    "prior_threshold": 1.282721880281088,
+    "max_training_feature_difference": 3.552713678800501e-15
+  }
+}

@@ -1,0 +1,11 @@
+model,policy,subset,original_count,transformed_count,original_alerts,transformed_detections,original_alarm_fraction,recall
+baseline_calibrated,alarm_05,observed_24_26,64,64,7,14,0.109375,0.21875
+baseline_calibrated,alarm_05,observed_27_28,150,150,3,11,0.02,0.07333333333333333
+baseline_calibrated,alarm_05,observed_29_30,71,71,1,3,0.014084507042253521,0.04225352112676056
+baseline_calibrated,alarm_05,history_ready,237,237,11,27,0.046413502109704644,0.11392405063291139
+baseline_calibrated,alarm_05,history_unavailable,48,48,0,1,0.0,0.020833333333333332
+improved,alarm_05,observed_24_26,64,64,7,22,0.109375,0.34375
+improved,alarm_05,observed_27_28,150,150,9,33,0.06,0.22
+improved,alarm_05,observed_29_30,71,71,7,10,0.09859154929577464,0.14084507042253522
+improved,alarm_05,history_ready,237,237,21,61,0.08860759493670886,0.25738396624472576
+improved,alarm_05,history_unavailable,48,48,2,4,0.041666666666666664,0.08333333333333333

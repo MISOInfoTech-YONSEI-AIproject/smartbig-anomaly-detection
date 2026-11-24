@@ -1,0 +1,63 @@
+{
+  "candidate": {
+    "features": "context18",
+    "metric": "manhattan",
+    "neighbors": 35,
+    "scaler": "robust"
+  },
+  "search_macro_ap": 0.6682628716843353,
+  "seed_runs": [
+    {
+      "seed": 7,
+      "search_macro_ap": 0.6682628716843353,
+      "features": "context18",
+      "neighbors": 35,
+      "metric": "manhattan",
+      "scaler": "robust"
+    },
+    {
+      "seed": 17,
+      "search_macro_ap": 0.6641875098858516,
+      "features": "context18",
+      "neighbors": 50,
+      "metric": "manhattan",
+      "scaler": "standard"
+    },
+    {
+      "seed": 37,
+      "search_macro_ap": 0.666260155073277,
+      "features": "context18",
+      "neighbors": 35,
+      "metric": "manhattan",
+      "scaler": "standard"
+    }
+  ],
+  "confirmation_macro_ap_baseline": 0.6196158621578658,
+  "confirmation_macro_ap_candidate": 0.6860761328981232,
+  "accepted": true,
+  "augmentation_selected": "none",
+  "augmentation_adoption_rule": "all 3 masking seeds exceed no-augmentation AP by >0.005 and beat same-seed duplicate",
+  "final_config": {
+    "features": "context18",
+    "metric": "manhattan",
+    "neighbors": 35,
+    "scaler": "robust"
+  },
+  "baseline_thresholds": {
+    "alarm_01": 1.9308909022004872,
+    "alarm_05": 1.3074363350328582,
+    "alarm_10": 1.1767044278242642,
+    "alarm_20": 1.1475248530811095,
+    "balanced": 1.0651047374240212
+  },
+  "final_thresholds": {
+    "alarm_01": 1.2239900194044973,
+    "alarm_05": 1.189836955594285,
+    "alarm_10": 1.1593192472784755,
+    "alarm_20": 1.109611799491703,
+    "balanced": 1.0662661994565585
+  },
+  "legacy_threshold": 1.282721880281088,
+  "feature_count": 18,
+  "freeze_before_test": true
+}
