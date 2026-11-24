@@ -183,13 +183,3 @@ python PARK_HYEEUN/motion_anomaly_project/shared_test_improvement/run.py --repos
 
 원본 CSV·환자별 점수·샘플별 특징·개발 캐시는 업로드하지 않았습니다. 모델 스냅샷·집계·설정·그림만 본인 폴더에 추가했습니다. pickled 모델의 클래스는 같은 폴더의 model_core.py에서 로드합니다.
 
-## 10. 참고 및 기여 구분
-
-- 박혜은 기존 [65개 특징 모델과 이전 평가](../ACTUAL_RESULTS.md): 이번 baseline과 기존 임계값의 출처.
-- 엄태경 [공통 Test 평가](../../../EOM_TEAKYOUNG/motion_anomaly_detection/model_comparison/shared_test_evaluation): 국소 피크·전후반 수준 차이, 임계값 재보정과 모델 개선 효과를 분리하는 관점 참고.
-- 김용준 [LOF refinement](../../../KIM_YONGJOON/model/lof_refinement) 및 [seed_optuna](../../../KIM_YONGJOON/model/seed_optuna): 과거60분 기준선, 그룹 분할, 같은 복사본 대조군, 그룹 신뢰구간 개념 참고.
-- 김주연 전처리·평가 배열은 동일 커밋의 `KIM_JUYEON/anomaly_detection/results/`에서 읽음.
-- 위 코드를 통째로 실행하거나 다른 팀원 결과를 본인 결과로 사용하지 않았습니다. 이번 특징·탐색·증강·평가 코드는 본 폴더에서 별도 구현하고 실제 실행한 결과입니다.
-- [scikit-learn LOF](https://scikit-learn.org/stable/modules/generated/sklearn.neighbors.LocalOutlierFactor.html), [Optuna TPE](https://optuna.readthedocs.io/en/stable/reference/samplers/generated/optuna.samplers.TPESampler.html).
-
-팀 전체 우승 모델 선정은 같은 데이터·알림 정책·실현된 원본 알림 부담을 맞춘 비교가 필요합니다. 이번 결과는 본인 모델의 개선 후보 평가이며 팀 전체 최우수 모델 확정이 아닙니다.
