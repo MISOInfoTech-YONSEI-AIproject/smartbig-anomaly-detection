@@ -307,3 +307,7 @@ motion_anomaly_detection/
 Train 4,106개 구간의 실제 입력 특징 6개 사이 순위 상관이다. 관측량과 이상 점수 사이의 스피어만 상관은 위 평가 설명에서 따로 확인한다. 특징 간 상관을 위험 정답 일치율로 해석하지 않는다.
 
 [특징 상관 계산 조건·수치](data_analysis/feature_relationship_audit/README.md#lof-입력-특징-6개의-스피어만-상관)
+
+## MGA-Ensemble 대안 모델 실험
+
+[코드·Colab·실험 요약·그림 5장](mga_ensemble/README.md)을 추가했습니다. 16개 입력과 4종 합성 이상에 대한 별도 시점 평가이며, 실제 임상 위험 성능이나 기존 LOF·공유 구간 평가와 같은 조건의 결과로 해석하지 않습니다.
