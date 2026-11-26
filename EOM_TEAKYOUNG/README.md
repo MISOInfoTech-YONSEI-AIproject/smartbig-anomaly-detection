@@ -213,3 +213,7 @@ GitHub에는 코드, 설명, 집계 CSV, 식별자 없는 예시 그림을 올�
 ## MGA-Ensemble 대안 모델 실험
 
 [코드·Colab·실험 요약·그림 5장](motion_anomaly_detection/mga_ensemble/README.md)을 추가했습니다. 16개 입력과 4종 합성 이상에 대한 별도 시점 평가이며, 실제 임상 위험 성능이나 기존 LOF·공유 구간 평가와 같은 조건의 결과로 해석하지 않습니다.
+
+## MT-SelfSup-AD v2 추가 실험
+
+[MT v2 코드·Colab·보고서·그림·학습 번들](motion_anomaly_detection/mt_selfsup_ad_v2/README.md)을 별도 폴더에 정리했습니다. 합성 증강과 가림 복원을 사용하는 자기지도 Transformer 모델이며, 기존 MGA(PCA+GRU-D) 및 LOF 실험과 구분합니다. 성능은 합성 In-Dist·OOD 벤치마크 기준으로 실제 임상 위험 성능이 아닙니다.

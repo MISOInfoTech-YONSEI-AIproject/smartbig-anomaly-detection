@@ -70,3 +70,7 @@ python -u scripts/06_paper_benchmark_and_plots.py
 `configs/default.py`는 `PATIENT_CSV_PATH` 또는 프로젝트의 `data/patient_model_dataset.csv`를 읽습니다. GitHub용 노트북은 원본의 ZIP 해제 준비 셀만 변경했고, 데이터·모델·평가 알고리즘은 유지했습니다. 공개 코드의 CSV 경로 기본값에서 개인 PC 절대경로를 제거했습니다. 실행 환경 차이로 숫자가 완전히 동일해진다고 보장하지 않습니다.
 
 원래 단계별 사용법은 [원본 프로젝트 설명](docs/ORIGINAL_PROJECT_README.md)을 참조하세요. `outputs/paper/test_curves.npz`는 공개 패키지에서 제외했으므로 저장 곡선만 다시 그리는 `--replot_only`에는 별도 로컬 실행 산출물이 필요합니다.
+
+## MT-SelfSup-AD v2 추가 실험
+
+[MT v2 코드·Colab·보고서·그림·학습 번들](../mt_selfsup_ad_v2/README.md)을 별도 폴더에 정리했습니다. 합성 증강과 가림 복원을 사용하는 자기지도 Transformer 모델이며, 기존 MGA(PCA+GRU-D) 및 LOF 실험과 구분합니다. 성능은 합성 In-Dist·OOD 벤치마크 기준으로 실제 임상 위험 성능이 아닙니다.

@@ -1,0 +1,16 @@
+data/
+patient_*.csv
+*private*
+*.zip
+*.npy
+*.npz
+!outputs/selfsup_v2/test_curves.npz
+*.pt
+!outputs/selfsup_v2/mt_selfsup_ad_v2_final.pt
+*.pth
+*.joblib
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
