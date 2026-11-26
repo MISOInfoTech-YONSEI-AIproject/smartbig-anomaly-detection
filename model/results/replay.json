@@ -1,0 +1,69 @@
+{
+  "data_sha256": "ce53701a70d02893b31c48163d16a3f7eebcbf3c4e455990669a4858dba6c20a",
+  "labels_sha256": "2938840257db63e11aa81ad81ffd4e770071f04c539fd6ea7943f4dedd2302f4",
+  "rows": 27000,
+  "positive_minutes": 962,
+  "patients": 150,
+  "derived_changes": {
+    "motion_ma3": {
+      "replaced_with_distinct_value": 702,
+      "original_used_for_missing_context": 0
+    },
+    "motion_residual_ma3": {
+      "replaced_with_distinct_value": 792,
+      "original_used_for_missing_context": 0
+    },
+    "motion_delta1": {
+      "replaced_with_distinct_value": 825,
+      "original_used_for_missing_context": 0
+    }
+  },
+  "as_supplied": {
+    "Val-p98": {
+      "threshold": 10.456336975097656,
+      "tp": 785,
+      "fp": 549,
+      "fn": 177,
+      "tn": 25489,
+      "held": 0,
+      "precision": 0.5884557721139431,
+      "recall": 0.816008316008316,
+      "f1": 0.6837979094076655
+    },
+    "Val-Best-F1": {
+      "threshold": 10.724281311035156,
+      "tp": 704,
+      "fp": 193,
+      "fn": 258,
+      "tn": 25845,
+      "held": 0,
+      "precision": 0.7848383500557413,
+      "recall": 0.7318087318087318,
+      "f1": 0.757396449704142
+    }
+  },
+  "recomputed": {
+    "Val-p98": {
+      "threshold": 10.456336975097656,
+      "tp": 611,
+      "fp": 538,
+      "fn": 351,
+      "tn": 25500,
+      "held": 0,
+      "precision": 0.5317667536988686,
+      "recall": 0.6351351351351351,
+      "f1": 0.5788725722406443
+    },
+    "Val-Best-F1": {
+      "threshold": 10.724281311035156,
+      "tp": 571,
+      "fp": 188,
+      "fn": 391,
+      "tn": 25850,
+      "held": 0,
+      "precision": 0.7523056653491436,
+      "recall": 0.5935550935550935,
+      "f1": 0.663567693201627
+    }
+  }
+}

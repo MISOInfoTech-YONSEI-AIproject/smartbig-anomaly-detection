@@ -1,0 +1,9 @@
+{
+  "rows": 27000,
+  "maximum_score_difference": 0.0,
+  "policy_alert_disagreements": {
+    "10.456336975097656": 0,
+    "10.724281311035156": 0
+  },
+  "exact_score_matches": 27000
+}

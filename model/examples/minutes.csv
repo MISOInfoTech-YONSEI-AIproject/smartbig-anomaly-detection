@@ -1,0 +1,5 @@
+patient_id,device_id,sequence_id,timestamp,gateway_quality_raw,motion_index,motion_ma3,motion_residual_ma3,motion_delta1,immobility_raw,presence,exit_flag,posture_supine,posture_left_lateral,posture_right_lateral,posture_prone,posture_sitting,posture_standing,gateway_c05,gateway_c06,gateway_c08,motion_index_mask,motion_ma3_mask,motion_residual_ma3_mask,motion_delta1_mask,immobility_raw_mask,presence_mask,exit_flag_mask,posture_supine_mask,posture_left_lateral_mask,posture_right_lateral_mask,posture_prone_mask,posture_sitting_mask,posture_standing_mask,gateway_c05_mask,gateway_c06_mask,gateway_c08_mask
+DEMO,SENSOR-A,EXAMPLE,2026-01-01T09:00:00+09:00,GOOD,0,,,,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1
+DEMO,SENSOR-A,EXAMPLE,2026-01-01T09:01:00+09:00,GOOD,0.2,,,0.2,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1
+DEMO,SENSOR-A,EXAMPLE,2026-01-01T09:02:00+09:00,GOOD,,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+DEMO,SENSOR-A,EXAMPLE,2026-01-01T09:03:00+09:00,GOOD,0.6,,,,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1

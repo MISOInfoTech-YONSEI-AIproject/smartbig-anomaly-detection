@@ -1,0 +1,118 @@
+{
+  "train_scaler_max_abs_difference": {
+    "mean": 0.0,
+    "std": 0.0,
+    "median": 0.0,
+    "iqr": 0.0,
+    "train_obs_counts": 0.0
+  },
+  "rows": 180000,
+  "split_patients": {
+    "test": 150,
+    "train": 700,
+    "validation": 150
+  },
+  "segments": 1000,
+  "nonpositive_or_irregular_within_segment_minutes": 0,
+  "observed_negative_poor_gateway_masked": 29,
+  "weight_bytes": 1328428,
+  "parameters": 277473,
+  "as_supplied": {
+    "Causal-MGA": {
+      "Val-p98": {
+        "threshold": 1.534440517425537,
+        "tp": 873,
+        "fp": 890,
+        "fn": 89,
+        "tn": 25148,
+        "precision": 0.4951786727169597,
+        "recall": 0.9074844074844075,
+        "f1": 0.6407339449541284
+      },
+      "Val-Best-F1": {
+        "threshold": 3.9894020557403564,
+        "tp": 689,
+        "fp": 312,
+        "fn": 273,
+        "tn": 25726,
+        "precision": 0.6883116883116883,
+        "recall": 0.7162162162162162,
+        "f1": 0.7019867549668874
+      }
+    },
+    "offline_MT": {
+      "Val-p98": {
+        "threshold": 1.3298749923706055,
+        "tp": 961,
+        "fp": 918,
+        "fn": 1,
+        "tn": 25120,
+        "precision": 0.5114422565194252,
+        "recall": 0.998960498960499,
+        "f1": 0.6765223512847589
+      },
+      "Val-Best-F1": {
+        "threshold": 8.38282299041748,
+        "tp": 942,
+        "fp": 26,
+        "fn": 20,
+        "tn": 26012,
+        "precision": 0.9731404958677686,
+        "recall": 0.9792099792099792,
+        "f1": 0.9761658031088083
+      }
+    }
+  },
+  "recomputed": {
+    "Causal-MGA": {
+      "Val-p98": {
+        "threshold": 1.534440517425537,
+        "tp": 766,
+        "fp": 844,
+        "fn": 196,
+        "tn": 25194,
+        "precision": 0.47577639751552797,
+        "recall": 0.7962577962577962,
+        "f1": 0.5956454121306376
+      },
+      "Val-Best-F1": {
+        "threshold": 3.9894020557403564,
+        "tp": 597,
+        "fp": 264,
+        "fn": 365,
+        "tn": 25774,
+        "precision": 0.6933797909407665,
+        "recall": 0.6205821205821206,
+        "f1": 0.6549643444871092
+      }
+    },
+    "offline_MT": {
+      "Val-p98": {
+        "threshold": 1.3298749923706055,
+        "tp": 949,
+        "fp": 916,
+        "fn": 13,
+        "tn": 25122,
+        "precision": 0.5088471849865952,
+        "recall": 0.9864864864864865,
+        "f1": 0.6713830916165546
+      },
+      "Val-Best-F1": {
+        "threshold": 8.38282299041748,
+        "tp": 882,
+        "fp": 17,
+        "fn": 80,
+        "tn": 26021,
+        "precision": 0.9810901001112347,
+        "recall": 0.9168399168399168,
+        "f1": 0.9478774852229984
+      }
+    }
+  },
+  "replayed_validation_cpu": {
+    "Val-p98": 10.45583438873291,
+    "Val-Best-F1": 10.724299430847168,
+    "validation_patients": 150,
+    "injection_seed": 2026
+  }
+}
