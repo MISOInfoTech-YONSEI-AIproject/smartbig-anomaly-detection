@@ -1,0 +1,14 @@
+{
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "python": "3.12.14",
+  "torch": "2.6.0",
+  "intraop_threads": 1,
+  "timer": "perf_counter_ns",
+  "unit": "ms",
+  "model_load_ms": 31.400500040035695,
+  "first_step_ms": 24.141,
+  "stable_count": 540,
+  "stable_median_ms": 1.925125,
+  "stable_p95_ms": 2.23129435,
+  "peak_process_rss_mib": 231.09375
+}

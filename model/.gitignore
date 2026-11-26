@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+*.zip
+*.log
+*.csv
+!examples/minutes.csv
+*.npz
+*.pkl
+*.joblib
+*.pt
+!weights/mt_selfsup_ad_v2_final.pt

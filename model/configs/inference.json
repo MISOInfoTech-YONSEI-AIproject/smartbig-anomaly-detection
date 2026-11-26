@@ -1,0 +1,14 @@
+{
+  "model": "Causal-MTAD",
+  "version": "1.0.0",
+  "default_policy": "Val-p98",
+  "thresholds": {
+    "Val-p95": 7.3589091300964355,
+    "Val-p98": 10.456336975097656,
+    "Val-p99": 10.611021995544434,
+    "Val-p99.5": 10.730966567993164,
+    "Val-Best-F1": 10.724281311035156
+  },
+  "weight_file": "mt_selfsup_ad_v2_final.pt",
+  "weight_sha256": "5c2921456bdc3d6789df49bf60eb49225c1c5a3fd57c56a6b356614762b40daf"
+}
