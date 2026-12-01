@@ -872,8 +872,8 @@ workflow:
               state=decode_state(saved)
               try:
                   q=query.strip()
-                  if "".join(q.split())=="전체기록":
-                      q="전체 기록"
+                  commands = {"전체기록": "전체 기록", "시연1분": "시연 1분", "다음1분": "다음 1분"}
+                  q = commands.get("".join(q.split()), q)
                   count=10
                   reference=""
                   if q in ("모니터","결과","전체 기록","알림 목록","알림 확인","최근 결과 JSON","참고 결과 JSON"):
