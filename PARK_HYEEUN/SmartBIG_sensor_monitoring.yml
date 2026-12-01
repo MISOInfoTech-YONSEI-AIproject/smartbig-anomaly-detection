@@ -806,22 +806,28 @@ workflow:
           def table(text):
               text=text.lstrip("\ufeff").strip("\r\n")
               if text.lstrip().startswith("|"):
-                  lines=[s.strip() for s in text.splitlines() if s.strip()]
-                  def cells(line): return [x.strip() for x in re.split(r"(?<!\\)\|",line.strip("|"))]
-                  if len(lines)<3 or not all(re.fullmatch(r":?-{2,}:?",c) for c in cells(lines[1])):
+                  lines=[line.strip() for line in text.splitlines() if line.strip()]
+                  def cells(line):
+                      return [cell.strip(" ") for cell in re.split(r"(?<!\\)\|",line.removeprefix("|").removesuffix("|"))]
+                  if len(lines)<3 or not all(re.fullmatch(r":?-{2,}:?",c.strip()) for c in cells(lines[1])):
                       raise ValueError("CSV 표 형식을 확인하세요. UTF-8 TXT로도 입력할 수 있습니다.")
                   matrix=[cells(lines[0])]+[cells(line) for line in lines[2:]]
-                  if any(len(r)!=len(matrix[0]) for r in matrix):
+                  if any(len(row)!=len(matrix[0]) for row in matrix):
                       raise ValueError("표 열 수가 달라 원본 CSV 텍스트가 필요합니다.")
-                  buff=io.StringIO()
-                  csv.writer(buff).writerows(matrix)
-                  text=buff.getvalue()
-              reader=csv.DictReader(io.StringIO(text),strict=True)
+                  if len(matrix[0])==1:
+                      text="\n".join(row[0] for row in matrix)
+                  else:
+                      buff=io.StringIO()
+                      csv.writer(buff).writerows(matrix)
+                      text=buff.getvalue()
+              header=text.split("\n",1)[0]
+              delimiter="\t" if {"patient_id","sequence_id"} <= set(header.rstrip("\r").split("\t")) else ","
+              reader=csv.DictReader(io.StringIO(text),delimiter=delimiter,strict=True)
               required={"patient_id","device_id","sequence_id","timestamp",*FEATURES,*(n+"_mask" for n in FEATURES)}
               if not required.issubset(reader.fieldnames or []) or len(set(reader.fieldnames))!=len(reader.fieldnames):
                   raise ValueError("통합 CSV 헤더에서 식별자·16개 입력·16개 마스크를 확인하세요.")
               rows=list(reader)
-              if not rows or any(None in row for row in rows):
+              if not rows or any(None in row or None in row.values() for row in rows):
                   raise ValueError("통합 CSV의 행과 열 수를 확인하세요.")
               return rows
 
