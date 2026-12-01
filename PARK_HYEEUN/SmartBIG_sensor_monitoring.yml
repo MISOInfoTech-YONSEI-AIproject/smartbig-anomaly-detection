@@ -1299,9 +1299,9 @@ workflow:
               counts={k:sum(r[2]==k for r in records) for k in ("alert","below","hold","identity")}
               lines=[]
               if active_alerts:
-                  lines.append(f"**🔴 움직임 이상 알림 {len(active_alerts)}건**")
+                  lines.append(f"**<span style='color:#b91c1c'>움직임 이상 알림 {len(active_alerts)}건</span>**")
               elif route=="alert":
-                  lines.append("**🔴 움직임 이상 감지 · 기존 구간**")
+                  lines.append("**<span style='color:#b91c1c'>움직임 이상 감지 · 기존 구간</span>**")
               if state.get("origin")=="fixture":
                   lines.append("가상 센서 시연 · 사전 계산한 모델 점수")
               elif source!=LABELS.get(route) and source:
@@ -1315,7 +1315,7 @@ workflow:
                   for stamp,patient,_,score,*_ in shown_alarms:
                       safe_patient = patient.replace("&","&amp;").replace("<","&lt;").replace(">", "&gt;").replace("|","&#124;").replace("\n"," ").replace("\r"," ")
                       status = "확인" if (patient,stamp) in ack else "미확인"
-                      table.append(f"| 🔴 {stamp[5:10]} {stamp[11:16]} | {safe_patient} | {score:.2f}점 | {status} |")
+                      table.append(f"| <span style='color:#b91c1c'>{stamp[5:10]} {stamp[11:16]}</span> | {safe_patient} | {score:.2f}점 | {status} |")
                   lines.append("\n".join(table))
               if records or pending:
                   summary=f"**누적 {len(records)}분** · 이상 {counts['alert']}분 · 기준 미달 {counts['below']}분"
@@ -1347,8 +1347,8 @@ workflow:
                   for t,p,kind,score,hist,obs,top,new_start in records:
                       val="점수 보류" if score is None else f"{score:.4f}점"
                       channels=" · 기여 채널 "+", ".join(top) if top else ""
-                      marker = "🔴 " if kind == "alert" else ""
-                      detail.append(f"- {marker}{t} · {p} · {LABELS[kind]} · {val} · 관측 {obs}/16 · 문맥 {hist}분{channels}")
+                      label = f"<span style='color:#b91c1c'>{LABELS[kind]}</span>" if kind == "alert" else LABELS[kind]
+                      detail.append(f"- {t} · {p} · {label} · {val} · 관측 {obs}/16 · 문맥 {hist}분{channels}")
                   lines.append("\n".join(detail))
               if state.get("reference"):
                   ref=state["reference"]
