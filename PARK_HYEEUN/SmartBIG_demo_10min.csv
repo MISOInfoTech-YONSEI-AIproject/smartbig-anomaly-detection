@@ -1,0 +1,11 @@
+patient_id,timestamp,device_id,sequence_id,gateway_quality_raw,motion_index,motion_index_mask,immobility_raw,immobility_raw_mask,presence,presence_mask,exit_flag,exit_flag_mask,motion_ma3,motion_ma3_mask,motion_residual_ma3,motion_residual_ma3_mask,motion_delta1,motion_delta1_mask,posture_supine,posture_supine_mask,posture_left_lateral,posture_left_lateral_mask,posture_right_lateral,posture_right_lateral_mask,posture_prone,posture_prone_mask,posture_sitting,posture_sitting_mask,posture_standing,posture_standing_mask,gateway_c05,gateway_c05_mask,gateway_c06,gateway_c06_mask,gateway_c08,gateway_c08_mask
+SIM-A,2026-06-01T09:00:00+09:00,SIM-DEVICE,raw_202606010900,GOOD,0.0,1,0.0,1,1.0,1,0.0,1,,0,,0,,0,1.0,1,0.0,1,0.0,1,0.0,1,0.0,1,0.0,1,0.5,1,0.7,1,0.1,1
+SIM-A,2026-06-01T09:01:00+09:00,SIM-DEVICE,raw_202606010900,GOOD,0.2,1,0.0,1,1.0,1,0.0,1,,0,,0,0.2,1,1.0,1,0.0,1,0.0,1,0.0,1,0.0,1,0.0,1,0.5,1,0.7,1,0.1,1
+SIM-A,2026-06-01T09:02:00+09:00,SIM-DEVICE,raw_202606010900,GOOD,0.4,1,0.0,1,1.0,1,0.0,1,0.2,1,0.2,1,0.2,1,1.0,1,0.0,1,0.0,1,0.0,1,0.0,1,0.0,1,0.5,1,0.7,1,0.1,1
+SIM-A,2026-06-01T09:03:00+09:00,SIM-DEVICE,raw_202606010900,GOOD,,0,0.0,1,1.0,1,0.0,1,,0,,0,,0,1.0,1,0.0,1,0.0,1,0.0,1,0.0,1,0.0,1,0.5,1,0.7,1,0.1,1
+SIM-A,2026-06-01T09:04:00+09:00,SIM-DEVICE,raw_202606010900,GOOD,,0,,0,,0,,0,,0,,0,,0,,0,,0,,0,,0,,0,,0,,0,,0,,0
+SIM-A,2026-06-01T09:05:00+09:00,SIM-DEVICE,raw_202606010900,GOOD,0.3,1,0.0,1,1.0,1,0.0,1,,0,,0,,0,1.0,1,0.0,1,0.0,1,0.0,1,0.0,1,0.0,1,0.5,1,0.7,1,0.1,1
+SIM-A,2026-06-01T09:06:00+09:00,SIM-DEVICE,raw_202606010900,POOR,0.5,1,0.0,1,1.0,1,0.0,1,,0,,0,0.2,1,1.0,1,0.0,1,0.0,1,0.0,1,0.0,1,0.0,1,-1.0,1,0.7,1,0.1,1
+SIM-A,2026-06-01T09:07:00+09:00,SIM-DEVICE,raw_202606010900,GOOD,0.7,1,0.0,1,1.0,1,0.0,1,0.5,1,0.2,1,0.2,1,,0,,0,,0,,0,,0,,0,0.5,1,0.7,1,0.1,1
+SIM-A,2026-06-01T09:08:00+09:00,SIM-DEVICE,raw_202606010900,GOOD,0.9,1,0.0,1,1.0,1,0.0,1,0.7,1,0.2,1,0.2,1,1.0,1,0.0,1,0.0,1,0.0,1,0.0,1,0.0,1,0.5,1,0.7,1,0.1,1
+SIM-A,2026-06-01T09:09:00+09:00,SIM-DEVICE,raw_202606010900,GOOD,0.4,1,0.0,1,1.0,1,0.0,1,0.6666666667,1,-0.2666666667,1,-0.5,1,1.0,1,0.0,1,0.0,1,0.0,1,0.0,1,0.0,1,0.5,1,0.7,1,0.1,1
