@@ -1,0 +1,1610 @@
+app:
+  description: 산학프로젝트 · Causal-MTAD 기반 분별 센서 이상 탐지와 구간 알림 확인
+  icon: 📈
+  icon_background: '#D1FADF'
+  icon_type: emoji
+  mode: advanced-chat
+  name: SmartBIG 실시간 센서 이상 탐지 및 위험 모니터링
+  use_icon_as_answer_icon: false
+dependencies: []
+kind: app
+version: 0.6.0
+workflow:
+  conversation_variables:
+  - description: 이 대화의 환자별 수신·판정 기록
+    id: 266efe4e-f6f1-59a2-ad05-cf43637ffca1
+    name: sensor_session
+    selector:
+    - conversation
+    - sensor_session
+    value: ''
+    value_type: string
+  environment_variables:
+  - description: 연결 권한이 있는 모델 추론 주소 전체. 미설정 시 요청 대기.
+    id: a73ad89e-d07a-54a2-9124-f4ed8e49909f
+    name: MTAD_INFER_URL
+    selector:
+    - env
+    - MTAD_INFER_URL
+    value: ''
+    value_type: string
+  - description: 승인된 모델 API의 Bearer 토큰
+    id: 8ca2ab4e-58f0-590e-ab0a-fbd9d2933c93
+    name: MTAD_API_TOKEN
+    selector:
+    - env
+    - MTAD_API_TOKEN
+    value: ''
+    value_type: secret
+  features:
+    file_upload:
+      allowed_file_extensions: []
+      allowed_file_types:
+      - document
+      allowed_file_upload_methods:
+      - local_file
+      enabled: true
+      number_limits: 2
+    opening_enabled: true
+    opening_statement: SmartBIG 센서 모니터링입니다. 시연은 ‘10분 시연’을 입력하세요. 실제 기록은 새 대화에서 CSV/TXT를
+      첨부하고 ‘불러오기’ 후 ‘다음 1분’을 입력하세요. ‘모니터’에서 센서 상태를, ‘알림 목록’에서 이상 이력을 확인할 수 있습니다.
+    retriever_resource:
+      enabled: false
+    sensitive_word_avoidance:
+      config:
+        inputs_config:
+          enabled: false
+          preset_response: ''
+        outputs_config:
+          enabled: false
+          preset_response: ''
+      enabled: false
+      type: openai_moderation
+    speech_to_text:
+      enabled: false
+    suggested_questions:
+    - 10분 시연
+    - 모니터
+    - 알림 목록
+    - 알림 확인
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      autoPlay: disabled
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        sourceType: start
+        targetType: if-else
+      id: 2001-source-2002-target
+      source: '2001'
+      sourceHandle: source
+      target: '2002'
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: if-else
+        targetType: document-extractor
+      id: 2002-true-2003-target
+      source: '2002'
+      sourceHandle: 'true'
+      target: '2003'
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: if-else
+        targetType: code
+      id: 2002-false-2005-target
+      source: '2002'
+      sourceHandle: 'false'
+      target: '2005'
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: document-extractor
+        targetType: code
+      id: 2003-source-2004-target
+      source: '2003'
+      sourceHandle: source
+      target: '2004'
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: code
+        targetType: variable-aggregator
+      id: 2004-source-2006-target
+      source: '2004'
+      sourceHandle: source
+      target: '2006'
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: code
+        targetType: variable-aggregator
+      id: 2005-source-2006-target
+      source: '2005'
+      sourceHandle: source
+      target: '2006'
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: variable-aggregator
+        targetType: code
+      id: 2006-source-2007-target
+      source: '2006'
+      sourceHandle: source
+      target: '2007'
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: code
+        targetType: if-else
+      id: 2007-source-2008-target
+      source: '2007'
+      sourceHandle: source
+      target: '2008'
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: if-else
+        targetType: http-request
+      id: 2008-true-2009-target
+      source: '2008'
+      sourceHandle: 'true'
+      target: '2009'
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: if-else
+        targetType: code
+      id: 2008-false-2012-target
+      source: '2008'
+      sourceHandle: 'false'
+      target: '2012'
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: http-request
+        targetType: code
+      id: 2009-source-2010-target
+      source: '2009'
+      sourceHandle: source
+      target: '2010'
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: http-request
+        targetType: code
+      id: 2009-fail-branch-2011-target
+      source: '2009'
+      sourceHandle: fail-branch
+      target: '2011'
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: code
+        targetType: variable-aggregator
+      id: 2010-source-2013-target
+      source: '2010'
+      sourceHandle: source
+      target: '2013'
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: code
+        targetType: variable-aggregator
+      id: 2011-source-2013-target
+      source: '2011'
+      sourceHandle: source
+      target: '2013'
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: code
+        targetType: variable-aggregator
+      id: 2012-source-2013-target
+      source: '2012'
+      sourceHandle: source
+      target: '2013'
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: variable-aggregator
+        targetType: code
+      id: 2013-source-2014-target
+      source: '2013'
+      sourceHandle: source
+      target: '2014'
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: code
+        targetType: assigner
+      id: 2014-source-2015-target
+      source: '2014'
+      sourceHandle: source
+      target: '2015'
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: assigner
+        targetType: if-else
+      id: 2015-source-2016-target
+      source: '2015'
+      sourceHandle: source
+      target: '2016'
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: if-else
+        targetType: answer
+      id: 2016-true-2020-target
+      source: '2016'
+      sourceHandle: 'true'
+      target: '2020'
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: if-else
+        targetType: answer
+      id: 2016-below-2021-target
+      source: '2016'
+      sourceHandle: below
+      target: '2021'
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: if-else
+        targetType: answer
+      id: 2016-hold-2022-target
+      source: '2016'
+      sourceHandle: hold
+      target: '2022'
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: if-else
+        targetType: answer
+      id: 2016-identity-2023-target
+      source: '2016'
+      sourceHandle: identity
+      target: '2023'
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: if-else
+        targetType: answer
+      id: 2016-offline-2024-target
+      source: '2016'
+      sourceHandle: offline
+      target: '2024'
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: if-else
+        targetType: answer
+      id: 2016-error-2025-target
+      source: '2016'
+      sourceHandle: error
+      target: '2025'
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: if-else
+        targetType: answer
+      id: 2016-false-2026-target
+      source: '2016'
+      sourceHandle: 'false'
+      target: '2026'
+      targetHandle: target
+      type: custom
+    nodes:
+    - data:
+        desc: ''
+        title: SmartBIG 센서 기록 접수
+        type: start
+        variables: []
+      height: 90
+      id: '2001'
+      position:
+        x: 377.5328947368421
+        y: 100
+      type: custom
+      width: 250
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: not empty
+            id: d9dd1521-7798-595e-ad07-711b12ac71f1
+            value: ''
+            varType: array[file]
+            variable_selector:
+            - sys
+            - files
+          id: 'true'
+          logical_operator: and
+        desc: ''
+        title: 첨부 파일 확인
+        type: if-else
+      height: 90
+      id: '2002'
+      position:
+        x: 760
+        y: 100
+      type: custom
+      width: 250
+    - data:
+        desc: ''
+        is_array_file: true
+        title: CSV·TXT 읽기
+        type: document-extractor
+        variable_selector:
+        - sys
+        - files
+      height: 90
+      id: '2003'
+      position:
+        x: 1150
+        y: 100
+      type: custom
+      width: 250
+    - data:
+        code: |+
+          import json
+
+          def restore_raw_table(text):
+              lines=text.splitlines()
+              if len(lines)<3 or not lines[0].startswith("| ") or "patient_id" in lines[0]:
+                  return text
+              if not all(line.startswith("| ") and line.endswith(" |") for line in lines):
+                  return text
+              first=lines[0][2:-2]
+              if not ("\t" in first or ";" in first or first.lstrip().startswith("#")):
+                  return text
+              if any(" | " in line[2:-2] for line in lines):
+                  raise ValueError("원본의 구분자가 표 변환 과정에서 바뀌었습니다. 두 파일을 UTF-8 TXT로 첨부하세요.")
+              return "\n".join(line[2:-2] for line in [lines[0],*lines[2:]])
+
+          def main(query, texts):
+              sources={}
+              for raw in texts:
+                  text=raw.lstrip("\ufeff\r\n")
+                  try: text=restore_raw_table(text)
+                  except ValueError as err: return {"query":str(err)}
+                  head=text.splitlines()[0] if text else ""
+                  if "patient_id" in head and "sequence_id" in head: key="csv"
+                  elif "환자번호" in head and "\t" in head: key="motion_csv"
+                  elif len(head.split(";"))==11 or head.startswith("#") and ";" in text: key="gateway_csv"
+                  else: return {"query":"입력 형식 오류 · 원본 구분자를 보존한 UTF-8 TXT로 첨부하세요."}
+                  if key in sources: return {"query":"입력 형식 오류 · 같은 종류의 파일이 두 개입니다."}
+                  sources[key]=text
+              if "csv" in sources and len(sources)>1: return {"query":"통합 CSV와 원본 파일은 별도로 입력하세요."}
+              control=query.strip()
+              opts={}
+              if control.startswith("{"):
+                  try:
+                      opts=json.loads(control)
+                      if not isinstance(opts,dict) or not set(opts)<=set(("measurement_month","mode","play")): raise ValueError
+                  except (ValueError,TypeError): return {"query":"첨부 파일 입력 옵션을 확인하세요."}
+              else:
+                  if control not in ("","파일 시연","불러오기","10분 재생","전체 재생","다음 1분","수신"):
+                      return {"query":"첨부 입력에는 불러오기, 다음 1분, 10분 재생, 전체 재생 또는 수신을 입력하세요."}
+                  if control=="파일 시연": opts["sample_only"]=True
+                  opts["play"]={"불러오기":"load","":"load","다음 1분":"one","전체 재생":"all"}.get(control,"now")
+              opts.setdefault("mode","batch" if "csv" in sources or len(sources)==2 else "receive")
+              return {"query":json.dumps({**sources,**opts},ensure_ascii=False)}
+
+        code_language: python3
+        desc: ''
+        outputs:
+          query:
+            children: null
+            type: string
+        title: 입력 파일 구분
+        type: code
+        variables:
+        - value_selector:
+          - sys
+          - query
+          variable: query
+        - value_selector:
+          - '2003'
+          - text
+          variable: texts
+      height: 90
+      id: '2004'
+      position:
+        x: 1540
+        y: 100
+      type: custom
+      width: 250
+    - data:
+        code: |
+          def main(query):
+              return {'query':query}
+        code_language: python3
+        desc: ''
+        outputs:
+          query:
+            children: null
+            type: string
+        title: 명령·원본·결과 JSON 접수
+        type: code
+        variables:
+        - value_selector:
+          - sys
+          - query
+          variable: query
+      height: 90
+      id: '2005'
+      position:
+        x: 1150
+        y: 542
+      type: custom
+      width: 250
+    - data:
+        advanced_settings:
+          group_enabled: false
+          groups: []
+        desc: ''
+        output_type: string
+        title: 입력 결합
+        type: variable-aggregator
+        variables:
+        - - '2004'
+          - query
+        - - '2005'
+          - query
+      height: 90
+      id: '2006'
+      position:
+        x: 1930
+        y: 100
+      type: custom
+      width: 250
+    - data:
+        code: |
+          """Closed-minute raw CSV adapter for the team's data format. Python standard library only."""
+          import csv
+          import io
+          import json
+          import math
+          import re
+          from datetime import datetime, timedelta, timezone
+
+          KST = timezone(timedelta(hours=9))
+          MOTION = ("NO","환자번호","측정일시","움직임지수","자세","재실","부동시간","이탈","비고")
+          GW = tuple("c%02d" % i for i in range(1,12))
+          MISSING = {"","null","nan","n/a","#n/a","-","..","미상"}
+          YES = {"1","y","true","재실","o","양성"}
+          NO = {"0","n","false","부재","x","음성"}
+          POSTURES = {"앙와위":"SUPINE","좌측위":"LEFT_LATERAL","우측위":"RIGHT_LATERAL",
+                      "복와위":"PRONE","좌위":"SITTING","기립":"STANDING"}
+          G_NUM = ("gateway_c05","gateway_c06","gateway_c08")
+
+
+          def clean(value):
+              text = value.strip()
+              return None if text.lower() in MISSING else text
+
+
+          def number(value):
+              if value is None or not re.fullmatch(r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?", value):
+                  return None
+              v = float(value)
+              return v if math.isfinite(v) else None
+
+
+          def binary(value):
+              if value is not None:
+                  if value.lower() in YES:
+                      return "1"
+                  if value.lower() in NO:
+                      return "0"
+              return value
+
+
+          def measurement_stamp(value, month):
+              text = (value or "").removesuffix(" KST").strip()
+              slash = re.fullmatch(r"(\d{1,2})/(\d{1,2})/(\d{4}|\d{2})(.*)", text)
+              candidates = set()
+              if slash:
+                  a,b,y,tail = slash.groups()
+                  year = y if len(y)==4 else month[:2]+y
+                  texts = [f"{year}-{a}-{b}{tail}", f"{year}-{b}-{a}{tail}"]
+              else:
+                  texts = [text]
+              for candidate in texts:
+                  for fmt in ("%Y-%m-%d %H:%M:%S","%Y/%m/%d %H:%M:%S","%Y-%m-%d %H:%M","%Y/%m/%d %H:%M",
+                              "%Y.%m.%d %H:%M","%Y%m%d%H%M","%Y-%m-%d","%Y/%m/%d","%Y.%m.%d"):
+                      try:
+                          t = datetime.strptime(candidate,fmt)
+                      except ValueError:
+                          continue
+                      if t.strftime("%Y-%m")==month:
+                          candidates.add(t)
+              if len(candidates)!=1:
+                  raise ValueError("측정월과 측정 시각을 확인하세요.")
+              stamp = candidates.pop()
+              if stamp.second or stamp.microsecond:
+                  raise ValueError("분 경계 밖의 기록에는 별도 집계 기준이 필요합니다.")
+              return stamp.replace(tzinfo=KST)
+
+
+          def group_records(text, source, month):
+              is_motion = source=="motion"
+              columns = None if is_motion else GW
+              groups = {}
+              for pos,fields in enumerate(csv.reader(io.StringIO((text or "").lstrip("\ufeff")),delimiter="\t" if is_motion else ";",strict=True),1):
+                  if not fields or not any(x.strip() for x in fields) or fields[0].lstrip().startswith("#"):
+                      continue
+                  if columns is None:
+                      columns = [f.strip() for f in fields]
+                      if len(set(columns))!=len(columns) or not set(MOTION).issubset(columns):
+                          raise ValueError("모션 CSV의 탭 구분과 열 이름을 확인하세요.")
+                      continue
+                  if len(fields)!=len(columns):
+                      raise ValueError(f"{source} {pos}행의 열 수를 확인하세요.")
+                  r = dict(zip(columns,map(clean,fields)))
+                  patient = r["환자번호" if is_motion else "c02"]
+                  if not patient:
+                      raise ValueError(f"{source} {pos}행의 환자 식별자가 없습니다.")
+                  try:
+                      stamp = measurement_stamp(r["측정일시" if is_motion else "c04"],month)
+                  except ValueError as e:
+                      raise ValueError(f"{source} {pos}행 · {e}") from None
+                  if is_motion:
+                      record = dict(motion_index=number(r["움직임지수"]),posture=POSTURES.get(r["자세"],r["자세"]),
+                                    presence=binary(r["재실"]),immobility_raw=number(r["부동시간"]),
+                                    exit_flag=binary(r["이탈"]),note=r["비고"])
+                  else:
+                      record = dict(device=r["c03"],unit=(r["c07"] or "").lower() or None,quality=(r["c09"] or "").upper() or None,
+                                    gateway_c05=number(r["c05"]),gateway_c06=number(r["c06"]),gateway_c08=number(r["c08"]))
+                  groups.setdefault((patient,stamp),[]).append(record)
+              return groups
+
+
+          def common(records,key):
+              values = {r[key] for r in records}
+              return values.pop() if len(values)==1 else None
+
+
+          class RawPreprocessor:
+              """Maintain only previous-minute metadata and trailing motion values per patient."""
+              def __init__(self):
+                  self.previous = {}
+
+              def step(self,patient,stamp,ms,gs):
+                  last_stamp,last_device,segment,history,prev_conflict=self.previous.get(patient,(None,None,"",[],False))
+                  if last_stamp is not None and stamp<=last_stamp:
+                      raise ValueError("확정 처리된 분과 같거나 이전 시각입니다.")
+                  device = common(gs,"device")
+                  if not device:
+                      self.previous[patient] = (stamp,None,"",[],False)
+                      return {"patient_id":patient,"timestamp":stamp.isoformat(),"input_hold":"장비 식별 불가"}
+                  new_segment = last_device != device or last_stamp != stamp-timedelta(minutes=1)
+                  if new_segment:
+                      segment = "raw_"+stamp.strftime("%Y%m%d%H%M")
+                  current = {k:common(ms,k) for k in ("motion_index","immobility_raw","presence","exit_flag")}
+                  conflict = bool(ms) and any(len({r[k] for r in ms})>1 for k in ms[0])
+                  motion_value = current["motion_index"]
+                  if new_segment or prev_conflict or conflict or motion_value is None:
+                      history = []
+                  if motion_value is not None:
+                      history = (history+[motion_value])[-3:]
+                  ma = sum(history)/3 if len(history)==3 else None
+                  current.update(motion_ma3=ma,motion_residual_ma3=motion_value-ma if ma is not None else None,
+                                 motion_delta1=history[-1]-history[-2] if len(history)>=2 else None)
+                  prev_conflict = conflict
+                  for k in ("presence","exit_flag"):
+                      current[k] = int(current[k]) if current[k] in ("0","1") else None
+                  posture = common(ms,"posture")
+                  for p in POSTURES.values():
+                      current["posture_"+p.lower()] = int(p==posture) if posture in POSTURES.values() else None
+                  unit_conflict = len({g["unit"] for g in gs if g["unit"] is not None})>1
+                  for k in G_NUM:
+                      current[k] = None if unit_conflict else next((g[k] for g in gs if g[k] is not None),None)
+                  row = {"patient_id":patient,"timestamp":stamp.isoformat(),"device_id":device,"sequence_id":segment,
+                         "gateway_quality_raw":common(gs,"quality") or ""}
+                  for k,value in current.items():
+                      # The model CSV is serialized with %.10g in v3.
+                      row[k] = float(format(value,".10g")) if value is not None else None
+                      row[k+"_mask"] = int(value is not None)
+                  self.previous[patient]=(stamp,device,segment,history,prev_conflict)
+                  return row
+
+
+          def source_groups(motion_text,gateway_text,month):
+              if not isinstance(month,str) or not re.fullmatch(r"[0-9]{4}-(?:0[1-9]|1[0-2])",month):
+                  raise ValueError("측정월 형식은 YYYY-MM입니다.")
+              motion = group_records(motion_text,"motion",month)
+              gateways = group_records(gateway_text,"gateway",month)
+              keys = sorted(motion.keys() | gateways.keys())
+              if not keys:
+                  raise ValueError("처리할 원본 기록이 없습니다.")
+              return [(p,t,motion.get((p,t),[]),gateways.get((p,t),[])) for p,t in keys]
+
+
+          def prepare(motion_text,gateway_text,month):
+              state=RawPreprocessor()
+              return [state.step(*group) for group in source_groups(motion_text,gateway_text,month)]
+
+          DEMO_MOTION = 'NO\t환자번호\t측정일시\t움직임지수\t자세\t재실\t부동시간\t이탈\t비고\n1\tSIM-A\t2026.06.01 09:00\t0\t앙와위\t재실\t0\t0\t\n2\tSIM-A\t2026.06.01 09:01\t0.2\t앙와위\t재실\t0\t0\t\n3\tSIM-A\t2026.06.01 09:02\t0.4\t앙와위\t재실\t0\t0\t\n4\tSIM-A\t2026.06.01 09:03\t0.6\t앙와위\t재실\t0\t0\t\n101\tSIM-A\t2026.06.01 09:03\t0.1\t앙와위\t재실\t0\t0\t\n5\tSIM-A\t2026.06.01 09:04\t\t-\tN/A\t\t미상\t\n6\tSIM-A\t2026.06.01 09:05\t0.3\t앙와위\t재실\t0\t0\t\n7\tSIM-A\t2026.06.01 09:06\t0.5\t앙와위\t재실\t0\t0\t\n8\tSIM-A\t2026.06.01 09:07\t0.7\t미확인\t재실\t0\t0\t\n9\tSIM-A\t2026.06.01 09:08\t0.9\t앙와위\t재실\t0\t0\t\n10\tSIM-A\t2026.06.01 09:09\t0.4\t앙와위\t재실\t0\t0\t\n'
+          DEMO_GATEWAY = '1;SIM-A;SIM-DEVICE;202606010900;0.5;0.7;u;0.1;good;;\n2;SIM-A;SIM-DEVICE;202606010901;0.5;0.7;u;0.1;good;;\n3;SIM-A;SIM-DEVICE;202606010902;0.5;0.7;u;0.1;good;;\n102;SIM-A;SIM-DEVICE;202606010902;0.5;0.9;u;0.1;good;;\n4;SIM-A;SIM-DEVICE;202606010903;0.5;0.7;u;0.1;good;;\n5;SIM-A;SIM-DEVICE;202606010904;;;u;;good;;\n6;SIM-A;SIM-DEVICE;202606010905;0.5;0.7;u;0.1;good;;\n7;SIM-A;SIM-DEVICE;202606010906;-1;0.7;u;0.1;poor;;\n8;SIM-A;SIM-DEVICE;202606010907;0.5;0.7;u;0.1;good;;\n9;SIM-A;SIM-DEVICE;202606010908;0.5;0.7;u;0.1;good;;\n10;SIM-A;SIM-DEVICE;202606010909;0.5;0.7;u;0.1;good;;\n'
+          DEMO_MINUTES = [{'motion_csv': 'NO\t환자번호\t측정일시\t움직임지수\t자세\t재실\t부동시간\t이탈\t비고\n1\tSIM-A\t2026.06.01 09:00\t0\t앙와위\t재실\t0\t0\t\n', 'gateway_csv': '1;SIM-A;SIM-DEVICE;202606010900;0.5;0.7;u;0.1;good;;\n'}, {'motion_csv': 'NO\t환자번호\t측정일시\t움직임지수\t자세\t재실\t부동시간\t이탈\t비고\n2\tSIM-A\t2026.06.01 09:01\t0.2\t앙와위\t재실\t0\t0\t\n', 'gateway_csv': '2;SIM-A;SIM-DEVICE;202606010901;0.5;0.7;u;0.1;good;;\n'}, {'motion_csv': 'NO\t환자번호\t측정일시\t움직임지수\t자세\t재실\t부동시간\t이탈\t비고\n3\tSIM-A\t2026.06.01 09:02\t0.4\t앙와위\t재실\t0\t0\t\n', 'gateway_csv': '3;SIM-A;SIM-DEVICE;202606010902;0.5;0.7;u;0.1;good;;\n102;SIM-A;SIM-DEVICE;202606010902;0.5;0.9;u;0.1;good;;\n'}, {'motion_csv': 'NO\t환자번호\t측정일시\t움직임지수\t자세\t재실\t부동시간\t이탈\t비고\n4\tSIM-A\t2026.06.01 09:03\t0.6\t앙와위\t재실\t0\t0\t\n101\tSIM-A\t2026.06.01 09:03\t0.1\t앙와위\t재실\t0\t0\t\n', 'gateway_csv': '4;SIM-A;SIM-DEVICE;202606010903;0.5;0.7;u;0.1;good;;\n'}, {'motion_csv': 'NO\t환자번호\t측정일시\t움직임지수\t자세\t재실\t부동시간\t이탈\t비고\n5\tSIM-A\t2026.06.01 09:04\t\t-\tN/A\t\t미상\t\n', 'gateway_csv': '5;SIM-A;SIM-DEVICE;202606010904;;;u;;good;;\n'}, {'motion_csv': 'NO\t환자번호\t측정일시\t움직임지수\t자세\t재실\t부동시간\t이탈\t비고\n6\tSIM-A\t2026.06.01 09:05\t0.3\t앙와위\t재실\t0\t0\t\n', 'gateway_csv': '6;SIM-A;SIM-DEVICE;202606010905;0.5;0.7;u;0.1;good;;\n'}, {'motion_csv': 'NO\t환자번호\t측정일시\t움직임지수\t자세\t재실\t부동시간\t이탈\t비고\n7\tSIM-A\t2026.06.01 09:06\t0.5\t앙와위\t재실\t0\t0\t\n', 'gateway_csv': '7;SIM-A;SIM-DEVICE;202606010906;-1;0.7;u;0.1;poor;;\n'}, {'motion_csv': 'NO\t환자번호\t측정일시\t움직임지수\t자세\t재실\t부동시간\t이탈\t비고\n8\tSIM-A\t2026.06.01 09:07\t0.7\t미확인\t재실\t0\t0\t\n', 'gateway_csv': '8;SIM-A;SIM-DEVICE;202606010907;0.5;0.7;u;0.1;good;;\n'}, {'motion_csv': 'NO\t환자번호\t측정일시\t움직임지수\t자세\t재실\t부동시간\t이탈\t비고\n9\tSIM-A\t2026.06.01 09:08\t0.9\t앙와위\t재실\t0\t0\t\n', 'gateway_csv': '9;SIM-A;SIM-DEVICE;202606010908;0.5;0.7;u;0.1;good;;\n'}, {'motion_csv': 'NO\t환자번호\t측정일시\t움직임지수\t자세\t재실\t부동시간\t이탈\t비고\n10\tSIM-A\t2026.06.01 09:09\t0.4\t앙와위\t재실\t0\t0\t\n', 'gateway_csv': '10;SIM-A;SIM-DEVICE;202606010909;0.5;0.7;u;0.1;good;;\n'}]
+          LEGACY = {'예제-미달': {'model': 'Causal-MTAD', 'model_version': '1.0.0', 'timestamp': '2026-01-01T09:00:00+09:00', 'status': 'scored', 'score': 10.431463241577148, 'threshold': 10.456336975097656, 'threshold_policy': 'Val-p98', 'alert': False, 'history_minutes': 1, 'observed_channels': 13, 'missing_rate': 0.1875, 'warming_up': True, 'channel_scores': {'motion_index': 3.3198633193969727, 'motion_ma3': None, 'motion_residual_ma3': None, 'motion_delta1': None, 'immobility_raw': 3.6006791591644287, 'presence': 0.14014920592308044, 'exit_flag': 0.23588992655277252, 'posture_supine': 0.21818873286247253, 'posture_left_lateral': 0.28431180119514465, 'posture_right_lateral': 0.24591064453125, 'posture_prone': 0.26105010509490967, 'posture_sitting': 0.2402704954147339, 'posture_standing': 0.3536454737186432, 'gateway_c05': 3.9399032592773438, 'gateway_c06': 4.286405086517334, 'gateway_c08': 4.09152889251709}, 'top_channels': [{'channel': 'gateway_c06', 'score': 4.286405086517334}, {'channel': 'gateway_c08', 'score': 4.09152889251709}, {'channel': 'gateway_c05', 'score': 3.9399032592773438}], 'fall_status': 'unverified'}, '예제-이상': {'model': 'Causal-MTAD', 'model_version': '1.0.0', 'timestamp': '2026-01-01T09:01:00+09:00', 'status': 'scored', 'score': 11.434078216552734, 'threshold': 10.456336975097656, 'threshold_policy': 'Val-p98', 'alert': True, 'history_minutes': 2, 'observed_channels': 14, 'missing_rate': 0.125, 'warming_up': True, 'channel_scores': {'motion_index': 3.3440051078796387, 'motion_ma3': None, 'motion_residual_ma3': None, 'motion_delta1': 3.8576433658599854, 'immobility_raw': 3.6559348106384277, 'presence': 0.11998999863862991, 'exit_flag': 0.21369513869285583, 'posture_supine': 0.21922598779201508, 'posture_left_lateral': 0.28164663910865784, 'posture_right_lateral': 0.25289613008499146, 'posture_prone': 0.22410424053668976, 'posture_sitting': 0.20153860747814178, 'posture_standing': 0.30185967683792114, 'gateway_c05': 5.167208671569824, 'gateway_c06': 5.197470188140869, 'gateway_c08': 4.969992160797119}, 'top_channels': [{'channel': 'gateway_c06', 'score': 5.197470188140869}, {'channel': 'gateway_c05', 'score': 5.167208671569824}, {'channel': 'gateway_c08', 'score': 4.969992160797119}], 'fall_status': 'unverified'}, '예제-결측': {'model': 'Causal-MTAD', 'model_version': '1.0.0', 'timestamp': '2026-01-01T09:02:00+09:00', 'status': 'insufficient_data', 'score': None, 'threshold': 10.456336975097656, 'threshold_policy': 'Val-p98', 'alert': None, 'history_minutes': 3, 'observed_channels': 0, 'missing_rate': 1.0, 'warming_up': True, 'channel_scores': {'motion_index': None, 'motion_ma3': None, 'motion_residual_ma3': None, 'motion_delta1': None, 'immobility_raw': None, 'presence': None, 'exit_flag': None, 'posture_supine': None, 'posture_left_lateral': None, 'posture_right_lateral': None, 'posture_prone': None, 'posture_sitting': None, 'posture_standing': None, 'gateway_c05': None, 'gateway_c06': None, 'gateway_c08': None}, 'top_channels': [], 'fall_status': 'unverified'}}
+          FEATURES = ['motion_index', 'motion_ma3', 'motion_residual_ma3', 'motion_delta1', 'immobility_raw', 'presence', 'exit_flag', 'posture_supine', 'posture_left_lateral', 'posture_right_lateral', 'posture_prone', 'posture_sitting', 'posture_standing', 'gateway_c05', 'gateway_c06', 'gateway_c08']
+          BINARY = ['presence', 'exit_flag', 'posture_supine', 'posture_left_lateral', 'posture_right_lateral', 'posture_prone', 'posture_sitting', 'posture_standing']
+
+          MKEYS=("motion_index","posture","presence","immobility_raw","exit_flag","note")
+          GKEYS=("device","unit","quality","gateway_c05","gateway_c06","gateway_c08")
+          MAX_STATE=70000
+
+
+          def compact(obj):
+              return json.dumps(obj,ensure_ascii=False,separators=(",",":"),allow_nan=False)
+
+
+          def fresh():
+              return {"v":1,"patients":{}}
+
+
+          def decode_state(text):
+              if not text:
+                  return fresh()
+              obj=json.loads(text)
+              if obj.get("v")!=1 or not isinstance(obj.get("patients"),dict):
+                  raise ValueError("대화 상태의 형식을 확인하세요.")
+              return obj
+
+
+          def demo_packet(query,patients):
+              if query in ("10분 분석","원본예제"):
+                  return {"mode":"batch","motion_csv":DEMO_MOTION,"gateway_csv":DEMO_GATEWAY}
+              kinds={"다음 1분":("m","g"),"모션 1분":("m",),"게이트웨이 1분":("g",)}
+              if query not in kinds:
+                  return None
+              known=patients.get("SIM-A",{})
+              for packet in DEMO_MINUTES:
+                  patient,stamp,_,_=source_groups(packet["motion_csv"],packet["gateway_csv"],"2026-06")[0]
+                  record=known.get(stamp.isoformat(),{})
+                  kind=kinds[query]
+                  if not record.get("o") and any(s not in record for s in kind):
+                      return {"mode":"receive","motion_csv":packet["motion_csv"] if "m" in kind else "",
+                              "gateway_csv":packet["gateway_csv"] if "g" in kind else ""}
+              return {"mode":"retry"}
+
+
+          def read_query(query,patients):
+              q=query.strip()
+              if q in ("결과","다시 판정"):
+                  return {"mode":"show" if q=="결과" else "retry"}
+              demo=demo_packet(q,patients)
+              if demo is not None:
+                  return demo
+              if q.startswith("{"):
+                  obj=json.loads(q)
+                  if not isinstance(obj,dict):
+                      raise ValueError("한 개의 입력 객체가 필요합니다.")
+                  return obj
+              # Preserve tabs and blank final CSV columns.
+              sections={}
+              current=None
+              for line in query.splitlines():
+                  marker={"[모션]":"motion_csv","[게이트웨이]":"gateway_csv"}.get(line.strip())
+                  if marker:
+                      if marker in sections:
+                          raise ValueError("같은 입력 머리말이 두 번 나왔습니다.")
+                      current=marker
+                      sections[current]=[]
+                  elif current:
+                      sections[current].append(line)
+                  elif line.strip():
+                      raise ValueError("10분 분석, 다음 1분 또는 [모션]·[게이트웨이]로 시작하는 원본을 입력하세요.")
+              if not sections:
+                  raise ValueError("원본 또는 시연 명령을 입력하세요.")
+              return {k:"\n".join(lines) for k,lines in sections.items()}
+
+
+          def receive(query,saved):
+              try:
+                  state=decode_state(saved)
+                  patients=state["patients"]
+                  packet=read_query(query,patients)
+                  mode=packet.get("mode","receive")
+                  if mode in ("show","retry"):
+                      return saved or compact(state),mode,""
+                  if mode=="close":
+                      p=packet.get("patient_id","")
+                      t=datetime.fromisoformat(packet["timestamp"].replace("Z","+00:00"))
+                      if t.utcoffset() is None or t.second or t.microsecond:
+                          raise ValueError("마감할 분의 측정 시각과 시간대를 확인하세요.")
+                      entry=patients.get(p,{}).get(t.astimezone(KST).isoformat())
+                      if entry is None:
+                          raise ValueError("해당 환자·시각에 받은 센서 기록이 없습니다.")
+                      entry["closed"]=1
+                  elif mode in ("batch","receive"):
+                      m,g=packet.get("motion_csv",""),packet.get("gateway_csv","")
+                      if not isinstance(m,str) or not isinstance(g,str):
+                          raise ValueError("센서 CSV는 텍스트여야 합니다.")
+                      month=packet.get("measurement_month","2026-06")
+                      for patient,t,ms,gs in source_groups(m,g,month):
+                          stamp=t.isoformat()
+                          history=patients.setdefault(patient,{})
+                          entry=history.get(stamp)
+                          if entry is None:
+                              if any(s>stamp and "o" in r for s,r in history.items()):
+                                  raise ValueError("이미 판정한 시각보다 이전에 늦게 도착한 기록입니다.")
+                              entry=history[stamp]={}
+                          for side,records,keys in (("m",ms,MKEYS),("g",gs,GKEYS)):
+                              if not records:
+                                  continue
+                              values=[[r[k] for k in keys] for r in records]
+                              if side in entry:
+                                  if entry[side]!=values:
+                                      raise ValueError("같은 분·같은 센서의 원본 묶음이 이전 입력과 다릅니다.")
+                              elif entry.get("closed") or "o" in entry:
+                                  raise ValueError("이미 마감된 분에 늦게 온 센서 기록입니다.")
+                              else:
+                                  entry[side]=values
+                          if mode=="batch" or ("m" in entry and "g" in entry):
+                              entry["closed"]=1
+                  else:
+                      raise ValueError("지원하지 않는 입력 모드입니다.")
+                  text=compact(state)
+                  if len(text.encode())>MAX_STATE:
+                      raise ValueError("시연 대화의 저장 용량을 초과했습니다. 현재 구간을 보존하고 입력을 중단했습니다.")
+                  return text,"score",""
+              except (ValueError,TypeError,KeyError,AttributeError,csv.Error,OverflowError) as e:
+                  return saved or compact(fresh()),"error",str(e)
+
+
+
+          # RAW and RECEIVER are bundled from the validated project preprocessing implementation.
+
+          def pack_row(row):
+              return [row["device_id"], row["sequence_id"], row.get("gateway_quality_raw") or "",
+                      [row[name] if int(row[name+"_mask"]) else None for name in FEATURES]]
+
+          def unpack_row(patient, stamp, values):
+              device, segment, quality, channels = values
+              row = dict(patient_id=patient, timestamp=stamp, device_id=device, sequence_id=segment, gateway_quality_raw=quality)
+              for name, value in zip(FEATURES,channels):
+                  row[name],row[name+"_mask"] = value,int(value is not None)
+              return row
+
+          def normalized_input(r):
+              for name in ("patient_id","sequence_id"):
+                  if not isinstance(r.get(name),str) or not r[name].strip():
+                      raise ValueError("환자 또는 구간 식별자를 확인하세요.")
+              stamp=datetime.fromisoformat(str(r["timestamp"]).replace("Z","+00:00"))
+              if stamp.second or stamp.microsecond:
+                  raise ValueError("측정 시각은 분 경계여야 합니다.")
+              if stamp.tzinfo is None:
+                  stamp=stamp.replace(tzinfo=KST)
+              stamp=stamp.astimezone(KST).isoformat()
+              device=r.get("device_id")
+              if not device or not str(device).strip():
+                  return r["patient_id"],stamp,None
+              out=dict(r)
+              for name in FEATURES:
+                  mask=r[name+"_mask"]
+                  if mask not in ("0","1",0,1) or isinstance(mask,bool):
+                      raise ValueError(name+" 관측 마스크를 확인하세요.")
+                  value=None
+                  if int(mask):
+                      value=float(r[name])
+                      if not math.isfinite(value) or abs(value)>3.4e38 or (name in BINARY and value not in (0,1)):
+                          raise ValueError(name+" 관측값을 확인하세요.")
+                  out[name]=value
+              return r["patient_id"],stamp,pack_row(out)
+
+          def table(text):
+              text=text.lstrip("\ufeff").strip("\r\n")
+              if text.lstrip().startswith("|"):
+                  lines=[s.strip() for s in text.splitlines() if s.strip()]
+                  def cells(line): return [x.strip() for x in re.split(r"(?<!\\)\|",line.strip("|"))]
+                  if len(lines)<3 or not all(re.fullmatch(r":?-{2,}:?",c) for c in cells(lines[1])):
+                      raise ValueError("CSV 표 형식을 확인하세요. UTF-8 TXT로도 입력할 수 있습니다.")
+                  matrix=[cells(lines[0])]+[cells(line) for line in lines[2:]]
+                  if any(len(r)!=len(matrix[0]) for r in matrix):
+                      raise ValueError("표 열 수가 달라 원본 CSV 텍스트가 필요합니다.")
+                  buff=io.StringIO()
+                  csv.writer(buff).writerows(matrix)
+                  text=buff.getvalue()
+              reader=csv.DictReader(io.StringIO(text),strict=True)
+              required={"patient_id","device_id","sequence_id","timestamp",*FEATURES,*(n+"_mask" for n in FEATURES)}
+              if not required.issubset(reader.fieldnames or []) or len(set(reader.fieldnames))!=len(reader.fieldnames):
+                  raise ValueError("통합 CSV 헤더에서 식별자·16개 입력·16개 마스크를 확인하세요.")
+              rows=list(reader)
+              if not rows or any(None in row for row in rows):
+                  raise ValueError("통합 CSV의 행과 열 수를 확인하세요.")
+              return rows
+
+          def insert_table(state,rows):
+              for r in rows:
+                  patient,t,v=normalized_input(r)
+                  h=state["patients"].setdefault(patient,{})
+                  if t in h:
+                      if h[t].get("kind")!="csv" or h[t]["v"]!=v:
+                          raise ValueError("같은 환자·시각의 입력 출처 또는 값이 다릅니다.")
+                      continue
+                  if any(s>t and "o" in e for s,e in h.items()):
+                      raise ValueError("판정이 끝난 시각보다 앞선 기록입니다.")
+                  h[t]={"kind":"csv","closed":1,"v":v}
+              if any(len({e.get("kind","raw") for e in h.values()})>1 for h in state["patients"].values()):
+                  raise ValueError("한 환자의 원본과 통합 CSV는 각각 새 대화에서 비교하세요.")
+
+          def materialize(state):
+              available=[]
+              for patient,h in state["patients"].items():
+                  prep=RawPreprocessor()
+                  last_by_key={}
+                  for t,e in sorted(h.items()):
+                      if not e.get("closed"): break
+                      if e.get("kind")=="csv":
+                          v=e["v"]
+                      else:
+                          row=prep.step(patient,datetime.fromisoformat(t),
+                                        [dict(zip(MKEYS,a)) for a in e.get("m",[])],
+                                        [dict(zip(GKEYS,a)) for a in e.get("g",[])])
+                          v=None if "input_hold" in row else pack_row(row)
+                      if v is not None:
+                          key=tuple(v[:2])
+                          if key in last_by_key and datetime.fromisoformat(t)-datetime.fromisoformat(last_by_key[key])!=timedelta(minutes=1):
+                              raise ValueError("같은 장비·구간의 시각이 불연속입니다. CSV 구간 ID를 확인하세요.")
+                          last_by_key[key]=t
+                      available.append([t,patient,v])
+              return sorted(available, key=lambda a:(a[0],a[1]))
+
+          def response(state,mode,notice="",body=None,targets=None,reference=""):
+              data=compact(state)
+              if len(data.encode())>70000: raise ValueError("시연 대화의 70 KB 한도를 넘었습니다. 구간을 나눠 새 대화에서 시작하세요.")
+              req=compact(body or {})
+              if len(req.encode())>70000: raise ValueError("모델 문맥이 시연 용량을 넘었습니다. 더 짧은 독립 구간으로 시연하세요.")
+              return dict(draft=data,mode=mode,notice=notice,request=req,targets=compact(targets or []),reference=reference)
+
+          def main(query,saved,endpoint):
+              state=decode_state(saved)
+              try:
+                  q=query.strip()
+                  count=10
+                  reference=""
+                  if q in ("모니터","결과","전체 기록","알림 목록","알림 확인","최근 결과 JSON","참고 결과 JSON"):
+                      return response(state,"view",q)
+                  if q=="예제-이상" or q=="예제-미달" or q=="예제-결측":
+                      return response(state,"reference","저장된 가상 모델 결과",reference=compact(LEGACY[q]))
+                  packet=json.loads(q) if q.startswith("{") else None
+                  if isinstance(packet,dict) and "model" in packet:
+                      return response(state,"reference","입력한 모델 결과",reference=compact(packet))
+                  if isinstance(packet,dict) and packet.get("sample_only") is True:
+                      if state.get("origin","fixture")!="fixture" or not ("csv" in packet or {"motion_csv","gateway_csv"}<=packet.keys()):
+                          raise ValueError("파일 시연은 새 대화에 가상 통합 CSV 또는 가상 원본 두 개를 첨부하세요.")
+                      rows=table(packet["csv"]) if "csv" in packet else prepare(packet["motion_csv"],packet["gateway_csv"],"2026-06")
+                      expected=[normalized_input(r) for r in prepare(DEMO_MOTION,DEMO_GATEWAY,"2026-06")]
+                      if sorted([normalized_input(r) for r in rows],key=lambda v:(v[0],v[1]))!=expected:
+                          raise ValueError("지정된 가상 10분과 입력·마스크·구간이 다릅니다. 기준표를 적용할 수 없습니다.")
+                      if any(any(e.get("kind")!="csv" for e in h.values()) for h in state["patients"].values()):
+                          raise ValueError("파일 시연은 새 대화에서 시작하세요.")
+                      state["origin"]="fixture"
+                      packet={"minutes":rows,"play":"load"}
+                  elif q in ("10분 시연","시연 1분"):
+                      if state.get("origin","fixture")!="fixture" or (state["patients"] and "origin" not in state):
+                          raise ValueError("가상 시연은 새 대화에서 시작하세요.")
+                      state["origin"]="fixture"
+                      packet=None if state["patients"] else {"mode":"batch","motion_csv":DEMO_MOTION,"gateway_csv":DEMO_GATEWAY}
+                      count=1 if q=="시연 1분" else 10
+                  elif q in ("다음 1분","10분 재생","다시 판정","전체 재생"):
+                      count=1 if q=="다음 1분" else (80 if q=="전체 재생" else 10)
+                      packet=None
+                  else:
+                      if state.get("origin")=="fixture":
+                          raise ValueError("실제 입력은 새 대화에서 시작하세요. 이 대화는 가상 시연용입니다.")
+                      state["origin"]="live"
+                      if q=="가상 원본 API":
+                          packet={"mode":"batch","motion_csv":DEMO_MOTION,"gateway_csv":DEMO_GATEWAY}
+                      elif q in ("모션 1분","게이트웨이 1분"):
+                          packet=demo_packet(q,state["patients"])
+                      elif q.startswith("[통합CSV]"):
+                          packet={"csv":q.split("\n",1)[-1]}
+                      elif packet is None and ("patient_id" in q.splitlines()[0] if q else False):
+                          packet={"csv":q}
+                      elif packet is None:
+                          packet=read_query(query,state["patients"])
+                  if packet is not None:
+                      if not isinstance(packet,dict): raise ValueError("입력은 한 개의 객체여야 합니다.")
+                      ingest=packet.get("play","now")
+                      if ingest not in ("now","load","one","all"): raise ValueError("재생 방식을 확인하세요.")
+                      if "csv" in packet or "minutes" in packet:
+                          rows=table(packet["csv"]) if "csv" in packet else packet["minutes"]
+                          if not isinstance(rows,list) or not rows: raise ValueError("센서 행이 필요합니다.")
+                          insert_table(state,rows)
+                      elif packet.get("mode")!="retry":
+                          prior=compact(state)
+                          draft,action,msg=receive(compact(packet),prior)
+                          if action=="error": raise ValueError(msg)
+                          state=decode_state(draft)
+                          if any(any(e.get("kind")=="csv" for e in h.values()) and
+                                 any("m" in e or "g" in e for e in h.values()) for h in state["patients"].values()):
+                              raise ValueError("같은 환자에 대해 입력 방식을 변경하려면 새 대화를 사용하세요.")
+                      if ingest=="load": count=0
+                      if ingest=="one": count=1
+                      if ingest=="all": count=80
+                  available=materialize(state)
+                  pending=[a for a in available if "o" not in state["patients"][a[1]][a[0]]]
+                  times=sorted({a[0] for a in pending})[:count]
+                  target=[a for a in pending if a[0] in times]
+                  if len(target)>80: raise ValueError("한 번에 최대 80개 환자·분까지 처리할 수 있습니다. 다음 1분을 선택하세요.")
+                  if not target:
+                      return response(state,"view","입력 접수 · 재생 또는 수신 대기" if pending else "접수 상태")
+                  keys=[[p,t,v[0] if v else "",v[1] if v else ""] for t,p,v in target]
+                  until={}
+                  for p,t,d,s in keys:
+                      if d: until[(p,d,s)]=t
+                  context=[[p,t,*v,[int(x is not None) for x in v[3]]] for t,p,v in available if v and t<=until.get((p,v[0],v[1]),"")]
+                  body=dict(rows=context,targets=[k for k in keys if k[2]])
+                  if not body["targets"]: mode="identity"
+                  elif state.get("origin")=="fixture": mode="demo"
+                  elif endpoint and endpoint.strip(): mode="http"
+                  else: mode="offline"
+                  return response(state,mode,body=body,targets=keys)
+              except (ValueError,TypeError,KeyError,AttributeError,IndexError,OverflowError,csv.Error,RecursionError) as e:
+                  return response(decode_state(saved),"error",str(e) or "입력 규격을 확인하세요.")
+        code_language: python3
+        desc: ''
+        outputs:
+          draft:
+            children: null
+            type: string
+          mode:
+            children: null
+            type: string
+          notice:
+            children: null
+            type: string
+          reference:
+            children: null
+            type: string
+          request:
+            children: null
+            type: string
+          targets:
+            children: null
+            type: string
+        title: 1분 정렬 · 센서 특징 및 결측 마스크 생성
+        type: code
+        variables:
+        - value_selector:
+          - '2006'
+          - output
+          variable: query
+        - value_selector:
+          - conversation
+          - sensor_session
+          variable: saved
+        - value_selector:
+          - env
+          - MTAD_INFER_URL
+          variable: endpoint
+      height: 90
+      id: '2007'
+      position:
+        x: 2320
+        y: 100
+      type: custom
+      width: 250
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: 02f1a6dd-961e-506c-852a-3d63468bf18b
+            value: http
+            varType: string
+            variable_selector:
+            - '2007'
+            - mode
+          id: 'true'
+          logical_operator: and
+        desc: ''
+        title: 추론 호출 여부
+        type: if-else
+      height: 90
+      id: '2008'
+      position:
+        x: 2710
+        y: 100
+      type: custom
+      width: 250
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - key: ''
+            type: text
+            value: '{{#2007.request#}}'
+          type: json
+        desc: ''
+        error_strategy: fail-branch
+        headers: |-
+          Content-Type: application/json
+          Authorization: Bearer {{#env.MTAD_API_TOKEN#}}
+        method: post
+        params: ''
+        retry_config:
+          max_retries: 0
+          retry_enabled: false
+          retry_interval: 100
+        ssl_verify: true
+        timeout:
+          connect: 5
+          read: 45
+          write: 15
+        title: Causal-MTAD 실시간 추론 API
+        type: http-request
+        url: '{{#env.MTAD_INFER_URL#}}'
+      height: 90
+      id: '2009'
+      position:
+        x: 3100
+        y: 100
+      type: custom
+      width: 250
+    - data:
+        code: |
+          def main(body, status):
+              return {'value':body if status==200 else '{}'}
+        code_language: python3
+        desc: ''
+        outputs:
+          value:
+            children: null
+            type: string
+        title: 응답 상태 확인
+        type: code
+        variables:
+        - value_selector:
+          - '2009'
+          - body
+          variable: body
+        - value_selector:
+          - '2009'
+          - status_code
+          variable: status
+      height: 90
+      id: '2010'
+      position:
+        x: 3490
+        y: 100
+      type: custom
+      width: 250
+    - data:
+        code: |
+          def main():
+              return {'value':'{}'}
+        code_language: python3
+        desc: ''
+        outputs:
+          value:
+            children: null
+            type: string
+        title: 연결 실패 접수
+        type: code
+        variables: []
+      height: 90
+      id: '2011'
+      position:
+        x: 3490
+        y: 542
+      type: custom
+      width: 250
+    - data:
+        code: |
+          def main():
+              return {'value':'{}'}
+        code_language: python3
+        desc: ''
+        outputs:
+          value:
+            children: null
+            type: string
+        title: 플랫폼 내부 처리
+        type: code
+        variables: []
+      height: 90
+      id: '2012'
+      position:
+        x: 3100
+        y: 542
+      type: custom
+      width: 250
+    - data:
+        advanced_settings:
+          group_enabled: false
+          groups: []
+        desc: ''
+        output_type: string
+        title: 처리 결과 결합
+        type: variable-aggregator
+        variables:
+        - - '2010'
+          - value
+        - - '2011'
+          - value
+        - - '2012'
+          - value
+      height: 90
+      id: '2013'
+      position:
+        x: 3880
+        y: 100
+      type: custom
+      width: 250
+    - data:
+        code: |
+          from datetime import datetime
+          import json
+          import math
+
+          LIMITS = {'Val-p95': 7.3589091300964355, 'Val-p98': 10.456336975097656, 'Val-p99': 10.611021995544434, 'Val-p99.5': 10.730966567993164, 'Val-Best-F1': 10.724281311035156}
+          FEATURES = ('motion_index', 'motion_ma3', 'motion_residual_ma3', 'motion_delta1', 'immobility_raw', 'presence', 'exit_flag', 'posture_supine', 'posture_left_lateral', 'posture_right_lateral', 'posture_prone', 'posture_sitting', 'posture_standing', 'gateway_c05', 'gateway_c06', 'gateway_c08')
+
+
+          def finite(value):
+              return type(value) in (int, float) and math.isfinite(value)
+
+
+          def classify(r):
+              if r["model"] != "Causal-MTAD" or r["model_version"] != "1.0.0" or r["fall_status"] != "unverified":
+                  raise ValueError
+              timestamp = datetime.fromisoformat(r["timestamp"].replace("Z", "+00:00"))
+              if timestamp.utcoffset() is None or timestamp.second or timestamp.microsecond:
+                  raise ValueError
+              threshold = r["threshold"]
+              if not finite(threshold) or threshold != LIMITS[r["threshold_policy"]]:
+                  raise ValueError
+              count, hist = r["observed_channels"], r["history_minutes"]
+              if type(count) is not int or not 0 <= count <= 16 or type(hist) is not int or not 1 <= hist <= 60:
+                  raise ValueError
+              if r["warming_up"] is not (hist < 60) or r["missing_rate"] != 1 - count / 16:
+                  raise ValueError
+              channels = r["channel_scores"]
+              if not isinstance(channels, dict) or set(channels) != set(FEATURES):
+                  raise ValueError
+              observed = [name for name in FEATURES if channels[name] is not None]
+              if len(observed) != count or any(not finite(channels[k]) for k in observed):
+                  raise ValueError
+              expected = sorted(observed, key=channels.get, reverse=True)[:3]
+              if r["top_channels"] != [{"channel": k, "score": channels[k]} for k in expected]:
+                  raise ValueError
+              if count == 0:
+                  if r["status"] != "insufficient_data" or r["score"] is not None or r["alert"] is not None:
+                      raise ValueError
+                  return "hold", "관측 부족으로 판정 보류"
+              if r["status"] != "scored" or not finite(r["score"]) or r["alert"] is not (r["score"] >= threshold):
+                  raise ValueError
+              return ("alert", "움직임 이상 감지") if r["alert"] else ("below", "이상 기준 미도달")
+
+
+
+          def compact(obj):
+              return json.dumps(obj,ensure_ascii=False,separators=(",",":"),allow_nan=False)
+          DEMO_RESULTS = {'2026-06-01T09:00:00+09:00': {'model': 'Causal-MTAD', 'model_version': '1.0.0', 'timestamp': '2026-06-01T09:00:00+09:00', 'status': 'scored', 'score': 10.431463241577148, 'threshold': 10.456336975097656, 'threshold_policy': 'Val-p98', 'alert': False, 'history_minutes': 1, 'observed_channels': 13, 'missing_rate': 0.1875, 'warming_up': True, 'channel_scores': {'motion_index': 3.404679298400879, 'motion_ma3': None, 'motion_residual_ma3': None, 'motion_delta1': None, 'immobility_raw': 3.71724796295166, 'presence': 0.12015035003423691, 'exit_flag': 0.22201745212078094, 'posture_supine': 0.19641882181167603, 'posture_left_lateral': 0.2599703073501587, 'posture_right_lateral': 0.2247488647699356, 'posture_prone': 0.22658053040504456, 'posture_sitting': 0.2081928253173828, 'posture_standing': 0.30776238441467285, 'gateway_c05': 3.963305711746216, 'gateway_c06': 4.32407808303833, 'gateway_c08': 4.10223388671875}, 'top_channels': [{'channel': 'gateway_c06', 'score': 4.32407808303833}, {'channel': 'gateway_c08', 'score': 4.10223388671875}, {'channel': 'gateway_c05', 'score': 3.963305711746216}], 'fall_status': 'unverified'}, '2026-06-01T09:01:00+09:00': {'model': 'Causal-MTAD', 'model_version': '1.0.0', 'timestamp': '2026-06-01T09:01:00+09:00', 'status': 'scored', 'score': 11.429892539978027, 'threshold': 10.456336975097656, 'threshold_policy': 'Val-p98', 'alert': True, 'history_minutes': 2, 'observed_channels': 14, 'missing_rate': 0.125, 'warming_up': True, 'channel_scores': {'motion_index': 3.388427734375, 'motion_ma3': None, 'motion_residual_ma3': None, 'motion_delta1': 3.860771894454956, 'immobility_raw': 3.720277786254883, 'presence': 0.1639745533466339, 'exit_flag': 0.19816145300865173, 'posture_supine': 0.1989731341600418, 'posture_left_lateral': 0.23838770389556885, 'posture_right_lateral': 0.21549537777900696, 'posture_prone': 0.1947695016860962, 'posture_sitting': 0.17704208195209503, 'posture_standing': 0.2721044719219208, 'gateway_c05': 5.15544319152832, 'gateway_c06': 5.183129787445068, 'gateway_c08': 4.939781188964844}, 'top_channels': [{'channel': 'gateway_c06', 'score': 5.183129787445068}, {'channel': 'gateway_c05', 'score': 5.15544319152832}, {'channel': 'gateway_c08', 'score': 4.939781188964844}], 'fall_status': 'unverified'}, '2026-06-01T09:02:00+09:00': {'model': 'Causal-MTAD', 'model_version': '1.0.0', 'timestamp': '2026-06-01T09:02:00+09:00', 'status': 'scored', 'score': 11.552602767944336, 'threshold': 10.456336975097656, 'threshold_policy': 'Val-p98', 'alert': True, 'history_minutes': 3, 'observed_channels': 16, 'missing_rate': 0.0, 'warming_up': True, 'channel_scores': {'motion_index': 3.483243942260742, 'motion_ma3': 3.7303595542907715, 'motion_residual_ma3': 3.817829132080078, 'motion_delta1': 3.8259530067443848, 'immobility_raw': 3.7254691123962402, 'presence': 0.18391597270965576, 'exit_flag': 0.18663866817951202, 'posture_supine': 0.17979781329631805, 'posture_left_lateral': 0.2266087830066681, 'posture_right_lateral': 0.19494079053401947, 'posture_prone': 0.16447146236896515, 'posture_sitting': 0.15738768875598907, 'posture_standing': 0.23927778005599976, 'gateway_c05': 5.0970001220703125, 'gateway_c06': 5.130934715270996, 'gateway_c08': 4.910399436950684}, 'top_channels': [{'channel': 'gateway_c06', 'score': 5.130934715270996}, {'channel': 'gateway_c05', 'score': 5.0970001220703125}, {'channel': 'gateway_c08', 'score': 4.910399436950684}], 'fall_status': 'unverified'}, '2026-06-01T09:03:00+09:00': {'model': 'Causal-MTAD', 'model_version': '1.0.0', 'timestamp': '2026-06-01T09:03:00+09:00', 'status': 'scored', 'score': 11.691078186035156, 'threshold': 10.456336975097656, 'threshold_policy': 'Val-p98', 'alert': True, 'history_minutes': 4, 'observed_channels': 12, 'missing_rate': 0.25, 'warming_up': True, 'channel_scores': {'motion_index': None, 'motion_ma3': None, 'motion_residual_ma3': None, 'motion_delta1': None, 'immobility_raw': 3.7746973037719727, 'presence': 0.14269481599330902, 'exit_flag': 0.19197243452072144, 'posture_supine': 0.18965283036231995, 'posture_left_lateral': 0.2308518886566162, 'posture_right_lateral': 0.19958633184432983, 'posture_prone': 0.16478852927684784, 'posture_sitting': 0.16554613411426544, 'posture_standing': 0.2577400803565979, 'gateway_c05': 5.182085990905762, 'gateway_c06': 5.244261264801025, 'gateway_c08': 4.982812404632568}, 'top_channels': [{'channel': 'gateway_c06', 'score': 5.244261264801025}, {'channel': 'gateway_c05', 'score': 5.182085990905762}, {'channel': 'gateway_c08', 'score': 4.982812404632568}], 'fall_status': 'unverified'}, '2026-06-01T09:04:00+09:00': {'model': 'Causal-MTAD', 'model_version': '1.0.0', 'timestamp': '2026-06-01T09:04:00+09:00', 'status': 'insufficient_data', 'score': None, 'threshold': 10.456336975097656, 'threshold_policy': 'Val-p98', 'alert': None, 'history_minutes': 5, 'observed_channels': 0, 'missing_rate': 1.0, 'warming_up': True, 'channel_scores': {'motion_index': None, 'motion_ma3': None, 'motion_residual_ma3': None, 'motion_delta1': None, 'immobility_raw': None, 'presence': None, 'exit_flag': None, 'posture_supine': None, 'posture_left_lateral': None, 'posture_right_lateral': None, 'posture_prone': None, 'posture_sitting': None, 'posture_standing': None, 'gateway_c05': None, 'gateway_c06': None, 'gateway_c08': None}, 'top_channels': [], 'fall_status': 'unverified'}, '2026-06-01T09:05:00+09:00': {'model': 'Causal-MTAD', 'model_version': '1.0.0', 'timestamp': '2026-06-01T09:05:00+09:00', 'status': 'scored', 'score': 9.968995094299316, 'threshold': 10.456336975097656, 'threshold_policy': 'Val-p98', 'alert': False, 'history_minutes': 6, 'observed_channels': 13, 'missing_rate': 0.1875, 'warming_up': True, 'channel_scores': {'motion_index': 3.1800029277801514, 'motion_ma3': None, 'motion_residual_ma3': None, 'motion_delta1': None, 'immobility_raw': 3.636561393737793, 'presence': 0.10349351167678833, 'exit_flag': 0.15313762426376343, 'posture_supine': 0.17683343589305878, 'posture_left_lateral': 0.19373385608196259, 'posture_right_lateral': 0.15703532099723816, 'posture_prone': 0.13234756886959076, 'posture_sitting': 0.13709691166877747, 'posture_standing': 0.1956600546836853, 'gateway_c05': 5.086673736572266, 'gateway_c06': 5.187821865081787, 'gateway_c08': 4.880039691925049}, 'top_channels': [{'channel': 'gateway_c06', 'score': 5.187821865081787}, {'channel': 'gateway_c05', 'score': 5.086673736572266}, {'channel': 'gateway_c08', 'score': 4.880039691925049}], 'fall_status': 'unverified'}, '2026-06-01T09:06:00+09:00': {'model': 'Causal-MTAD', 'model_version': '1.0.0', 'timestamp': '2026-06-01T09:06:00+09:00', 'status': 'scored', 'score': 11.054883003234863, 'threshold': 10.456336975097656, 'threshold_policy': 'Val-p98', 'alert': True, 'history_minutes': 7, 'observed_channels': 13, 'missing_rate': 0.1875, 'warming_up': True, 'channel_scores': {'motion_index': 3.2651898860931396, 'motion_ma3': None, 'motion_residual_ma3': None, 'motion_delta1': 3.6646509170532227, 'immobility_raw': 3.569727897644043, 'presence': 0.07617203146219254, 'exit_flag': 0.10863127559423447, 'posture_supine': 0.12666496634483337, 'posture_left_lateral': 0.15341997146606445, 'posture_right_lateral': 0.12481219321489334, 'posture_prone': 0.09964495897293091, 'posture_sitting': 0.09847242385149002, 'posture_standing': 0.142591655254364, 'gateway_c05': None, 'gateway_c06': 5.09613561630249, 'gateway_c08': 4.776500701904297}, 'top_channels': [{'channel': 'gateway_c06', 'score': 5.09613561630249}, {'channel': 'gateway_c08', 'score': 4.776500701904297}, {'channel': 'motion_delta1', 'score': 3.6646509170532227}], 'fall_status': 'unverified'}, '2026-06-01T09:07:00+09:00': {'model': 'Causal-MTAD', 'model_version': '1.0.0', 'timestamp': '2026-06-01T09:07:00+09:00', 'status': 'scored', 'score': 11.906938552856445, 'threshold': 10.456336975097656, 'threshold_policy': 'Val-p98', 'alert': True, 'history_minutes': 8, 'observed_channels': 10, 'missing_rate': 0.375, 'warming_up': True, 'channel_scores': {'motion_index': 3.5214619636535645, 'motion_ma3': 3.8052361011505127, 'motion_residual_ma3': 3.7168216705322266, 'motion_delta1': 3.604170799255371, 'immobility_raw': 3.717038631439209, 'presence': 0.07357616722583771, 'exit_flag': 0.12746082246303558, 'posture_supine': None, 'posture_left_lateral': None, 'posture_right_lateral': None, 'posture_prone': None, 'posture_sitting': None, 'posture_standing': None, 'gateway_c05': 5.040782451629639, 'gateway_c06': 5.095347881317139, 'gateway_c08': 4.757632255554199}, 'top_channels': [{'channel': 'gateway_c06', 'score': 5.095347881317139}, {'channel': 'gateway_c05', 'score': 5.040782451629639}, {'channel': 'gateway_c08', 'score': 4.757632255554199}], 'fall_status': 'unverified'}, '2026-06-01T09:08:00+09:00': {'model': 'Causal-MTAD', 'model_version': '1.0.0', 'timestamp': '2026-06-01T09:08:00+09:00', 'status': 'scored', 'score': 11.795485496520996, 'threshold': 10.456336975097656, 'threshold_policy': 'Val-p98', 'alert': True, 'history_minutes': 9, 'observed_channels': 16, 'missing_rate': 0.0, 'warming_up': True, 'channel_scores': {'motion_index': 3.7843222618103027, 'motion_ma3': 4.12497091293335, 'motion_residual_ma3': 3.747379779815674, 'motion_delta1': 3.6166467666625977, 'immobility_raw': 3.7154059410095215, 'presence': 0.06540874391794205, 'exit_flag': 0.11785922199487686, 'posture_supine': 0.11541938036680222, 'posture_left_lateral': 0.15948040783405304, 'posture_right_lateral': 0.12526796758174896, 'posture_prone': 0.10163688659667969, 'posture_sitting': 0.09756356477737427, 'posture_standing': 0.13784608244895935, 'gateway_c05': 5.015965461730957, 'gateway_c06': 5.084420680999756, 'gateway_c08': 4.752203464508057}, 'top_channels': [{'channel': 'gateway_c06', 'score': 5.084420680999756}, {'channel': 'gateway_c05', 'score': 5.015965461730957}, {'channel': 'gateway_c08', 'score': 4.752203464508057}], 'fall_status': 'unverified'}, '2026-06-01T09:09:00+09:00': {'model': 'Causal-MTAD', 'model_version': '1.0.0', 'timestamp': '2026-06-01T09:09:00+09:00', 'status': 'scored', 'score': 11.745437622070312, 'threshold': 10.456336975097656, 'threshold_policy': 'Val-p98', 'alert': True, 'history_minutes': 10, 'observed_channels': 16, 'missing_rate': 0.0, 'warming_up': True, 'channel_scores': {'motion_index': 3.319844961166382, 'motion_ma3': 4.147594451904297, 'motion_residual_ma3': 3.8254716396331787, 'motion_delta1': 3.938406229019165, 'immobility_raw': 3.749448299407959, 'presence': 0.06971295177936554, 'exit_flag': 0.12364175170660019, 'posture_supine': 0.1193460002541542, 'posture_left_lateral': 0.15966865420341492, 'posture_right_lateral': 0.13172787427902222, 'posture_prone': 0.112666055560112, 'posture_sitting': 0.10591303557157516, 'posture_standing': 0.14514978229999542, 'gateway_c05': 5.084098815917969, 'gateway_c06': 5.160147666931152, 'gateway_c08': 4.782249927520752}, 'top_channels': [{'channel': 'gateway_c06', 'score': 5.160147666931152}, {'channel': 'gateway_c05', 'score': 5.084098815917969}, {'channel': 'gateway_c08', 'score': 4.782249927520752}], 'fall_status': 'unverified'}}
+          def validated_fields(result):
+              fields=("model","model_version","timestamp","status","score","threshold","threshold_policy","alert","history_minutes","observed_channels","missing_rate","warming_up","channel_scores","top_channels","fall_status")
+              return {key:result[key] for key in fields}
+
+          def finish(draft,mode,notice,targets,reference,reply,saved):
+              state=json.loads(draft)
+              keys=json.loads(targets)
+              source="SmartBIG 수신 기록"
+              route="monitor"
+              message=notice
+              newly=[]
+              current_result=None
+              if mode=="reference":
+                  result=json.loads(reference)
+                  reference_route,_=classify(result)
+                  if result["threshold_policy"]!="Val-p98": raise ValueError("공통 임계값 Val-p98을 확인하세요.")
+                  source=notice+" · 참고 표시"
+                  state["reference"]={"route":reference_route,"score":result["score"],"timestamp":result["timestamp"],"json":validated_fields(result)}
+                  message="별도 참고 결과 · "+result["timestamp"]+" · "+("점수 없음" if result["score"] is None else f'{result["score"]:.4f}점')
+                  current_result=result
+              elif mode in ("http","demo","identity"):
+                  if mode=="http":
+                      try: envelope=json.loads(reply)
+                      except (ValueError,TypeError): envelope={}
+                      if envelope.get("ok") is not True:
+                          return failed(state,"API 응답을 확인하세요. 원본과 재생 위치를 보관했습니다.","offline")
+                  elif mode=="demo":
+                      if state.get("origin")!="fixture":
+                          raise ValueError("가상 시연 대화를 확인하세요.")
+                      envelope={"results":[{"key":k,"result":DEMO_RESULTS[k[1]]} for k in keys if k[2]]}
+                  else: envelope={"results":[]}
+                  items=envelope["results"]
+                  expected=[k for k in keys if k[2]]
+                  if not isinstance(items,list) or [x["key"] for x in items]!=expected:
+                      raise ValueError("요청한 환자·장비·구간·시각과 모델 응답이 다릅니다.")
+                  responses=iter(items)
+                  for patient,stamp,device,segment in keys:
+                      entry=state["patients"][patient][stamp]
+                      if "o" in entry: raise ValueError("중복 판정 응답입니다.")
+                      if device:
+                          r=next(responses)["result"]
+                          label,_=classify(r)
+                          if r["threshold_policy"]!="Val-p98" or r["timestamp"]!=stamp:
+                              raise ValueError("분 시각 또는 고정 임계값이 일치하지 않습니다.")
+                          current_result=r
+                          state["last_model"]={"json":validated_fields(r),"source":"모델 API 직접 추론" if mode=="http" else "가상 기준표 재생","patient":patient}
+                          info=[label,r["score"],r["history_minutes"],r["observed_channels"],[x["channel"] for x in r["top_channels"]]]
+                      else:
+                          label="identity"
+                          info=[label,None,0,0,[]]
+                          current_result=None
+                      entry["o"]=[*info,device,segment]
+                      newly.append((patient,stamp))
+                      route=label
+                  source={"http":"모델 API 직접 추론","demo":"가상 원본 · 사전 계산한 모델 출력 재생","identity":"장비 식별 검사"}[mode]
+                  message=f"이번 처리 {len(keys)}분 · "+("가상 기준표 재생" if mode=="demo" else f"모델 응답 {len(expected)}건")
+              elif mode=="offline":
+                  return failed(state,"모델 API 주소 미설정 · 원본을 대기 상태로 보관했습니다.","offline")
+              elif mode=="error":
+                  return failed(state,message,"error")
+              if mode=="view" and notice in ("최근 결과 JSON","참고 결과 JSON"):
+                  record=state.get("reference" if notice=="참고 결과 JSON" else "last_model",{})
+                  current_result=record.get("json")
+                  source=record.get("source","별도 참고 JSON" if notice=="참고 결과 JSON" else "결과 조회")
+                  message=("```json\n"+json.dumps(current_result,ensure_ascii=False,indent=2)+"\n```") if current_result else "조회할 모델 결과가 없습니다."
+              if mode=="view" and notice=="알림 확인":
+                  state["ack"]=[[e[1],e[0]] for e in events(state)[1]]
+                  message="현재까지 표시된 이상 시작 기록을 확인했습니다."
+              return render(state,route,source,message,newly,current_result,notice=="알림 목록")
+
+          def events(state):
+              records=[]
+              alarms=[]
+              for p,h in state["patients"].items():
+                  active=False
+                  last=None
+                  for t,e in sorted(h.items()):
+                      if "o" not in e: continue
+                      kind,score,hist,observed,top,d,s=e["o"]
+                      if last!=(d,s): active=False
+                      last=(d,s)
+                      new=kind=="alert" and not active
+                      if kind!="hold": active=kind=="alert"
+                      row=(t,p,kind,score,hist,observed,top,new)
+                      records.append(row)
+                      if new: alarms.append(row)
+              return sorted(records), sorted(alarms)
+
+          LABELS={"alert":"움직임 이상 감지","below":"이상 기준 미도달","hold":"관측 부족 · 판정 보류","identity":"장비 식별 보류",
+                  "offline":"모델 연결 대기","error":"입력·응답 확인","monitor":"모니터링"}
+
+          def render(state,route,source,message,newly,result=None,alerts_only=False):
+              records,alarms=events(state)
+              new=set(newly)
+              active_alerts=[e for e in alarms if (e[1],e[0]) in new]
+              if active_alerts: route="alert"
+              ack={tuple(x) for x in state.get("ack",[])}
+              pending=[(p,t,e) for p,h in state["patients"].items() for t,e in h.items() if "o" not in e]
+              counts={k:sum(r[2]==k for r in records) for k in ("alert","below","hold","identity")}
+              lines=[source,message]
+              if state.get("origin")=="fixture": lines.append("시연 원본 10분 · 고정된 가상 모델 결과")
+              if active_alerts:
+                  lines.append("새 이상 구간이 감지되었습니다. 해당 시각의 센서 기록과 관찰 내용을 확인하세요.")
+                  lines.extend("화면 알림 · "+r[1]+" · "+r[0]+" · "+format(r[3],".4f")+"점" for r in active_alerts)
+              lines.append(f"누적 {len(records)}분 · 이상 {counts['alert']}분 · 기준 미달 {counts['below']}분 · 관측 보류 {counts['hold']}분 · 장비 보류 {counts['identity']}분 · 대기 {len(pending)}분")
+              if message=="모니터":
+                  lines.append("환자별 최신 센서 상태")
+                  if not state["patients"]:
+                      lines.append("접수된 센서 기록이 없습니다.")
+                  for patient, entries in sorted(state["patients"].items()):
+                      stamp, entry = max(entries.items())
+                      outcome = entry.get("o")
+                      if outcome is None:
+                          lines.append(f"{patient} · {stamp} · 처리 대기")
+                          continue
+                      kind, score, history, observed, _, device, _ = outcome
+                      detail = f"{score:.4f}점" if score is not None else "점수 보류"
+                      warmup = " · 초기 관측" if 0 < history < 60 else ""
+                      lines.append(f"{patient} · {device or '장비 미식별'} · {stamp} · {LABELS[kind]} · {detail} · 관측 {observed}/16{warmup}")
+              if pending:
+                  p,t,e=sorted(pending,key=lambda v:(v[1],v[0]))[0]
+                  need="처리" if e.get("closed") else ("게이트웨이" if "m" in e else "모션")
+                  lines.append(f"다음 대기 · {p} {t} · {need}")
+              lines.append(f"이상 구간 {len(alarms)}건 · 미확인 {sum((r[1],r[0]) not in ack for r in alarms)}건")
+              for t,p,kind,score,hist,observed,top,new_start in (alarms if alerts_only or message=="전체 기록" else alarms[-12:]):
+                  lines.append(f"{t} · {p} · 이상 시작 · {score:.4f}점 · "+("확인" if (p,t) in ack else "미확인"))
+              if records and not alerts_only:
+                  lines.append("전체 분별 기록" if message=="전체 기록" else "최근 분별 기록")
+                  for t,p,kind,score,hist,obs,top,new_start in (records if message=="전체 기록" else records[-10:]):
+                      val="점수 보류" if score is None else f"{score:.4f}점"
+                      lines.append(f"{t[11:16]} · {p} · {LABELS[kind]} · {val} · 문맥 {hist}분")
+                  r=records[-1]
+                  if r[6]: lines.append("최근 기여 채널 · "+", ".join(r[6]))
+              if state.get("reference"):
+                  ref=state["reference"]
+                  lines.append("최근 참고 JSON · "+ref["timestamp"]+" · "+LABELS[ref["route"]]+" · 누적 집계 제외")
+              lines.append("Causal-MTAD 1.0.0 · Val-p98 10.456336975097656 · 실제 낙상 여부 미검증")
+              text=compact(state)
+              if len(text.encode())>70000: raise ValueError("대화 저장 용량 한도입니다. 새 독립 구간을 사용하세요.")
+              return {"session":text,"route":route,"answer":"  \n".join(x for x in lines if x),
+                      "result_json":compact(result) if result else ""}
+
+          def failed(state,message,route):
+              return render(state,route,LABELS[route],message,[])
+
+          def main(draft,mode,notice,targets,reference,reply,saved):
+              try: return finish(draft,mode,notice,targets,reference,reply,saved)
+              except (KeyError,TypeError,ValueError,OverflowError,AttributeError,StopIteration,RecursionError):
+                  # Valid pending input survives a malformed response; no partial output is committed.
+                  return failed(json.loads(draft),"규격 또는 저장 한도를 확인하세요. 이번 판정을 보류했습니다.","error")
+        code_language: python3
+        desc: ''
+        outputs:
+          answer:
+            children: null
+            type: string
+          result_json:
+            children: null
+            type: string
+          route:
+            children: null
+            type: string
+          session:
+            children: null
+            type: string
+        title: 판정 검증 · 센서 모니터링 · 구간 알림
+        type: code
+        variables:
+        - value_selector:
+          - '2007'
+          - draft
+          variable: draft
+        - value_selector:
+          - '2007'
+          - mode
+          variable: mode
+        - value_selector:
+          - '2007'
+          - notice
+          variable: notice
+        - value_selector:
+          - '2007'
+          - targets
+          variable: targets
+        - value_selector:
+          - '2007'
+          - reference
+          variable: reference
+        - value_selector:
+          - '2013'
+          - output
+          variable: reply
+        - value_selector:
+          - conversation
+          - sensor_session
+          variable: saved
+      height: 90
+      id: '2014'
+      position:
+        x: 4270
+        y: 100
+      type: custom
+      width: 250
+    - data:
+        desc: ''
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - '2014'
+          - session
+          variable_selector:
+          - conversation
+          - sensor_session
+        title: 대화별 결과와 재생 위치 저장
+        type: assigner
+        version: '2'
+      height: 90
+      id: '2015'
+      position:
+        x: 4660
+        y: 100
+      type: custom
+      width: 250
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: 44db94e8-296e-5d32-a496-40f9def0fa3f
+            value: alert
+            varType: string
+            variable_selector:
+            - '2014'
+            - route
+          id: 'true'
+          logical_operator: and
+        - case_id: below
+          conditions:
+          - comparison_operator: is
+            id: 596020c3-3ff6-50b5-8d4d-e698ed1c14a6
+            value: below
+            varType: string
+            variable_selector:
+            - '2014'
+            - route
+          id: below
+          logical_operator: and
+        - case_id: hold
+          conditions:
+          - comparison_operator: is
+            id: ad116a1f-fd58-550d-a40e-6988036bd6de
+            value: hold
+            varType: string
+            variable_selector:
+            - '2014'
+            - route
+          id: hold
+          logical_operator: and
+        - case_id: identity
+          conditions:
+          - comparison_operator: is
+            id: 9c8a58d9-bb63-5cb6-80b0-f003ec22b7a2
+            value: identity
+            varType: string
+            variable_selector:
+            - '2014'
+            - route
+          id: identity
+          logical_operator: and
+        - case_id: offline
+          conditions:
+          - comparison_operator: is
+            id: 173faef3-eb0b-568a-b6ac-84c226165e5d
+            value: offline
+            varType: string
+            variable_selector:
+            - '2014'
+            - route
+          id: offline
+          logical_operator: and
+        - case_id: error
+          conditions:
+          - comparison_operator: is
+            id: d44fa7e0-96d0-577d-8283-398a42760f2a
+            value: error
+            varType: string
+            variable_selector:
+            - '2014'
+            - route
+          id: error
+          logical_operator: and
+        desc: ''
+        title: 결과 분기
+        type: if-else
+      height: 90
+      id: '2016'
+      position:
+        x: 5050
+        y: 100
+      type: custom
+      width: 250
+    - data:
+        answer: |-
+          **센서 이상 감지 · 기록 확인**
+
+          {{#2014.answer#}}
+        desc: ''
+        title: 센서 이상 감지 · 기록 확인
+        type: answer
+      height: 90
+      id: '2020'
+      position:
+        x: 5440
+        y: 100
+      type: custom
+      width: 250
+    - data:
+        answer: |-
+          **이상 기준 미달**
+
+          {{#2014.answer#}}
+        desc: ''
+        title: 이상 기준 미달
+        type: answer
+      height: 90
+      id: '2021'
+      position:
+        x: 5440
+        y: 542
+      type: custom
+      width: 250
+    - data:
+        answer: |-
+          **관측 부족**
+
+          {{#2014.answer#}}
+        desc: ''
+        title: 관측 부족
+        type: answer
+      height: 90
+      id: '2022'
+      position:
+        x: 5440
+        y: 699
+      type: custom
+      width: 250
+    - data:
+        answer: |-
+          **장비 식별 보류**
+
+          {{#2014.answer#}}
+        desc: ''
+        title: 장비 식별 보류
+        type: answer
+      height: 90
+      id: '2023'
+      position:
+        x: 5440
+        y: 856
+      type: custom
+      width: 250
+    - data:
+        answer: |-
+          **모델 연결 대기**
+
+          {{#2014.answer#}}
+        desc: ''
+        title: 모델 연결 대기
+        type: answer
+      height: 90
+      id: '2024'
+      position:
+        x: 5440
+        y: 1013
+      type: custom
+      width: 250
+    - data:
+        answer: |-
+          **입력·응답 확인**
+
+          {{#2014.answer#}}
+        desc: ''
+        title: 입력·응답 확인
+        type: answer
+      height: 90
+      id: '2025'
+      position:
+        x: 5440
+        y: 1170
+      type: custom
+      width: 250
+    - data:
+        answer: |-
+          **SmartBIG 모니터링 · 알림 이력**
+
+          {{#2014.answer#}}
+        desc: ''
+        title: SmartBIG 모니터링 · 알림 이력
+        type: answer
+      height: 90
+      id: '2026'
+      position:
+        x: 5440
+        y: 1327
+      type: custom
+      width: 250
+    viewport:
+      x: -3393.0495614862066
+      y: -372.21580990958597
+      zoom: 0.7830540037243948
+  rag_pipeline_variables: []
