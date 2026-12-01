@@ -1295,12 +1295,32 @@ workflow:
               ack={tuple(x) for x in state.get("ack",[])}
               pending=[(p,t,e) for p,h in state["patients"].items() for t,e in h.items() if "o" not in e]
               counts={k:sum(r[2]==k for r in records) for k in ("alert","below","hold","identity")}
-              lines=[source,message]
-              if state.get("origin")=="fixture": lines.append("시연 원본 10분 · 고정된 가상 모델 결과")
+              lines=[]
               if active_alerts:
-                  lines.append("새 이상 구간이 감지되었습니다. 해당 시각의 센서 기록과 관찰 내용을 확인하세요.")
-                  lines.extend("화면 알림 · "+r[1]+" · "+r[0]+" · "+format(r[3],".4f")+"점" for r in active_alerts)
-              lines.append(f"누적 {len(records)}분 · 이상 {counts['alert']}분 · 기준 미달 {counts['below']}분 · 관측 보류 {counts['hold']}분 · 장비 보류 {counts['identity']}분 · 대기 {len(pending)}분")
+                  lines.append(f"**움직임 이상 알림 {len(active_alerts)}건**")
+              elif route=="alert":
+                  lines.append("**움직임 이상 감지 · 기존 구간**")
+              if state.get("origin")=="fixture":
+                  lines.append("가상 센서 시연 · 사전 계산한 모델 점수")
+              elif source!=LABELS.get(route) and source:
+                  lines.append(source)
+              if message and not message.startswith("이번 처리 ") and message not in ("알림 목록","모니터","전체 기록"):
+                  lines.append(message)
+              shown_alarms = alarms if alerts_only else active_alerts
+              if shown_alarms:
+                  table=["| 알림 시작 (KST) | 센서 대상 | 이상 점수 | 상태 |",
+                         "|---|---|---:|---|"]
+                  for stamp,patient,_,score,*_ in shown_alarms:
+                      safe_patient = patient.replace("&","&amp;").replace("<","&lt;").replace(">", "&gt;").replace("|","&#124;").replace("\n"," ").replace("\r"," ")
+                      status = "확인" if (patient,stamp) in ack else "미확인"
+                      table.append(f"| {stamp[5:10]} {stamp[11:16]} | {safe_patient} | {score:.2f}점 | {status} |")
+                  lines.append("\n".join(table))
+              if records or pending:
+                  summary=f"**누적 {len(records)}분** · 이상 {counts['alert']}분 · 기준 미달 {counts['below']}분"
+                  for count,label in ((counts['hold'],"관측 부족"),(counts['identity'],"장비 보류"),(len(pending),"대기")):
+                      if count:
+                          summary += f" · {label} {count}분"
+                  lines.append(summary)
               if message=="모니터":
                   lines.append("환자별 최신 센서 상태")
                   if not state["patients"]:
@@ -1320,22 +1340,25 @@ workflow:
                   need="처리" if e.get("closed") else ("게이트웨이" if "m" in e else "모션")
                   lines.append(f"다음 대기 · {p} {t} · {need}")
               lines.append(f"이상 구간 {len(alarms)}건 · 미확인 {sum((r[1],r[0]) not in ack for r in alarms)}건")
-              for t,p,kind,score,hist,observed,top,new_start in (alarms if alerts_only or message=="전체 기록" else alarms[-12:]):
-                  lines.append(f"{t} · {p} · 이상 시작 · {score:.4f}점 · "+("확인" if (p,t) in ack else "미확인"))
-              if records and not alerts_only:
-                  lines.append("전체 분별 기록" if message=="전체 기록" else "최근 분별 기록")
-                  for t,p,kind,score,hist,obs,top,new_start in (records if message=="전체 기록" else records[-10:]):
+              if message=="전체 기록" and records:
+                  detail=["**분별 기록**"]
+                  for t,p,kind,score,hist,obs,top,new_start in records:
                       val="점수 보류" if score is None else f"{score:.4f}점"
-                      lines.append(f"{t[11:16]} · {p} · {LABELS[kind]} · {val} · 문맥 {hist}분")
-                  r=records[-1]
-                  if r[6]: lines.append("최근 기여 채널 · "+", ".join(r[6]))
+                      channels=" · 기여 채널 "+", ".join(top) if top else ""
+                      detail.append(f"- {t} · {p} · {LABELS[kind]} · {val} · 관측 {obs}/16 · 문맥 {hist}분{channels}")
+                  lines.append("\n".join(detail))
               if state.get("reference"):
                   ref=state["reference"]
                   lines.append("최근 참고 JSON · "+ref["timestamp"]+" · "+LABELS[ref["route"]]+" · 누적 집계 제외")
-              lines.append("Causal-MTAD 1.0.0 · Val-p98 10.456336975097656 · 실제 낙상 여부 미검증")
+              if records:
+                  lines.append("판정 기준 · 10.46점 이상 (표시값 반올림) · 낙상 여부 미확인")
+              if alarms and not alerts_only:
+                  lines.append("`알림 목록`으로 이력 조회 · `알림 확인`으로 확인 처리")
+              if records and message!="전체 기록":
+                  lines.append("`전체 기록`으로 분별 점수 조회")
               text=compact(state)
               if len(text.encode())>70000: raise ValueError("대화 저장 용량 한도입니다. 새 독립 구간을 사용하세요.")
-              return {"session":text,"route":route,"answer":"  \n".join(x for x in lines if x),
+              return {"session":text,"route":route,"answer":"\n\n".join(x for x in lines if x),
                       "result_json":compact(result) if result else ""}
 
           def failed(state,message,route):
@@ -1499,10 +1522,7 @@ workflow:
       type: custom
       width: 250
     - data:
-        answer: |-
-          **센서 이상 감지 · 기록 확인**
-
-          {{#2014.answer#}}
+        answer: '{{#2014.answer#}}'
         desc: ''
         title: 센서 이상 감지 · 기록 확인
         type: answer
